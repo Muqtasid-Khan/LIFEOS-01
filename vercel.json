@@ -3,6 +3,7 @@
   "framework": "vite",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "regions": ["sin1"],
   "rewrites": [
     {
       "source": "/((?!api/|assets/|src/assets/|pwa-|icon\\.svg|apple-touch-icon\\.png|og-image\\.jpg|robots\\.txt|sitemap\\.xml|manifest\\.webmanifest|sw\\.js|workbox-|offline\\.html).*)",
@@ -15,6 +16,13 @@
       "headers": [
         { "key": "X-Content-Type-Options", "value": "nosniff" },
         { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+      ]
+    },
+    {
+      "source": "/api/lio/chat",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-cache, no-transform" },
+        { "key": "X-Accel-Buffering", "value": "no" }
       ]
     },
     {

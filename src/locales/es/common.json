@@ -35,7 +35,8 @@
     "enabled": "Activado",
     "disabled": "Desactivado",
     "optional": "Opcional",
-    "required": "Obligatorio"
+    "required": "Obligatorio",
+    "stop": "Detener"
   },
   "nav": {
     "overview": "Hoy",
@@ -645,7 +646,12 @@
     "applySelectedBtn": "Aplicar selección",
     "appliedToast": "Elementos seleccionados aplicados a tu espacio.",
     "undoneToast": "Último lote del asistente deshecho.",
-    "serverUnavailable": "Servidor no disponible, inténtalo de nuevo"
+    "serverUnavailable": "Servidor no disponible, inténtalo de nuevo",
+    "progressSteps": {
+      "preparing": "Preparando tu horario y tareas permitidas...",
+      "drafting": "Redactando plan estructurado...",
+      "fitting": "Ajustando bloques sin solapamientos..."
+    }
   },
   "tasksPage": {
     "subtitle": "Organiza por lista, tablero Kanban o matriz de Eisenhower.",
@@ -1260,6 +1266,8 @@
       "no_speech": "No escuché nada. Pulsa el micrófono para reintentar o escribe abajo.",
       "network": "Hubo un problema de red con el reconocimiento de voz. Inténtalo de nuevo o escribe.",
       "failed": "No se pudo iniciar el micrófono. Escribe tu mensaje abajo."
-    }
+    },
+    "typingIndicator": "LIO está escribiendo",
+    "voiceUnsupportedFallback": "El reconocimiento o reproducción de voz no está disponible en este navegador. Puedes escribir abajo."
   }
 }

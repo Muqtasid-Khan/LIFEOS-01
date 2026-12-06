@@ -35,7 +35,8 @@
     "enabled": "Enabled",
     "disabled": "Disabled",
     "optional": "Optional",
-    "required": "Required"
+    "required": "Required",
+    "stop": "Stop"
   },
   "nav": {
     "overview": "Today",
@@ -645,7 +646,12 @@
     "applySelectedBtn": "Apply selected",
     "appliedToast": "Selected items applied to your workspace.",
     "undoneToast": "Last assistant batch undone.",
-    "serverUnavailable": "Server unavailable, try again"
+    "serverUnavailable": "Server unavailable, try again",
+    "progressSteps": {
+      "preparing": "Preparing permitted schedule & tasks...",
+      "drafting": "Drafting structured plan...",
+      "fitting": "Fitting non-overlapping time blocks..."
+    }
   },
   "tasksPage": {
     "subtitle": "Plan by list, Kanban board, or Eisenhower matrix.",
@@ -1260,6 +1266,8 @@
       "no_speech": "I didn't hear anything. Tap the microphone to try again or type below.",
       "network": "Voice recognition had a network issue. Please try again or type below.",
       "failed": "Microphone could not start. Please type your message below."
-    }
+    },
+    "typingIndicator": "LIO is typing",
+    "voiceUnsupportedFallback": "Voice recognition or speech playback is unavailable in this browser. Type your message below anytime."
   }
 }

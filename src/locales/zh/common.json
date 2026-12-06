@@ -35,7 +35,8 @@
     "enabled": "已启用",
     "disabled": "已禁用",
     "optional": "可选",
-    "required": "必填"
+    "required": "必填",
+    "stop": "停止"
   },
   "nav": {
     "overview": "今日",
@@ -645,7 +646,12 @@
     "applySelectedBtn": "应用所选项",
     "appliedToast": "已将所选建议应用到你的工作区。",
     "undoneToast": "已撤销上一次助手批量操作。",
-    "serverUnavailable": "服务器不可用，请重试"
+    "serverUnavailable": "服务器不可用，请重试",
+    "progressSteps": {
+      "preparing": "正在准备已授权的日程与任务...",
+      "drafting": "正在生成结构化计划...",
+      "fitting": "正在安排不冲突的时间块..."
+    }
   },
   "tasksPage": {
     "subtitle": "支持清单、看板与艾森豪威尔四象限管理。",
@@ -1260,6 +1266,8 @@
       "no_speech": "没有检测到语音。点击麦克风重试，或在下方输入文字。",
       "network": "语音识别遇到网络问题，请重试或在下方输入文字。",
       "failed": "无法启动麦克风，请在下方输入文字。"
-    }
+    },
+    "typingIndicator": "LIO 正在输入",
+    "voiceUnsupportedFallback": "当前浏览器不支持语音识别或朗读功能，您可以直接在下方输入文字。"
   }
 }

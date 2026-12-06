@@ -35,7 +35,8 @@
     "enabled": "有効",
     "disabled": "無効",
     "optional": "任意",
-    "required": "必須"
+    "required": "必須",
+    "stop": "停止"
   },
   "nav": {
     "overview": "今日",
@@ -645,7 +646,12 @@
     "applySelectedBtn": "選択項目を適用",
     "appliedToast": "選択した項目をワークスペースに適用しました。",
     "undoneToast": "直前のアシスタント適用を取り消しました。",
-    "serverUnavailable": "サーバーに接続できません。もう一度お試しください"
+    "serverUnavailable": "サーバーに接続できません。もう一度お試しください",
+    "progressSteps": {
+      "preparing": "許可された予定とタスクを準備しています...",
+      "drafting": "構造化プランを作成しています...",
+      "fitting": "重複しない時間枠を調整しています..."
+    }
   },
   "tasksPage": {
     "subtitle": "リスト、カンバンボード、アイゼンハワーマトリクスで計画。",
@@ -1260,6 +1266,8 @@
       "no_speech": "音声が聞き取れませんでした。もう一度マイクを押すか下に入力してください。",
       "network": "音声認識でネットワークエラーが発生しました。再試行するか下に入力してください。",
       "failed": "マイクを開始できませんでした。下にメッセージを入力してください。"
-    }
+    },
+    "typingIndicator": "LIOが入力中",
+    "voiceUnsupportedFallback": "このブラウザでは音声機能を利用できません。下の入力欄からテキストで送信できます。"
   }
 }

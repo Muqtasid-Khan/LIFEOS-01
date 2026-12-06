@@ -35,7 +35,8 @@
     "enabled": "Etkin",
     "disabled": "Devre dışı",
     "optional": "İsteğe bağlı",
-    "required": "Gerekli"
+    "required": "Gerekli",
+    "stop": "Durdur"
   },
   "nav": {
     "overview": "Bugün",
@@ -645,7 +646,12 @@
     "applySelectedBtn": "Seçilenleri uygula",
     "appliedToast": "Seçilen öğeler çalışma alanınıza uygulandı.",
     "undoneToast": "Son asistan grubu geri alındı.",
-    "serverUnavailable": "Sunucu kullanılamıyor, tekrar deneyin"
+    "serverUnavailable": "Sunucu kullanılamıyor, tekrar deneyin",
+    "progressSteps": {
+      "preparing": "İzin verilen program ve görevler hazırlanıyor...",
+      "drafting": "Yapılandırılmış plan oluşturuluyor...",
+      "fitting": "Çakışmasız zaman blokları yerleştiriliyor..."
+    }
   },
   "tasksPage": {
     "subtitle": "Liste, Kanban panosu veya Eisenhower matrisiyle planlayın.",
@@ -1260,6 +1266,8 @@
       "no_speech": "Bir ses duyulmadı. Tekrar denemek için mikrofona dokun veya aşağıya yaz.",
       "network": "Ses tanımada ağ sorunu oluştu. Tekrar dene veya aşağıya yaz.",
       "failed": "Mikrofon başlatılamadı. Lütfen mesajını aşağıya yaz."
-    }
+    },
+    "typingIndicator": "LIO yazıyor",
+    "voiceUnsupportedFallback": "Bu tarayıcıda ses özelliği desteklenmiyor. Aşağıya yazarak mesaj gönderebilirsiniz."
   }
 }

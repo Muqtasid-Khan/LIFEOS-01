@@ -35,7 +35,8 @@
     "enabled": "Aktiviert",
     "disabled": "Deaktiviert",
     "optional": "Optional",
-    "required": "Erforderlich"
+    "required": "Erforderlich",
+    "stop": "Stopp"
   },
   "nav": {
     "overview": "Heute",
@@ -645,7 +646,12 @@
     "applySelectedBtn": "Ausgewählte übernehmen",
     "appliedToast": "Ausgewählte Einträge in deinen Arbeitsbereich übernommen.",
     "undoneToast": "Letzter Assistenten-Stapel rückgängig gemacht.",
-    "serverUnavailable": "Server nicht verfügbar, erneut versuchen"
+    "serverUnavailable": "Server nicht verfügbar, erneut versuchen",
+    "progressSteps": {
+      "preparing": "Freigegebene Termine und Aufgaben werden vorbereitet...",
+      "drafting": "Strukturierter Plan wird erstellt...",
+      "fitting": "Überschneidungsfreie Zeitblöcke werden eingepasst..."
+    }
   },
   "tasksPage": {
     "subtitle": "Plane nach Liste, Kanban-Board oder Eisenhower-Matrix.",
@@ -1260,6 +1266,8 @@
       "no_speech": "Ich habe nichts gehört. Tippe auf das Mikrofon oder schreibe unten.",
       "network": "Netzwerkfehler bei der Spracherkennung. Bitte erneut versuchen oder tippen.",
       "failed": "Mikrofon konnte nicht gestartet werden. Bitte unten tippen."
-    }
+    },
+    "typingIndicator": "LIO schreibt",
+    "voiceUnsupportedFallback": "Spracheingabe oder -ausgabe wird in diesem Browser nicht unterstützt. Sie können jederzeit unten schreiben."
   }
 }

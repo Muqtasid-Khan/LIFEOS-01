@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { Check, RotateCcw, Sparkles, X } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { Check, RotateCcw, Sparkles, Square, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { normalizeLocaleCode } from '../../../shared/constants.ts';
@@ -70,9 +70,12 @@ export function AssistantDrawer({
   const [userPrompt, setUserPrompt] = useState('');
   const [selectedTaskId, setSelectedTaskId] = useState('');
   const [loading, setLoading] = useState(false);
+  const [progressStepIdx, setProgressStepIdx] = useState(0);
   const [proposal, setProposal] = useState<AssistantProposal | null>(null);
   const [checkedBlocks, setCheckedBlocks] = useState<boolean[]>([]);
   const [checkedTasks, setCheckedTasks] = useState<boolean[]>([]);
+
+  const abortRef = useRef<AbortController | null>(null);
 
   const [tasks, setTasks] = useState<Array<WithId<TaskItemInput>>>([]);
   const [events, setEvents] = useState<Array<WithId<CalendarEventInput>>>([]);
@@ -85,6 +88,29 @@ export function AssistantDrawer({
   useEffect(() => {
     setActionType(initialAction);
   }, [initialAction]);
+
+  useEffect(() => {
+    if (!open) {
+      abortRef.current?.abort();
+    }
+  }, [open]);
+
+  useEffect(() => {
+    return () => {
+      abortRef.current?.abort();
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!loading) {
+      setProgressStepIdx(0);
+      return;
+    }
+    const timer = window.setInterval(() => {
+      setProgressStepIdx((prev) => (prev < 2 ? prev + 1 : 2));
+    }, 1300);
+    return () => window.clearInterval(timer);
+  }, [loading]);
 
   useEffect(() => {
     if (!open || !user) return;
@@ -109,9 +135,21 @@ export function AssistantDrawer({
 
   const lastAppliedPlan = [...aiPlans].reverse().find((p) => p.data.applied && !p.data.undone) ?? null;
 
+  const progressLabels = [
+    t('assistant.progressSteps.preparing'),
+    t('assistant.progressSteps.drafting'),
+    t('assistant.progressSteps.fitting'),
+  ];
+
   const handleGenerate = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (loading) return;
+
+    const controller = new AbortController();
+    abortRef.current = controller;
+
     setLoading(true);
+    setProgressStepIdx(0);
     setProposal(null);
     try {
       const fixedBlocks: Array<{
@@ -171,6 +209,9 @@ export function AssistantDrawer({
 
       const target = selectedTaskId ? openTasks.find((tItem) => tItem.id === selectedTaskId) : undefined;
       const token = await user.getIdToken();
+      if (controller.signal.aborted) return;
+
+      setProgressStepIdx(1);
       const activeLocale = normalizeLocaleCode(i18n.resolvedLanguage || i18n.language) ?? profile.locale;
       const res = await fetch('/api/assistant', {
         method: 'POST',
@@ -210,6 +251,7 @@ export function AssistantDrawer({
               : [],
           },
         }),
+        signal: controller.signal,
       });
 
       if (!res.ok) {
@@ -231,9 +273,13 @@ export function AssistantDrawer({
       setProposal(data);
       setCheckedBlocks(data.fittedBlocks.map(() => true));
       setCheckedTasks(data.suggestedTasks.map(() => true));
-    } catch {
+    } catch (err) {
+      if ((err as { name?: string })?.name === 'AbortError') {
+        return;
+      }
       showToast({ message: t('assistant.serverUnavailable'), variant: 'error' });
     } finally {
+      abortRef.current = null;
       setLoading(false);
     }
   };
@@ -404,12 +450,35 @@ export function AssistantDrawer({
                       categories: allowedCategories.map((c) => t(`extraUi.aiCategories.${c}`)).join(', '),
                     })}
                   </p>
-                  <Button type="submit" disabled={loading}>
-                    <Sparkles className="h-4 w-4" />
-                    <span>{loading ? t('assistant.generating') : t('assistant.generateBtn')}</span>
-                  </Button>
+                  <div className="flex items-center gap-2">
+                    {loading ? (
+                      <Button
+                        type="button"
+                        variant="secondary"
+                        onClick={() => abortRef.current?.abort()}
+                      >
+                        <Square className="h-3.5 w-3.5 fill-current" />
+                        <span>{t('common.stop')}</span>
+                      </Button>
+                    ) : null}
+                    <Button type="submit" disabled={loading}>
+                      <Sparkles className="h-4 w-4" />
+                      <span>{loading ? t('assistant.generating') : t('assistant.generateBtn')}</span>
+                    </Button>
+                  </div>
                 </div>
               </form>
+
+              {loading && (
+                <div
+                  role="status"
+                  aria-live="polite"
+                  className="flex items-center gap-2.5 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-4 py-3 text-xs text-[var(--text-primary)]"
+                >
+                  <span className="h-2 w-2 rounded-full bg-[var(--accent-primary)] animate-pulse" />
+                  <span>{progressLabels[progressStepIdx]}</span>
+                </div>
+              )}
 
               {lastAppliedPlan && (
                 <div className="flex items-center justify-between rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-4 py-2.5 text-xs">

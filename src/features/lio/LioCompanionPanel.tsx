@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { collection, getDocs, limit, orderBy, query, where } from 'firebase/firestore';
 import {
   ArrowRight,
   MessageSquare,
@@ -15,12 +16,27 @@ import { useTranslation } from 'react-i18next';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { normalizeLocaleCode } from '../../../shared/constants.ts';
 import {
+  detectNeededSensitiveCategories,
+  selectRelevantTasksForToday,
+  shouldIncludeSensitiveContext,
+} from '../../../shared/lioContextFilter.ts';
+import {
   getPageContextSummary,
   isValidLifeosRoute,
 } from '../../../shared/lioKnowledge.ts';
+import type {
+  CalendarEventInput,
+  FinanceTransactionInput,
+  NoteItemInput,
+  TaskItemInput,
+} from '../../../shared/schemas.ts';
 import { useAuth } from '../../app/AuthContext.tsx';
 import { useUser } from '../../app/UserContext.tsx';
 import { classifyAssistantApiError } from '../../lib/assistantStatus.ts';
+import { subscribeTasks, type WithId } from '../../lib/db.ts';
+import { subscribeEvents } from '../../lib/dbCollections.ts';
+import { db } from '../../lib/firebase.ts';
+import { expandEventInstances } from '../../lib/recurrence.ts';
 import { LioRobotAvatar, type LioAvatarState } from './LioRobotAvatar.tsx';
 import { useLioVoice, type LioVoiceLangMode } from './useLioVoice.ts';
 
@@ -47,6 +63,14 @@ function makeMessageId(): string {
   return `lio_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
 }
 
+function getLocalTodayIso(): string {
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, '0');
+  const d = String(now.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
 export function LioCompanionPanel({
   open,
   onClose,
@@ -54,7 +78,15 @@ export function LioCompanionPanel({
 }: LioCompanionPanelProps) {
   const { t, i18n } = useTranslation();
   const { user } = useAuth();
-  const { profile, modulesSettings, isOnline, assistantStatus } = useUser();
+  const {
+    profile,
+    modulesSettings,
+    spiritual,
+    aiSettings,
+    securityPins,
+    isOnline,
+    assistantStatus,
+  } = useUser();
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -67,10 +99,47 @@ export function LioCompanionPanel({
   const [isStreaming, setIsStreaming] = useState(false);
   const [respondingFlash, setRespondingFlash] = useState(false);
 
+  // Cached schedule & task snapshots subscribed once while panel is open (0 reads per message)
+  const [cachedTasks, setCachedTasks] = useState<Array<WithId<TaskItemInput>>>([]);
+  const [cachedEvents, setCachedEvents] = useState<Array<WithId<CalendarEventInput>>>([]);
+  const financeSessionCacheRef = useRef<{ uid: string; summary: string } | null>(null);
+  const journalSessionCacheRef = useRef<{ uid: string; summary: string } | null>(null);
+
   const streamAbortRef = useRef<AbortController | null>(null);
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
   const sendMessageRef = useRef<(text: string, fromVoice: boolean) => Promise<void>>(async () => {});
+
+  const aiEnabled = aiSettings?.enabled ?? true;
+  const allowedCategories = useMemo(
+    () => aiSettings?.allowedCategories ?? ['tasks', 'calendar', 'goals', 'habits', 'study'],
+    [aiSettings?.allowedCategories]
+  );
+
+  useEffect(() => {
+    if (!open || !user || !aiEnabled) {
+      return;
+    }
+    const unsubs: Array<() => void> = [];
+    if (allowedCategories.includes('tasks')) {
+      unsubs.push(subscribeTasks(user.uid, setCachedTasks, () => setCachedTasks([])));
+    } else {
+      setCachedTasks([]);
+    }
+    if (allowedCategories.includes('calendar')) {
+      unsubs.push(subscribeEvents(user.uid, setCachedEvents));
+    } else {
+      setCachedEvents([]);
+    }
+    return () => {
+      unsubs.forEach((u) => u());
+    };
+  }, [aiEnabled, allowedCategories, open, user]);
+
+  useEffect(() => {
+    financeSessionCacheRef.current = null;
+    journalSessionCacheRef.current = null;
+  }, [user?.uid, open]);
 
   const handleVoiceTranscript = useCallback((transcript: string) => {
     setInputValue(transcript);
@@ -122,6 +191,142 @@ export function LioCompanionPanel({
       messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
     }
   }, [messages, voice.interimTranscript, open]);
+
+  const buildScopedContext = useCallback(
+    async (queryText: string) => {
+      if (!user || !aiEnabled) return undefined;
+
+      const todayIso = getLocalTodayIso();
+      const todayTasks = selectRelevantTasksForToday(cachedTasks, todayIso, allowedCategories, 8);
+
+      const todayEvents = allowedCategories.includes('calendar')
+        ? cachedEvents
+            .flatMap((ev) => expandEventInstances(ev.id, ev.data, todayIso, todayIso))
+            .sort((a, b) => a.startIso.localeCompare(b.startIso))
+            .slice(0, 8)
+            .map((ev) => ({
+              title: ev.title.slice(0, 160),
+              startHhmm: ev.allDay ? '00:00' : ev.startIso.slice(11, 16),
+              endHhmm: ev.allDay ? '23:59' : ev.endIso.slice(11, 16),
+              allDay: ev.allDay,
+            }))
+        : [];
+
+      const needed = detectNeededSensitiveCategories(queryText);
+
+      let spiritualSummary: string | undefined;
+      if (
+        needed.has('spiritual') &&
+        shouldIncludeSensitiveContext('spiritual', allowedCategories, queryText) &&
+        spiritual &&
+        spiritual.mode !== 'none'
+      ) {
+        const parts = [`mode=${spiritual.mode}`];
+        if (spiritual.cityName) parts.push(`city=${spiritual.cityName}`);
+        if (spiritual.quranTotalPages && spiritual.quranCurrentPage !== undefined) {
+          parts.push(`quran=${spiritual.quranCurrentPage}/${spiritual.quranTotalPages}`);
+        }
+        spiritualSummary = parts.join(', ').slice(0, 280);
+      }
+
+      let financeSummary: string | undefined;
+      if (
+        needed.has('finance') &&
+        shouldIncludeSensitiveContext('finance', allowedCategories, queryText) &&
+        !securityPins?.financePinHash
+      ) {
+        if (financeSessionCacheRef.current?.uid === user.uid) {
+          financeSummary = financeSessionCacheRef.current.summary;
+        } else {
+          try {
+            const snap = await getDocs(
+              query(
+                collection(db, 'users', user.uid, 'financeTransactions'),
+                where('uid', '==', user.uid),
+                orderBy('dateIso', 'desc'),
+                limit(25)
+              )
+            );
+            let incomeMinor = 0;
+            let expenseMinor = 0;
+            for (const docSnap of snap.docs) {
+              const tx = docSnap.data() as FinanceTransactionInput;
+              if (tx.txType === 'income') incomeMinor += tx.amountMinor;
+              else if (tx.txType === 'expense') expenseMinor += tx.amountMinor;
+            }
+            const summary = `recentTx=${snap.docs.length}, income=${(incomeMinor / 100).toFixed(0)}, expense=${(expenseMinor / 100).toFixed(0)}`;
+            financeSessionCacheRef.current = { uid: user.uid, summary };
+            financeSummary = summary;
+          } catch {
+            // Optional summary failed; proceed without blocking chat
+          }
+        }
+      }
+
+      let journalSummary: string | undefined;
+      if (
+        needed.has('journal') &&
+        shouldIncludeSensitiveContext('journal', allowedCategories, queryText) &&
+        !securityPins?.journalPinHash
+      ) {
+        if (journalSessionCacheRef.current?.uid === user.uid) {
+          journalSummary = journalSessionCacheRef.current.summary;
+        } else {
+          try {
+            const snap = await getDocs(
+              query(
+                collection(db, 'users', user.uid, 'notes'),
+                where('uid', '==', user.uid),
+                orderBy('dateIso', 'desc'),
+                limit(10)
+              )
+            );
+            const titles = snap.docs
+              .map((d) => (d.data() as NoteItemInput).title)
+              .filter(Boolean)
+              .slice(0, 4);
+            const summary =
+              titles.length > 0
+                ? `recentNotes(${snap.docs.length}): ${titles.join('; ')}`.slice(0, 280)
+                : 'No recent notes';
+            journalSessionCacheRef.current = { uid: user.uid, summary };
+            journalSummary = summary;
+          } catch {
+            // Optional summary failed; proceed without blocking chat
+          }
+        }
+      }
+
+      if (
+        todayTasks.length === 0 &&
+        todayEvents.length === 0 &&
+        !spiritualSummary &&
+        !financeSummary &&
+        !journalSummary
+      ) {
+        return undefined;
+      }
+
+      return {
+        todayIso,
+        todayTasks,
+        todayEvents,
+        spiritualSummary,
+        financeSummary,
+        journalSummary,
+      };
+    },
+    [
+      aiEnabled,
+      allowedCategories,
+      cachedEvents,
+      cachedTasks,
+      securityPins?.financePinHash,
+      securityPins?.journalPinHash,
+      spiritual,
+      user,
+    ]
+  );
 
   const sendMessage = useCallback(
     async (rawText: string, fromVoice: boolean) => {
@@ -184,6 +389,7 @@ export function LioCompanionPanel({
       const userMsgId = makeMessageId();
       const assistantMsgId = makeMessageId();
 
+      // Instant optimistic append + typing indicator before token/network completes
       setMessages((prev) => [
         ...prev,
         { id: userMsgId, role: 'user', text: trimmed },
@@ -197,9 +403,19 @@ export function LioCompanionPanel({
       let accumulated = '';
       let suggestedRoutes: SuggestedRouteLink[] = [];
       let streamErrorMessage: string | null = null;
+      const shouldSpeakIntent = fromVoice || (interactionMode === 'voice' && !voice.muted);
+      let speechStreamStarted = false;
 
       try {
-        const token = await user.getIdToken();
+        const [token, scopedContext] = await Promise.all([
+          user.getIdToken(),
+          buildScopedContext(trimmed),
+        ]);
+
+        if (abortController.signal.aborted) {
+          throw new DOMException('Aborted', 'AbortError');
+        }
+
         const res = await fetch('/api/lio/chat', {
           method: 'POST',
           headers: {
@@ -212,6 +428,7 @@ export function LioCompanionPanel({
             locale: activeLocale,
             currentPath: location.pathname.slice(0, 120),
             enabledModules: modulesSettings?.enabledModules,
+            context: scopedContext,
           }),
           signal: abortController.signal,
         });
@@ -268,6 +485,13 @@ export function LioCompanionPanel({
                     m.id === assistantMsgId ? { ...m, text: accumulated } : m
                   )
                 );
+                if (shouldSpeakIntent && !streamErrorMessage) {
+                  if (!speechStreamStarted) {
+                    voice.startSpeechStream();
+                    speechStreamStarted = true;
+                  }
+                  voice.pushSpeechDelta(evt.delta);
+                }
               }
 
               if (Array.isArray(evt.suggestedRoutes)) {
@@ -281,6 +505,7 @@ export function LioCompanionPanel({
                   evt.error === 'assistant_not_configured'
                     ? t('lio.errors.unavailable')
                     : t('assistant.serverUnavailable');
+                voice.stopSpeaking();
               }
             } catch {
               // Ignore malformed partial frame
@@ -289,6 +514,7 @@ export function LioCompanionPanel({
         }
 
         if (streamErrorMessage && !accumulated) {
+          voice.stopSpeaking();
           setMessages((prev) =>
             prev.map((m) =>
               m.id === assistantMsgId
@@ -313,20 +539,18 @@ export function LioCompanionPanel({
           setRespondingFlash(true);
           window.setTimeout(() => setRespondingFlash(false), 600);
 
-          if (
-            !streamErrorMessage &&
-            accumulated.trim().length > 0 &&
-            (fromVoice || (interactionMode === 'voice' && !voice.muted))
-          ) {
-            voice.speak(accumulated);
+          if (!streamErrorMessage && speechStreamStarted) {
+            voice.flushSpeechStream();
           }
         }
       } catch (err) {
         if ((err as { name?: string })?.name === 'AbortError') {
-          if (!accumulated) {
+          voice.stopSpeaking();
+          if (!accumulated.trim()) {
             setMessages((prev) => prev.filter((m) => m.id !== assistantMsgId));
           }
         } else {
+          voice.stopSpeaking();
           const rawMessage = err instanceof Error ? err.message : '';
           const knownMessages = new Set([
             t('lio.errors.unavailable'),
@@ -349,6 +573,7 @@ export function LioCompanionPanel({
     [
       activeLocale,
       assistantStatus,
+      buildScopedContext,
       interactionMode,
       isOnline,
       isStreaming,
@@ -392,6 +617,8 @@ export function LioCompanionPanel({
   };
 
   const micErrorLabel = voice.micError ? t(`lio.micErrors.${voice.micError}`) : null;
+  const showVoiceUnsupportedNotice =
+    !voice.sttSupported || (!voice.ttsSupported && interactionMode === 'voice');
 
   const positionClass = location.pathname.startsWith('/app')
     ? 'bottom-[calc(4.75rem+env(safe-area-inset-bottom))] md:bottom-6'
@@ -538,6 +765,13 @@ export function LioCompanionPanel({
         </div>
       </div>
 
+      {/* Clear inline fallback when browser lacks Web Speech API support */}
+      {showVoiceUnsupportedNotice && (
+        <div className="border-b border-[var(--border-hairline)] bg-[var(--bg-subtle)]/75 px-3.5 py-1.5 text-[11px] text-[var(--text-secondary)]">
+          {t('lio.voiceUnsupportedFallback')}
+        </div>
+      )}
+
       {/* Conversation Area */}
       <div
         className="min-h-0 flex-1 overflow-y-auto px-3.5 py-3 space-y-3"
@@ -597,7 +831,21 @@ export function LioCompanionPanel({
                       : 'border border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--text-primary)] rounded-es-sm'
                 }`}
               >
-                {msg.text || (isStreaming ? '...' : '')}
+                {msg.text ? (
+                  msg.text
+                ) : isStreaming && msg.role === 'assistant' ? (
+                  <span
+                    className="inline-flex items-center gap-1.5 py-1"
+                    aria-label={t('lio.typingIndicator')}
+                  >
+                    <span className="h-2 w-2 rounded-full bg-[var(--accent-text)]/70 animate-bounce [animation-delay:-0.24s]" />
+                    <span className="h-2 w-2 rounded-full bg-[var(--accent-text)]/70 animate-bounce [animation-delay:-0.12s]" />
+                    <span className="h-2 w-2 rounded-full bg-[var(--accent-text)]/70 animate-bounce" />
+                    <span className="sr-only">{t('lio.typingIndicator')}</span>
+                  </span>
+                ) : (
+                  ''
+                )}
               </div>
 
               {msg.suggestedRoutes && msg.suggestedRoutes.length > 0 && (
@@ -689,8 +937,12 @@ export function LioCompanionPanel({
         {isStreaming ? (
           <button
             type="button"
-            onClick={() => streamAbortRef.current?.abort()}
+            onClick={() => {
+              streamAbortRef.current?.abort();
+              voice.stopSpeaking();
+            }}
             aria-label={t('lio.controls.stopResponse')}
+            title={t('lio.controls.stopResponse')}
             className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[var(--border-strong)] bg-[var(--bg-subtle)] text-[var(--text-primary)] hover:bg-[var(--bg-sand)] transition-colors cursor-pointer"
           >
             <Square className="h-4 w-4 fill-current" />

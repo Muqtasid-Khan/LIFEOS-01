@@ -35,7 +35,8 @@
     "enabled": "Attivo",
     "disabled": "Disattivato",
     "optional": "Facoltativo",
-    "required": "Obbligatorio"
+    "required": "Obbligatorio",
+    "stop": "Ferma"
   },
   "nav": {
     "overview": "Oggi",
@@ -645,7 +646,12 @@
     "applySelectedBtn": "Applica selezionati",
     "appliedToast": "Elementi selezionati applicati al tuo spazio.",
     "undoneToast": "Ultimo gruppo dell'assistente annullato.",
-    "serverUnavailable": "Server non disponibile, riprova"
+    "serverUnavailable": "Server non disponibile, riprova",
+    "progressSteps": {
+      "preparing": "Preparazione di impegni e attività consentite...",
+      "drafting": "Elaborazione del piano strutturato...",
+      "fitting": "Adattamento dei blocchi senza sovrapposizioni..."
+    }
   },
   "tasksPage": {
     "subtitle": "Pianifica per elenco, bacheca Kanban o matrice di Eisenhower.",
@@ -1260,6 +1266,8 @@
       "no_speech": "Non ho sentito nulla. Tocca il microfono per riprovare o scrivi qui sotto.",
       "network": "Errore di rete durante il riconoscimento vocale. Riprova o scrivi sotto.",
       "failed": "Impossibile avviare il microfono. Scrivi il messaggio qui sotto."
-    }
+    },
+    "typingIndicator": "LIO sta scrivendo",
+    "voiceUnsupportedFallback": "Voce non supportata in questo browser. Puoi scrivere il tuo messaggio qui sotto."
   }
 }

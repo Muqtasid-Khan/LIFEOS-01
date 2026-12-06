@@ -35,7 +35,8 @@
     "enabled": "Aktif",
     "disabled": "Nonaktif",
     "optional": "Opsional",
-    "required": "Wajib"
+    "required": "Wajib",
+    "stop": "Hentikan"
   },
   "nav": {
     "overview": "Hari Ini",
@@ -645,7 +646,12 @@
     "applySelectedBtn": "Terapkan pilihan",
     "appliedToast": "Item terpilih diterapkan ke ruang kerja Anda.",
     "undoneToast": "Kumpulan asisten terakhir diurungkan.",
-    "serverUnavailable": "Server tidak tersedia, coba lagi"
+    "serverUnavailable": "Server tidak tersedia, coba lagi",
+    "progressSteps": {
+      "preparing": "Menyiapkan jadwal dan tugas yang diizinkan...",
+      "drafting": "Menyusun rencana terstruktur...",
+      "fitting": "Menyesuaikan blok waktu tanpa bentrok..."
+    }
   },
   "tasksPage": {
     "subtitle": "Rencanakan menurut daftar, papan Kanban, atau matriks Eisenhower.",
@@ -1260,6 +1266,8 @@
       "no_speech": "Tidak ada suara terdengar. Ketuk mikrofon untuk mencoba lagi atau ketik di bawah.",
       "network": "Terjadi masalah jaringan saat mengenali suara. Coba lagi atau ketik di bawah.",
       "failed": "Mikrofon tidak dapat dijalankan. Silakan ketik pesan Anda di bawah."
-    }
+    },
+    "typingIndicator": "LIO sedang mengetik",
+    "voiceUnsupportedFallback": "Suara tidak didukung di browser ini. Anda tetap dapat mengetik pesan di bawah."
   }
 }

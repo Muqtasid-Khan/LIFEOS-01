@@ -21,21 +21,37 @@ type KeyLookup = Parameters<typeof jwtVerifyFn>[1];
 type RemoteJwkSet = ReturnType<typeof createRemoteJWKSetFn>;
 
 let cachedJwks: RemoteJwkSet | null = null;
+let cachedJoseModule: Promise<typeof import('jose')> | null = null;
+let cachedAppletConfig: AppletFirebaseConfig | null = null;
+
+function getJoseModule(): Promise<typeof import('jose')> {
+  if (!cachedJoseModule) {
+    cachedJoseModule = import('jose');
+  }
+  return cachedJoseModule;
+}
 
 function loadAppletConfig(): AppletFirebaseConfig {
+  if (cachedAppletConfig) {
+    return cachedAppletConfig;
+  }
   const configPath = resolve(process.cwd(), 'firebase-applet-config.json');
   if (!existsSync(configPath)) {
-    return {};
+    cachedAppletConfig = {};
+    return cachedAppletConfig;
   }
   try {
     const raw = readFileSync(configPath, 'utf8');
     const parsed = JSON.parse(raw) as AppletFirebaseConfig;
     if (parsed.projectId && parsed.projectId !== 'remixed-project-id') {
-      return parsed;
+      cachedAppletConfig = parsed;
+      return cachedAppletConfig;
     }
-    return {};
+    cachedAppletConfig = {};
+    return cachedAppletConfig;
   } catch {
-    return {};
+    cachedAppletConfig = {};
+    return cachedAppletConfig;
   }
 }
 
@@ -104,8 +120,11 @@ export async function getAdminApp(): Promise<App | null> {
 
 async function getSecureTokenJwks(): Promise<RemoteJwkSet> {
   if (!cachedJwks) {
-    const { createRemoteJWKSet } = await import('jose');
-    cachedJwks = createRemoteJWKSet(new URL(SECURETOKEN_JWKS_URL));
+    const { createRemoteJWKSet } = await getJoseModule();
+    cachedJwks = createRemoteJWKSet(new URL(SECURETOKEN_JWKS_URL), {
+      cooldownDuration: 30_000,
+      cacheMaxAge: 6 * 60 * 60 * 1000,
+    });
   }
   return cachedJwks;
 }
@@ -139,7 +158,7 @@ export async function verifyFirebaseIdTokenWithJose(
   idToken: string,
   options: { projectId: string; jwks?: KeyLookup }
 ): Promise<VerifiedUser> {
-  const { jwtVerify } = await import('jose');
+  const { jwtVerify } = await getJoseModule();
   const keyLookup = options.jwks ?? (await getSecureTokenJwks());
   const issuer = `https://securetoken.google.com/${options.projectId}`;
 

@@ -35,7 +35,8 @@
     "enabled": "사용함",
     "disabled": "사용 안 함",
     "optional": "선택 사항",
-    "required": "필수"
+    "required": "필수",
+    "stop": "중지"
   },
   "nav": {
     "overview": "오늘",
@@ -645,7 +646,12 @@
     "applySelectedBtn": "선택 항목 적용",
     "appliedToast": "선택한 항목을 작업 공간에 적용했습니다.",
     "undoneToast": "마지막 어시스턴트 적용을 취소했습니다.",
-    "serverUnavailable": "서버를 사용할 수 없습니다. 다시 시도하세요"
+    "serverUnavailable": "서버를 사용할 수 없습니다. 다시 시도하세요",
+    "progressSteps": {
+      "preparing": "허용된 일정과 할 일을 준비하는 중...",
+      "drafting": "구조화된 계획을 작성하는 중...",
+      "fitting": "겹치지 않는 시간 블록을 배치하는 중..."
+    }
   },
   "tasksPage": {
     "subtitle": "목록, 칸반 보드 또는 아이젠하워 매트릭스로 계획하세요.",
@@ -1260,6 +1266,8 @@
       "no_speech": "음성이 감지되지 않았습니다. 마이크를 다시 누르거나 아래에 입력하세요.",
       "network": "음성 인식 중 네트워크 오류가 발생했습니다. 다시 시도하거나 아래에 입력하세요.",
       "failed": "마이크를 시작할 수 없습니다. 아래에 메시지를 입력하세요."
-    }
+    },
+    "typingIndicator": "LIO 입력 중",
+    "voiceUnsupportedFallback": "이 브라우저에서는 음성 기능을 지원하지 않습니다. 아래 입력창에 텍스트로 입력할 수 있습니다."
   }
 }

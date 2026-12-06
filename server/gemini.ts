@@ -1,4 +1,4 @@
-import { GoogleGenAI, Type } from '@google/genai';
+import { GoogleGenAI, ThinkingLevel, Type } from '@google/genai';
 import { z } from 'zod';
 import { LOCALES, getLanguageMeta, type LocaleCode } from '../shared/constants.ts';
 import { fitNonOverlappingDayBlocks, type TimeBlock } from '../src/lib/scheduleEngine.ts';
@@ -178,18 +178,28 @@ const RESPONSE_SCHEMA = {
   required: ['summary', 'suggestedBlocks', 'suggestedTasks', 'insights'],
 };
 
+let cachedAssistantClient: { apiKey: string; client: GoogleGenAI } | null = null;
+
 function getClient(): GoogleGenAI {
   const apiKey = process.env.GEMINI_API_KEY?.trim();
   if (!apiKey) {
     throw new Error('assistant_not_configured');
   }
-  return new GoogleGenAI({
+  if (cachedAssistantClient && cachedAssistantClient.apiKey === apiKey) {
+    return cachedAssistantClient.client;
+  }
+  const client = new GoogleGenAI({
     apiKey,
     httpOptions: { headers: { 'User-Agent': 'aistudio-build' } },
   });
+  cachedAssistantClient = { apiKey, client };
+  return client;
 }
 
-export async function generateAssistantProposal(input: AssistantRequestInput) {
+export async function generateAssistantProposal(
+  input: AssistantRequestInput,
+  signal?: AbortSignal
+) {
   const ai = getClient();
   const model = process.env.GEMINI_MODEL?.trim() || 'gemini-4-hydrogen';
   const contextJson = buildSafeContextBlock(input);
@@ -202,8 +212,10 @@ export async function generateAssistantProposal(input: AssistantRequestInput) {
       contents: promptText,
       config: {
         systemInstruction,
+        thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
         responseMimeType: 'application/json',
         responseSchema: RESPONSE_SCHEMA,
+        abortSignal: signal,
       },
     });
     return response.text || '';
@@ -215,6 +227,9 @@ export async function generateAssistantProposal(input: AssistantRequestInput) {
   try {
     parsed = AssistantProposalOutputSchema.parse(JSON.parse(rawText));
   } catch {
+    if (signal?.aborted) {
+      throw new Error('aborted');
+    }
     // 1 automatic JSON repair pass
     const repairPrompt = `Fix the following JSON so it strictly conforms to { summary, suggestedBlocks, suggestedTasks, insights } without markdown fences, preserving all human-readable text in ${meta.englishName} (${meta.nativeName}):\n${rawText}`;
     rawText = await runModel(repairPrompt);

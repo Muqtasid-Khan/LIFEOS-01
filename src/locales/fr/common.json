@@ -35,7 +35,8 @@
     "enabled": "Activé",
     "disabled": "Désactivé",
     "optional": "Optionnel",
-    "required": "Obligatoire"
+    "required": "Obligatoire",
+    "stop": "Arrêter"
   },
   "nav": {
     "overview": "Aujourd’hui",
@@ -645,7 +646,12 @@
     "applySelectedBtn": "Appliquer la sélection",
     "appliedToast": "Éléments appliqués à votre espace.",
     "undoneToast": "Dernier lot de l’assistant annulé.",
-    "serverUnavailable": "Serveur indisponible, réessayez"
+    "serverUnavailable": "Serveur indisponible, réessayez",
+    "progressSteps": {
+      "preparing": "Préparation de l’emploi du temps et des tâches autorisées...",
+      "drafting": "Rédaction du plan structuré...",
+      "fitting": "Ajustement des créneaux sans chevauchement..."
+    }
   },
   "tasksPage": {
     "subtitle": "Organisez par liste, tableau Kanban ou matrice d’Eisenhower.",
@@ -1260,6 +1266,8 @@
       "no_speech": "Je n’ai rien entendu. Touchez le micro pour réessayer ou écrivez ci-dessous.",
       "network": "Erreur réseau lors de la reconnaissance vocale. Réessayez ou écrivez ci-dessous.",
       "failed": "Impossible de démarrer le micro. Écrivez votre message ci-dessous."
-    }
+    },
+    "typingIndicator": "LIO écrit",
+    "voiceUnsupportedFallback": "La voix n’est pas prise en charge par ce navigateur. Vous pouvez écrire votre message ci-dessous."
   }
 }
