@@ -18,6 +18,8 @@ import { auth, googleProvider } from '../lib/firebase.ts';
 interface AuthContextValue {
   user: User | null;
   loading: boolean;
+  redirectError: string | null;
+  clearRedirectError: () => void;
   signInWithGoogle: () => Promise<void>;
   signInWithEmail: (email: string, password: string) => Promise<void>;
   registerWithEmail: (name: string, email: string, password: string) => Promise<void>;
@@ -34,13 +36,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const { t } = useTranslation();
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
+  const [redirectErrorRaw, setRedirectErrorRaw] = useState<unknown>(null);
 
   useEffect(() => {
     getRedirectResult(auth).catch((err) => {
       console.warn('Redirect sign-in check:', err);
+      setRedirectErrorRaw(err);
     });
 
     const unsub = onAuthStateChanged(auth, (firebaseUser) => {
+      if (firebaseUser) {
+        setRedirectErrorRaw(null);
+      }
       setUser(firebaseUser);
       setLoading(false);
     });
@@ -61,8 +68,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           return t('auth.errors.differentProvider');
         case 'auth/operation-not-allowed':
           return t('auth.errors.emailNotEnabled');
-        case 'auth/unauthorized-domain':
-          return t('auth.errors.unauthorizedDomain');
+        case 'auth/unauthorized-domain': {
+          const host = typeof window !== 'undefined' ? window.location.hostname : '';
+          const projectId = auth.app.options.projectId ?? '';
+          const detailParts = [
+            host ? `host: ${host}` : '',
+            projectId ? `project: ${projectId}` : '',
+          ].filter(Boolean);
+          return detailParts.length > 0
+            ? `${t('auth.errors.unauthorizedDomain')} (${detailParts.join(', ')})`
+            : t('auth.errors.unauthorizedDomain');
+        }
         case 'auth/popup-closed-by-user':
         case 'auth/cancelled-popup-request':
           return t('auth.errors.popupClosed');
@@ -77,7 +93,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     [t]
   );
 
+  const redirectError = redirectErrorRaw ? mapAuthError(redirectErrorRaw) : null;
+  const clearRedirectError = useCallback(() => setRedirectErrorRaw(null), []);
+
   const signInWithGoogle = useCallback(async () => {
+    setRedirectErrorRaw(null);
     try {
       await signInWithPopup(auth, googleProvider);
     } catch (err) {
@@ -91,10 +111,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const signInWithEmail = useCallback(async (email: string, password: string) => {
+    setRedirectErrorRaw(null);
     await signInWithEmailAndPassword(auth, email.trim(), password);
   }, []);
 
   const registerWithEmail = useCallback(async (name: string, email: string, password: string) => {
+    setRedirectErrorRaw(null);
     const cred = await createUserWithEmailAndPassword(auth, email.trim(), password);
     await updateProfile(cred.user, { displayName: name.trim() });
     try {
@@ -131,6 +153,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       value={{
         user,
         loading,
+        redirectError,
+        clearRedirectError,
         signInWithGoogle,
         signInWithEmail,
         registerWithEmail,

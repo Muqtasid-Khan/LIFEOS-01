@@ -25,19 +25,26 @@ function loadAppletConfig(): AppletFirebaseConfig {
   }
 }
 
+export function resolveAdminProjectId(
+  appletConfig: AppletFirebaseConfig,
+  env: NodeJS.ProcessEnv = process.env
+): string | undefined {
+  const forceEnvOverride = env.VITE_FIREBASE_OVERRIDE?.trim().toLowerCase() === 'true';
+  const envProjectId = env.FIREBASE_PROJECT_ID?.trim() || env.VITE_FIREBASE_PROJECT_ID?.trim();
+  if (forceEnvOverride && envProjectId) {
+    return envProjectId;
+  }
+  return appletConfig.projectId?.trim() || envProjectId || undefined;
+}
+
 export function getAdminApp(): App | null {
   if (getApps().length > 0) {
     return getApp();
   }
 
   const appletConfig = loadAppletConfig();
-  const forceEnvOverride = process.env.VITE_FIREBASE_OVERRIDE === 'true';
-  const serviceAccountJson = process.env.FIREBASE_SERVICE_ACCOUNT_JSON;
-  const projectId =
-    (!forceEnvOverride && appletConfig.projectId) ||
-    process.env.FIREBASE_PROJECT_ID ||
-    process.env.VITE_FIREBASE_PROJECT_ID ||
-    appletConfig.projectId;
+  const serviceAccountJson = process.env.FIREBASE_SERVICE_ACCOUNT_JSON?.trim();
+  const projectId = resolveAdminProjectId(appletConfig, process.env);
 
   if (serviceAccountJson) {
     try {
@@ -52,16 +59,14 @@ export function getAdminApp(): App | null {
     }
   }
 
-  if (
-    process.env.FIREBASE_PROJECT_ID &&
-    process.env.FIREBASE_CLIENT_EMAIL &&
-    process.env.FIREBASE_PRIVATE_KEY
-  ) {
+  const clientEmail = process.env.FIREBASE_CLIENT_EMAIL?.trim();
+  const privateKey = process.env.FIREBASE_PRIVATE_KEY;
+  if (projectId && clientEmail && privateKey) {
     return initializeApp({
       credential: cert({
-        projectId: process.env.FIREBASE_PROJECT_ID,
-        clientEmail: process.env.FIREBASE_CLIENT_EMAIL,
-        privateKey: process.env.FIREBASE_PRIVATE_KEY.replace(/\\n/g, '\n'),
+        projectId,
+        clientEmail,
+        privateKey: privateKey.replace(/\\n/g, '\n'),
       }),
     });
   }

@@ -22,7 +22,7 @@
 
 ## 3. Vercel Deployment
 1. Import the repository into Vercel with Framework Preset **Vite**, Build Command `npm run build`, Output Directory `dist`.
-2. Add environment variables from `.env.example` (`VITE_FIREBASE_*` with `VITE_FIREBASE_OVERRIDE=true`, plus server-only `GEMINI_API_KEY`, `FAMILY_INVITE_SECRET`, `FIREBASE_SERVICE_ACCOUNT_JSON`, `APP_ORIGIN`).
+2. Add environment variables from `.env.example` (`VITE_FIREBASE_OVERRIDE=true`, `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN` as `<projectId>.firebaseapp.com`, `VITE_FIREBASE_PROJECT_ID`, `VITE_FIREBASE_STORAGE_BUCKET`, `VITE_FIREBASE_MESSAGING_SENDER_ID`, `VITE_FIREBASE_APP_ID`, optional `VITE_FIREBASE_DATABASE_ID` or leave unset for `(default)`, plus server-only `FIREBASE_PROJECT_ID`, `GEMINI_API_KEY`, `FAMILY_INVITE_SECRET`, `FIREBASE_SERVICE_ACCOUNT_JSON`, `APP_ORIGIN`).
 3. `vercel.json` configures SPA fallback rewrites while passing `/api/*` requests directly to `/api/**/*.ts` serverless functions (which reuse `/server/handlers/*`).
 4. Optional scheduled push notifications can invoke a Vercel Cron target protected by `CRON_SECRET`.
 

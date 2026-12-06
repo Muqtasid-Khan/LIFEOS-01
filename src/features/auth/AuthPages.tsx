@@ -98,7 +98,7 @@ function AuthShell({
 
 export function SignInPage() {
   const { t } = useTranslation();
-  const { signInWithGoogle, signInWithEmail, mapAuthError } = useAuth();
+  const { signInWithGoogle, signInWithEmail, mapAuthError, redirectError, clearRedirectError } = useAuth();
   const [serverError, setServerError] = useState<string | null>(null);
   const [googleBusy, setGoogleBusy] = useState(false);
 
@@ -117,6 +117,7 @@ export function SignInPage() {
 
   const onSubmit = async (values: z.infer<typeof schema>) => {
     setServerError(null);
+    clearRedirectError();
     try {
       await signInWithEmail(values.email, values.password);
     } catch (err) {
@@ -126,6 +127,7 @@ export function SignInPage() {
 
   const handleGoogle = async () => {
     setServerError(null);
+    clearRedirectError();
     setGoogleBusy(true);
     try {
       await signInWithGoogle();
@@ -136,14 +138,16 @@ export function SignInPage() {
     }
   };
 
+  const displayError = serverError ?? redirectError;
+
   return (
     <AuthShell title={t('auth.signInTitle')} subtitle={t('auth.signInSubtitle')}>
-      {serverError && (
+      {displayError && (
         <div
           role="alert"
           className="rounded-lg border border-[var(--status-danger)] bg-[var(--bg-subtle)] px-3.5 py-2.5 text-xs text-[var(--status-danger)]"
         >
-          {serverError}
+          {displayError}
         </div>
       )}
 
@@ -204,7 +208,7 @@ export function SignInPage() {
 
 export function RegisterPage() {
   const { t } = useTranslation();
-  const { signInWithGoogle, registerWithEmail, mapAuthError } = useAuth();
+  const { signInWithGoogle, registerWithEmail, mapAuthError, redirectError, clearRedirectError } = useAuth();
   const [serverError, setServerError] = useState<string | null>(null);
   const [googleBusy, setGoogleBusy] = useState(false);
 
@@ -224,6 +228,7 @@ export function RegisterPage() {
 
   const onSubmit = async (values: z.infer<typeof schema>) => {
     setServerError(null);
+    clearRedirectError();
     try {
       await registerWithEmail(values.name, values.email, values.password);
     } catch (err) {
@@ -233,6 +238,7 @@ export function RegisterPage() {
 
   const handleGoogle = async () => {
     setServerError(null);
+    clearRedirectError();
     setGoogleBusy(true);
     try {
       await signInWithGoogle();
@@ -243,14 +249,16 @@ export function RegisterPage() {
     }
   };
 
+  const displayError = serverError ?? redirectError;
+
   return (
     <AuthShell title={t('auth.registerTitle')} subtitle={t('auth.registerSubtitle')}>
-      {serverError && (
+      {displayError && (
         <div
           role="alert"
           className="rounded-lg border border-[var(--status-danger)] bg-[var(--bg-subtle)] px-3.5 py-2.5 text-xs text-[var(--status-danger)]"
         >
-          {serverError}
+          {displayError}
         </div>
       )}
 

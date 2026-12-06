@@ -16,43 +16,19 @@ import {
   type Firestore,
 } from 'firebase/firestore';
 import appletConfig from '../../firebase-applet-config.json';
+import {
+  normalizeAuthDomain,
+  resolveFirebaseConfigFromSources,
+  type FirebaseEnvInput,
+  type FirebaseWebConfig,
+} from '../../shared/firebaseConfig.ts';
 
-interface FirebaseWebConfig {
-  apiKey: string;
-  authDomain: string;
-  projectId: string;
-  storageBucket?: string;
-  messagingSenderId?: string;
-  appId: string;
-  firestoreDatabaseId?: string;
-}
+export { normalizeAuthDomain, resolveFirebaseConfigFromSources, type FirebaseEnvInput, type FirebaseWebConfig };
 
-function resolveFirebaseConfig(): FirebaseWebConfig {
-  const raw = appletConfig as Partial<FirebaseWebConfig>;
-  const hasProvisionedApplet = Boolean(raw.projectId && raw.projectId !== 'remixed-project-id' && raw.apiKey);
-  const forceEnvOverride = import.meta.env.VITE_FIREBASE_OVERRIDE === 'true';
-
-  if (hasProvisionedApplet && !forceEnvOverride) {
-    return raw as FirebaseWebConfig;
-  }
-
-  const envApiKey = import.meta.env.VITE_FIREBASE_API_KEY as string | undefined;
-  if (envApiKey && envApiKey.trim().length > 0) {
-    return {
-      apiKey: envApiKey.trim(),
-      authDomain: (import.meta.env.VITE_FIREBASE_AUTH_DOMAIN as string) || '',
-      projectId: (import.meta.env.VITE_FIREBASE_PROJECT_ID as string) || '',
-      storageBucket: (import.meta.env.VITE_FIREBASE_STORAGE_BUCKET as string) || undefined,
-      messagingSenderId: (import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID as string) || undefined,
-      appId: (import.meta.env.VITE_FIREBASE_APP_ID as string) || '',
-      firestoreDatabaseId: (import.meta.env.VITE_FIREBASE_DATABASE_ID as string) || undefined,
-    };
-  }
-
-  throw new Error('Firebase configuration is missing. Set VITE_FIREBASE_* variables or provision Firebase.');
-}
-
-const config = resolveFirebaseConfig();
+const config = resolveFirebaseConfigFromSources(
+  appletConfig as Partial<FirebaseWebConfig>,
+  import.meta.env as unknown as FirebaseEnvInput
+);
 const databaseId =
   config.firestoreDatabaseId && config.firestoreDatabaseId !== '(default)'
     ? config.firestoreDatabaseId
@@ -65,6 +41,7 @@ try {
   dbInstance = initializeFirestore(
     app,
     {
+      experimentalAutoDetectLongPolling: true,
       localCache: persistentLocalCache({
         tabManager: persistentMultipleTabManager(),
       }),
@@ -72,7 +49,15 @@ try {
     databaseId
   );
 } catch {
-  dbInstance = databaseId ? getFirestore(app, databaseId) : getFirestore(app);
+  try {
+    dbInstance = initializeFirestore(
+      app,
+      { experimentalAutoDetectLongPolling: true },
+      databaseId
+    );
+  } catch {
+    dbInstance = databaseId ? getFirestore(app, databaseId) : getFirestore(app);
+  }
 }
 
 export const db: Firestore = dbInstance;
@@ -85,6 +70,9 @@ setPersistence(auth, browserLocalPersistence).catch((err) => {
 });
 
 export async function testConnection(): Promise<boolean> {
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+    return false;
+  }
   try {
     await getDocFromServer(doc(db, 'test', 'connection'));
     return true;

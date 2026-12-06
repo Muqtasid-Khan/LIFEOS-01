@@ -8,9 +8,14 @@ interface RateBucket {
 
 const buckets = new Map<string, RateBucket>();
 
+function parsePositiveInt(raw: string | undefined, fallback: number): number {
+  const num = Number(raw);
+  return Number.isFinite(num) && num > 0 ? Math.floor(num) : fallback;
+}
+
 export function createRateLimiter(options?: { windowMs?: number; maxRequests?: number }) {
-  const windowMs = options?.windowMs ?? Number(process.env.RATE_LIMIT_WINDOW_MS || 3_600_000);
-  const maxRequests = options?.maxRequests ?? Number(process.env.RATE_LIMIT_MAX_REQUESTS || 60);
+  const windowMs = options?.windowMs ?? parsePositiveInt(process.env.RATE_LIMIT_WINDOW_MS, 3_600_000);
+  const maxRequests = options?.maxRequests ?? parsePositiveInt(process.env.RATE_LIMIT_MAX_REQUESTS, 60);
 
   return (req: Request, res: Response, next: NextFunction): void => {
     const authReq = req as AuthenticatedRequest;

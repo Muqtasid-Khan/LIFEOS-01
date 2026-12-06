@@ -8,12 +8,14 @@ const CreateInviteSchema = z.object({
   targetRole: z.enum(['guardian', 'adult', 'teen']),
 });
 
+const EPHEMERAL_INVITE_SECRET = randomBytes(32).toString('hex');
+
 function getInviteSigningKey(): string {
   return (
     process.env.FAMILY_INVITE_SECRET?.trim() ||
     process.env.SESSION_SECRET?.trim() ||
     process.env.GEMINI_API_KEY?.trim() ||
-    'lifeos-invite-ephemeral-signing-key'
+    EPHEMERAL_INVITE_SECRET
   );
 }
 
