@@ -88,6 +88,21 @@ service cloud.firestore {
     }
 
     // Family RBAC Helpers
+    function isHighEntropyInviteCode(code) {
+      return code is string &&
+        code.size() >= 24 &&
+        code.size() <= 128 &&
+        code.matches('^[A-Za-z0-9_-]+$');
+    }
+
+    function familyExists(familyId) {
+      return exists(/databases/$(database)/documents/families/$(familyId));
+    }
+
+    function memberExists(familyId, uid) {
+      return exists(/databases/$(database)/documents/families/$(familyId)/members/$(uid));
+    }
+
     function getFamilyDoc(familyId) {
       return get(/databases/$(database)/documents/families/$(familyId)).data;
     }
@@ -99,19 +114,44 @@ service cloud.firestore {
     function isFamilyMember(familyId) {
       return isSignedIn() &&
         isValidId(familyId) &&
-        (request.auth.uid in getFamilyDoc(familyId).memberIds || getFamilyDoc(familyId).ownerUid == request.auth.uid);
+        memberExists(familyId, request.auth.uid);
     }
 
     function isFamilyGuardianOrOwner(familyId) {
       return isSignedIn() &&
         isValidId(familyId) &&
         (
-          getFamilyDoc(familyId).ownerUid == request.auth.uid ||
+          (familyExists(familyId) && getFamilyDoc(familyId).ownerUid == request.auth.uid) ||
           (
-            exists(/databases/$(database)/documents/families/$(familyId)/members/$(request.auth.uid)) &&
+            memberExists(familyId, request.auth.uid) &&
             getFamilyMemberDoc(familyId, request.auth.uid).role in ['owner', 'guardian']
           )
         );
+    }
+
+    function isValidChildProfile(data, familyId) {
+      return data.familyId == familyId &&
+        isStringWithin(data.firstNameOrNickname, 1, 60) &&
+        data.ageBand in ['3-5', '6-9', '10-12'] &&
+        isStringWithin(data.guardianConsentAtIso, 10, 40) &&
+        data.stars is int && data.stars >= 0 && data.stars <= 100000 &&
+        isHexColor(data.avatarColor) &&
+        isNullableStringWithin(data.pinHash, 128) &&
+        isStringWithin(data.screenTimeScheduleNote, 0, 240) &&
+        data.aiAllowed == false &&
+        data.schemaVersion == 1;
+    }
+
+    function isValidSharedItem(data, familyId) {
+      return data.familyId == familyId &&
+        isValidId(data.createdByUid) &&
+        data.kind in ['event', 'chore', 'grocery', 'meal'] &&
+        isStringWithin(data.title, 1, 180) &&
+        (data.dateIso == null || isIsoDate(data.dateIso)) &&
+        isStringWithin(data.assignedToName, 0, 80) &&
+        data.done is bool &&
+        isStringWithin(data.notes, 0, 400) &&
+        data.schemaVersion == 1;
     }
 
     // -------------------------------------------------------------------------
@@ -349,7 +389,7 @@ service cloud.firestore {
       // Tasks (Phase 2 + Phase 3 extended fields)
       match /tasks/{taskId} {
         allow get: if isValidId(uid) && isValidId(taskId) && isOwner(uid);
-        allow list: if isOwner(uid) && resource.data.uid == request.auth.uid;
+        allow list: if isOwner(uid);
         allow create: if validUserOwnedCreate(uid,
           ['uid', 'title', 'notes', 'status', 'priority', 'dueDate', 'category', 'isDemo', 'schemaVersion', 'createdAt', 'updatedAt'],
           ['uid', 'title', 'notes', 'status', 'priority', 'dueDate', 'category', 'subtasks', 'tags', 'quadrant', 'estimatedMinutes', 'scheduledStart', 'scheduledEnd', 'linkedGoalId', 'linkedSubjectId', 'reminderMinutes', 'rrule', 'isDemo', 'schemaVersion', 'createdAt', 'updatedAt']
@@ -364,7 +404,7 @@ service cloud.firestore {
       // Calendars & Events
       match /calendars/{calId} {
         allow get: if isValidId(uid) && isValidId(calId) && isOwner(uid);
-        allow list: if isOwner(uid) && resource.data.uid == request.auth.uid;
+        allow list: if isOwner(uid);
         allow create: if validUserOwnedCreate(uid,
           ['uid', 'name', 'color', 'visible', 'isDefault', 'schemaVersion', 'createdAt', 'updatedAt'],
           ['uid', 'name', 'color', 'visible', 'isDefault', 'schemaVersion', 'createdAt', 'updatedAt']
@@ -380,7 +420,7 @@ service cloud.firestore {
 
       match /events/{eventId} {
         allow get: if isValidId(uid) && isValidId(eventId) && isOwner(uid);
-        allow list: if isOwner(uid) && resource.data.uid == request.auth.uid;
+        allow list: if isOwner(uid);
         allow create: if validUserOwnedCreate(uid,
           ['uid', 'calendarId', 'title', 'description', 'startIso', 'endIso', 'allDay', 'timeZone', 'rrule', 'exdates', 'overridesJson', 'location', 'reminderMinutes', 'linkedTaskId', 'isDemo', 'schemaVersion', 'createdAt', 'updatedAt'],
           ['uid', 'calendarId', 'title', 'description', 'startIso', 'endIso', 'allDay', 'timeZone', 'rrule', 'exdates', 'overridesJson', 'location', 'reminderMinutes', 'linkedTaskId', 'isDemo', 'schemaVersion', 'createdAt', 'updatedAt']
@@ -402,7 +442,7 @@ service cloud.firestore {
       // Goals
       match /goals/{goalId} {
         allow get: if isValidId(uid) && isValidId(goalId) && isOwner(uid);
-        allow list: if isOwner(uid) && resource.data.uid == request.auth.uid;
+        allow list: if isOwner(uid);
         allow create: if validUserOwnedCreate(uid,
           ['uid', 'title', 'category', 'progress', 'targetDate', 'status', 'isDemo', 'schemaVersion', 'createdAt', 'updatedAt'],
           ['uid', 'title', 'category', 'progress', 'targetDate', 'status', 'horizon', 'targetValue', 'currentValue', 'unit', 'milestones', 'isDemo', 'schemaVersion', 'createdAt', 'updatedAt']
@@ -417,7 +457,7 @@ service cloud.firestore {
       // Habits & Habit Logs
       match /habits/{habitId} {
         allow get: if isValidId(uid) && isValidId(habitId) && isOwner(uid);
-        allow list: if isOwner(uid) && resource.data.uid == request.auth.uid;
+        allow list: if isOwner(uid);
         allow create: if validUserOwnedCreate(uid,
           ['uid', 'title', 'frequency', 'graceDays', 'currentStreak', 'consistency30d', 'lastCompletedDate', 'isDemo', 'schemaVersion', 'createdAt', 'updatedAt'],
           ['uid', 'title', 'frequency', 'graceDays', 'currentStreak', 'consistency30d', 'lastCompletedDate', 'habitType', 'targetValue', 'unit', 'restDays', 'isDemo', 'schemaVersion', 'createdAt', 'updatedAt']
@@ -431,7 +471,7 @@ service cloud.firestore {
 
       match /habitLogs/{logId} {
         allow get: if isValidId(uid) && isValidId(logId) && isOwner(uid);
-        allow list: if isOwner(uid) && resource.data.uid == request.auth.uid;
+        allow list: if isOwner(uid);
         allow create: if validUserOwnedCreate(uid,
           ['uid', 'habitId', 'date', 'status', 'value', 'note', 'schemaVersion', 'createdAt', 'updatedAt'],
           ['uid', 'habitId', 'date', 'status', 'value', 'note', 'schemaVersion', 'createdAt', 'updatedAt']
@@ -449,7 +489,7 @@ service cloud.firestore {
       // Notes & Journal
       match /notes/{noteId} {
         allow get: if isValidId(uid) && isValidId(noteId) && isOwner(uid);
-        allow list: if isOwner(uid) && resource.data.uid == request.auth.uid;
+        allow list: if isOwner(uid);
         allow create: if validUserOwnedCreate(uid,
           ['uid', 'title', 'contentHtml', 'entryType', 'mood', 'tags', 'dateIso', 'pinned', 'isDemo', 'schemaVersion', 'createdAt', 'updatedAt'],
           ['uid', 'title', 'contentHtml', 'entryType', 'mood', 'tags', 'dateIso', 'pinned', 'isDemo', 'schemaVersion', 'createdAt', 'updatedAt']
@@ -470,7 +510,7 @@ service cloud.firestore {
       // Notifications
       match /notifications/{notifId} {
         allow get: if isValidId(uid) && isValidId(notifId) && isOwner(uid);
-        allow list: if isOwner(uid) && resource.data.uid == request.auth.uid;
+        allow list: if isOwner(uid);
         allow create: if validUserOwnedCreate(uid,
           ['uid', 'title', 'body', 'scheduledAtIso', 'delivered', 'acknowledged', 'kind', 'linkRoute', 'schemaVersion', 'createdAt', 'updatedAt'],
           ['uid', 'title', 'body', 'scheduledAtIso', 'delivered', 'acknowledged', 'kind', 'linkRoute', 'schemaVersion', 'createdAt', 'updatedAt']
@@ -487,7 +527,7 @@ service cloud.firestore {
       // Wage Jobs
       match /wageJobs/{entryId} {
         allow get: if isValidId(uid) && isValidId(entryId) && isOwner(uid);
-        allow list: if isOwner(uid) && resource.data.uid == request.auth.uid;
+        allow list: if isOwner(uid);
         allow create: if validUserOwnedCreate(uid,
           ['uid', 'date', 'clientOrNote', 'attendanceStatus', 'amountAgreedMinor', 'amountReceivedMinor', 'currency', 'paymentStatus', 'isDemo', 'schemaVersion', 'createdAt', 'updatedAt'],
           ['uid', 'date', 'clientOrNote', 'attendanceStatus', 'amountAgreedMinor', 'amountReceivedMinor', 'currency', 'paymentStatus', 'isDemo', 'schemaVersion', 'createdAt', 'updatedAt']
@@ -502,7 +542,7 @@ service cloud.firestore {
       // Study Module Collections
       match /semesters/{docId} {
         allow get: if isValidId(uid) && isValidId(docId) && isOwner(uid);
-        allow list: if isOwner(uid) && resource.data.uid == request.auth.uid;
+        allow list: if isOwner(uid);
         allow create: if validUserOwnedCreate(uid,
           ['uid', 'name', 'startDate', 'endDate', 'status', 'gpaScale', 'schemaVersion', 'createdAt', 'updatedAt'],
           ['uid', 'name', 'startDate', 'endDate', 'status', 'gpaScale', 'schemaVersion', 'createdAt', 'updatedAt']
@@ -518,7 +558,7 @@ service cloud.firestore {
 
       match /subjects/{docId} {
         allow get: if isValidId(uid) && isValidId(docId) && isOwner(uid);
-        allow list: if isOwner(uid) && resource.data.uid == request.auth.uid;
+        allow list: if isOwner(uid);
         allow create: if validUserOwnedCreate(uid,
           ['uid', 'semesterId', 'code', 'name', 'instructor', 'credits', 'color', 'targetAttendancePct', 'schemaVersion', 'createdAt', 'updatedAt'],
           ['uid', 'semesterId', 'code', 'name', 'instructor', 'credits', 'color', 'targetAttendancePct', 'schemaVersion', 'createdAt', 'updatedAt']
@@ -533,7 +573,7 @@ service cloud.firestore {
 
       match /timetableSlots/{docId} {
         allow get: if isValidId(uid) && isValidId(docId) && isOwner(uid);
-        allow list: if isOwner(uid) && resource.data.uid == request.auth.uid;
+        allow list: if isOwner(uid);
         allow create: if validUserOwnedCreate(uid,
           ['uid', 'subjectId', 'dayOfWeek', 'startTime', 'endTime', 'room', 'slotType', 'schemaVersion', 'createdAt', 'updatedAt'],
           ['uid', 'subjectId', 'dayOfWeek', 'startTime', 'endTime', 'room', 'slotType', 'schemaVersion', 'createdAt', 'updatedAt']
@@ -548,7 +588,7 @@ service cloud.firestore {
 
       match /assignments/{docId} {
         allow get: if isValidId(uid) && isValidId(docId) && isOwner(uid);
-        allow list: if isOwner(uid) && resource.data.uid == request.auth.uid;
+        allow list: if isOwner(uid);
         allow create: if validUserOwnedCreate(uid,
           ['uid', 'subjectId', 'title', 'dueDate', 'status', 'weightPct', 'scorePct', 'notes', 'schemaVersion', 'createdAt', 'updatedAt'],
           ['uid', 'subjectId', 'title', 'dueDate', 'status', 'weightPct', 'scorePct', 'notes', 'schemaVersion', 'createdAt', 'updatedAt']
@@ -563,7 +603,7 @@ service cloud.firestore {
 
       match /exams/{docId} {
         allow get: if isValidId(uid) && isValidId(docId) && isOwner(uid);
-        allow list: if isOwner(uid) && resource.data.uid == request.auth.uid;
+        allow list: if isOwner(uid);
         allow create: if validUserOwnedCreate(uid,
           ['uid', 'subjectId', 'title', 'examDate', 'examTime', 'location', 'syllabusTopics', 'revisionPlanJson', 'readinessPct', 'schemaVersion', 'createdAt', 'updatedAt'],
           ['uid', 'subjectId', 'title', 'examDate', 'examTime', 'location', 'syllabusTopics', 'revisionPlanJson', 'readinessPct', 'schemaVersion', 'createdAt', 'updatedAt']
@@ -579,7 +619,7 @@ service cloud.firestore {
 
       match /attendanceLogs/{docId} {
         allow get: if isValidId(uid) && isValidId(docId) && isOwner(uid);
-        allow list: if isOwner(uid) && resource.data.uid == request.auth.uid;
+        allow list: if isOwner(uid);
         allow create: if validUserOwnedCreate(uid,
           ['uid', 'subjectId', 'date', 'status', 'note', 'schemaVersion', 'createdAt', 'updatedAt'],
           ['uid', 'subjectId', 'date', 'status', 'note', 'schemaVersion', 'createdAt', 'updatedAt']
@@ -594,7 +634,7 @@ service cloud.firestore {
 
       match /grades/{docId} {
         allow get: if isValidId(uid) && isValidId(docId) && isOwner(uid);
-        allow list: if isOwner(uid) && resource.data.uid == request.auth.uid;
+        allow list: if isOwner(uid);
         allow create: if validUserOwnedCreate(uid,
           ['uid', 'semesterId', 'subjectId', 'title', 'credits', 'scorePct', 'letterGrade', 'gradePoints', 'schemaVersion', 'createdAt', 'updatedAt'],
           ['uid', 'semesterId', 'subjectId', 'title', 'credits', 'scorePct', 'letterGrade', 'gradePoints', 'schemaVersion', 'createdAt', 'updatedAt']
@@ -609,7 +649,7 @@ service cloud.firestore {
 
       match /researchProjects/{docId} {
         allow get: if isValidId(uid) && isValidId(docId) && isOwner(uid);
-        allow list: if isOwner(uid) && resource.data.uid == request.auth.uid;
+        allow list: if isOwner(uid);
         allow create: if validUserOwnedCreate(uid,
           ['uid', 'title', 'supervisor', 'stage', 'targetDate', 'milestonesJson', 'readingListJson', 'notes', 'schemaVersion', 'createdAt', 'updatedAt'],
           ['uid', 'title', 'supervisor', 'stage', 'targetDate', 'milestonesJson', 'readingListJson', 'notes', 'schemaVersion', 'createdAt', 'updatedAt']
@@ -623,7 +663,7 @@ service cloud.firestore {
 
       match /studySessions/{docId} {
         allow get: if isValidId(uid) && isValidId(docId) && isOwner(uid);
-        allow list: if isOwner(uid) && resource.data.uid == request.auth.uid;
+        allow list: if isOwner(uid);
         allow create: if validUserOwnedCreate(uid,
           ['uid', 'subjectId', 'durationMinutes', 'dateIso', 'mode', 'notes', 'schemaVersion', 'createdAt', 'updatedAt'],
           ['uid', 'subjectId', 'durationMinutes', 'dateIso', 'mode', 'notes', 'schemaVersion', 'createdAt', 'updatedAt']
@@ -639,7 +679,7 @@ service cloud.firestore {
       // Work & Home Collections
       match /workProjects/{docId} {
         allow get: if isValidId(uid) && isValidId(docId) && isOwner(uid);
-        allow list: if isOwner(uid) && resource.data.uid == request.auth.uid;
+        allow list: if isOwner(uid);
         allow create: if validUserOwnedCreate(uid,
           ['uid', 'title', 'clientOrTeam', 'status', 'deadline', 'progress', 'notes', 'schemaVersion', 'createdAt', 'updatedAt'],
           ['uid', 'title', 'clientOrTeam', 'status', 'deadline', 'progress', 'notes', 'schemaVersion', 'createdAt', 'updatedAt']
@@ -654,7 +694,7 @@ service cloud.firestore {
 
       match /meetings/{docId} {
         allow get: if isValidId(uid) && isValidId(docId) && isOwner(uid);
-        allow list: if isOwner(uid) && resource.data.uid == request.auth.uid;
+        allow list: if isOwner(uid);
         allow create: if validUserOwnedCreate(uid,
           ['uid', 'projectId', 'title', 'dateIso', 'timeStr', 'attendees', 'agenda', 'notes', 'schemaVersion', 'createdAt', 'updatedAt'],
           ['uid', 'projectId', 'title', 'dateIso', 'timeStr', 'attendees', 'agenda', 'notes', 'schemaVersion', 'createdAt', 'updatedAt']
@@ -668,7 +708,7 @@ service cloud.firestore {
 
       match /skills/{docId} {
         allow get: if isValidId(uid) && isValidId(docId) && isOwner(uid);
-        allow list: if isOwner(uid) && resource.data.uid == request.auth.uid;
+        allow list: if isOwner(uid);
         allow create: if validUserOwnedCreate(uid,
           ['uid', 'name', 'currentLevel', 'targetLevel', 'hoursLogged', 'nextStep', 'schemaVersion', 'createdAt', 'updatedAt'],
           ['uid', 'name', 'currentLevel', 'targetLevel', 'hoursLogged', 'nextStep', 'schemaVersion', 'createdAt', 'updatedAt']
@@ -682,7 +722,7 @@ service cloud.firestore {
 
       match /chores/{docId} {
         allow get: if isValidId(uid) && isValidId(docId) && isOwner(uid);
-        allow list: if isOwner(uid) && resource.data.uid == request.auth.uid;
+        allow list: if isOwner(uid);
         allow create: if validUserOwnedCreate(uid,
           ['uid', 'title', 'frequency', 'assignee', 'lastDoneDate', 'nextDueDate', 'completed', 'schemaVersion', 'createdAt', 'updatedAt'],
           ['uid', 'title', 'frequency', 'assignee', 'lastDoneDate', 'nextDueDate', 'completed', 'schemaVersion', 'createdAt', 'updatedAt']
@@ -696,7 +736,7 @@ service cloud.firestore {
 
       match /groceryItems/{docId} {
         allow get: if isValidId(uid) && isValidId(docId) && isOwner(uid);
-        allow list: if isOwner(uid) && resource.data.uid == request.auth.uid;
+        allow list: if isOwner(uid);
         allow create: if validUserOwnedCreate(uid,
           ['uid', 'name', 'quantity', 'category', 'checked', 'fromMealPlanId', 'schemaVersion', 'createdAt', 'updatedAt'],
           ['uid', 'name', 'quantity', 'category', 'checked', 'fromMealPlanId', 'schemaVersion', 'createdAt', 'updatedAt']
@@ -710,7 +750,7 @@ service cloud.firestore {
 
       match /mealPlans/{docId} {
         allow get: if isValidId(uid) && isValidId(docId) && isOwner(uid);
-        allow list: if isOwner(uid) && resource.data.uid == request.auth.uid;
+        allow list: if isOwner(uid);
         allow create: if validUserOwnedCreate(uid,
           ['uid', 'dateIso', 'mealType', 'title', 'ingredients', 'notes', 'schemaVersion', 'createdAt', 'updatedAt'],
           ['uid', 'dateIso', 'mealType', 'title', 'ingredients', 'notes', 'schemaVersion', 'createdAt', 'updatedAt']
@@ -726,7 +766,7 @@ service cloud.firestore {
       // Spiritual Collections (Owner Only)
       match /spiritualPrayerLogs/{dateStr} {
         allow get: if isValidId(uid) && isIsoDate(dateStr) && isOwner(uid);
-        allow list: if isOwner(uid) && resource.data.uid == request.auth.uid;
+        allow list: if isOwner(uid);
         allow create: if validUserOwnedCreate(uid,
           ['uid', 'date', 'fajr', 'dhuhr', 'asr', 'maghrib', 'isha', 'tahajjud', 'taraweeh', 'fastingStatus', 'sadaqahMinor', 'sadaqahCurrency', 'notes', 'schemaVersion', 'createdAt', 'updatedAt'],
           ['uid', 'date', 'fajr', 'dhuhr', 'asr', 'maghrib', 'isha', 'tahajjud', 'taraweeh', 'fastingStatus', 'sadaqahMinor', 'sadaqahCurrency', 'notes', 'schemaVersion', 'createdAt', 'updatedAt']
@@ -748,7 +788,7 @@ service cloud.firestore {
 
       match /spiritualPractices/{docId} {
         allow get: if isValidId(uid) && isValidId(docId) && isOwner(uid);
-        allow list: if isOwner(uid) && resource.data.uid == request.auth.uid;
+        allow list: if isOwner(uid);
         allow create: if validUserOwnedCreate(uid,
           ['uid', 'title', 'kind', 'textBody', 'targetCount', 'completedTodayCount', 'lastDate', 'schemaVersion', 'createdAt', 'updatedAt'],
           ['uid', 'title', 'kind', 'textBody', 'targetCount', 'completedTodayCount', 'lastDate', 'schemaVersion', 'createdAt', 'updatedAt']
@@ -765,7 +805,7 @@ service cloud.firestore {
       // Personal Finance Collections (Strictly Private to Owner, Minor Units)
       match /financeTransactions/{docId} {
         allow get: if isValidId(uid) && isValidId(docId) && isOwner(uid);
-        allow list: if isOwner(uid) && resource.data.uid == request.auth.uid;
+        allow list: if isOwner(uid);
         allow create: if validUserOwnedCreate(uid,
           ['uid', 'txType', 'amountMinor', 'currency', 'exchangeRateToPrimary', 'category', 'walletLabel', 'dateIso', 'note', 'isDemo', 'schemaVersion', 'createdAt', 'updatedAt'],
           ['uid', 'txType', 'amountMinor', 'currency', 'exchangeRateToPrimary', 'category', 'walletLabel', 'dateIso', 'note', 'isDemo', 'schemaVersion', 'createdAt', 'updatedAt']
@@ -781,7 +821,7 @@ service cloud.firestore {
 
       match /financeBudgets/{docId} {
         allow get: if isValidId(uid) && isValidId(docId) && isOwner(uid);
-        allow list: if isOwner(uid) && resource.data.uid == request.auth.uid;
+        allow list: if isOwner(uid);
         allow create: if validUserOwnedCreate(uid,
           ['uid', 'category', 'monthKey', 'limitMinor', 'currency', 'schemaVersion', 'createdAt', 'updatedAt'],
           ['uid', 'category', 'monthKey', 'limitMinor', 'currency', 'schemaVersion', 'createdAt', 'updatedAt']
@@ -795,7 +835,7 @@ service cloud.firestore {
 
       match /financeSavings/{docId} {
         allow get: if isValidId(uid) && isValidId(docId) && isOwner(uid);
-        allow list: if isOwner(uid) && resource.data.uid == request.auth.uid;
+        allow list: if isOwner(uid);
         allow create: if validUserOwnedCreate(uid,
           ['uid', 'title', 'targetMinor', 'currentMinor', 'currency', 'targetDate', 'notes', 'schemaVersion', 'createdAt', 'updatedAt'],
           ['uid', 'title', 'targetMinor', 'currentMinor', 'currency', 'targetDate', 'notes', 'schemaVersion', 'createdAt', 'updatedAt']
@@ -810,7 +850,7 @@ service cloud.firestore {
 
       match /financeBills/{docId} {
         allow get: if isValidId(uid) && isValidId(docId) && isOwner(uid);
-        allow list: if isOwner(uid) && resource.data.uid == request.auth.uid;
+        allow list: if isOwner(uid);
         allow create: if validUserOwnedCreate(uid,
           ['uid', 'title', 'amountMinor', 'currency', 'dueDate', 'frequency', 'paidForCurrentCycle', 'linkToHome', 'schemaVersion', 'createdAt', 'updatedAt'],
           ['uid', 'title', 'amountMinor', 'currency', 'dueDate', 'frequency', 'paidForCurrentCycle', 'linkToHome', 'schemaVersion', 'createdAt', 'updatedAt']
@@ -826,7 +866,7 @@ service cloud.firestore {
 
       match /financeAssets/{docId} {
         allow get: if isValidId(uid) && isValidId(docId) && isOwner(uid);
-        allow list: if isOwner(uid) && resource.data.uid == request.auth.uid;
+        allow list: if isOwner(uid);
         allow create: if validUserOwnedCreate(uid,
           ['uid', 'entryKind', 'title', 'amountMinor', 'currency', 'category', 'schemaVersion', 'createdAt', 'updatedAt'],
           ['uid', 'entryKind', 'title', 'amountMinor', 'currency', 'category', 'schemaVersion', 'createdAt', 'updatedAt']
@@ -842,7 +882,7 @@ service cloud.firestore {
       // AI Plans History
       match /aiPlans/{docId} {
         allow get: if isValidId(uid) && isValidId(docId) && isOwner(uid);
-        allow list: if isOwner(uid) && resource.data.uid == request.auth.uid;
+        allow list: if isOwner(uid);
         allow create: if validUserOwnedCreate(uid,
           ['uid', 'actionType', 'promptSummary', 'proposalJson', 'applied', 'undone', 'schemaVersion', 'createdAt', 'updatedAt'],
           ['uid', 'actionType', 'promptSummary', 'proposalJson', 'applied', 'undone', 'schemaVersion', 'createdAt', 'updatedAt']
@@ -861,10 +901,12 @@ service cloud.firestore {
     // -------------------------------------------------------------------------
     match /families/{familyId} {
       allow get: if isValidId(familyId) && isSignedIn() &&
-        (request.auth.uid in existing().memberIds || existing().ownerUid == request.auth.uid);
+        (memberExists(familyId, request.auth.uid) || existing().ownerUid == request.auth.uid);
       allow list: if isSignedIn() && request.auth.uid in resource.data.memberIds;
 
       allow create: if isValidId(familyId) && isSignedIn() &&
+        incoming().keys().hasAll(['ownerUid', 'name', 'memberIds', 'schemaVersion', 'createdAt', 'updatedAt']) &&
+        incoming().keys().hasOnly(['ownerUid', 'name', 'memberIds', 'schemaVersion', 'createdAt', 'updatedAt']) &&
         incoming().ownerUid == request.auth.uid &&
         isStringWithin(incoming().name, 1, 100) &&
         incoming().memberIds is list &&
@@ -877,132 +919,242 @@ service cloud.firestore {
         hasValidTimestampsOnUpdate(incoming()) &&
         incoming().ownerUid == existing().ownerUid &&
         incoming().schemaVersion == 1 &&
+        incoming().keys().hasOnly(['ownerUid', 'name', 'memberIds', 'schemaVersion', 'createdAt', 'updatedAt']) &&
         incoming().memberIds is list &&
         incoming().memberIds.size() >= 1 &&
         incoming().memberIds.size() <= 12 &&
+        existing().ownerUid in incoming().memberIds &&
         (
-          existing().ownerUid == request.auth.uid ||
+          // Owner may rename family or manage memberIds (while keeping ownerUid in memberIds)
+          (
+            existing().ownerUid == request.auth.uid &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['name', 'memberIds', 'updatedAt']) &&
+            isStringWithin(incoming().name, 1, 100)
+          ) ||
+          // Guardian may remove a non-owner member from memberIds
+          (
+            isFamilyGuardianOrOwner(familyId) &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['memberIds', 'updatedAt']) &&
+            incoming().name == existing().name &&
+            incoming().memberIds.size() == existing().memberIds.size() - 1 &&
+            existing().memberIds.hasAll(incoming().memberIds)
+          ) ||
+          // Non-owner member leaving may remove ONLY their own uid from memberIds
+          (
+            request.auth.uid != existing().ownerUid &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['memberIds', 'updatedAt']) &&
+            incoming().name == existing().name &&
+            request.auth.uid in existing().memberIds &&
+            !(request.auth.uid in incoming().memberIds) &&
+            incoming().memberIds.size() == existing().memberIds.size() - 1 &&
+            existing().memberIds.hasAll(incoming().memberIds) &&
+            existing().memberIds.hasOnly(incoming().memberIds.concat([request.auth.uid]))
+          ) ||
+          // Non-owner joining may add ONLY request.auth.uid to memberIds after member doc exists
           (
             incoming().diff(existing()).affectedKeys().hasOnly(['memberIds', 'updatedAt']) &&
             incoming().name == existing().name &&
+            !(request.auth.uid in existing().memberIds) &&
+            request.auth.uid in incoming().memberIds &&
             incoming().memberIds.size() == existing().memberIds.size() + 1 &&
             incoming().memberIds.hasAll(existing().memberIds) &&
-            (request.auth.uid in incoming().memberIds) &&
-            exists(/databases/$(database)/documents/families/$(familyId)/members/$(request.auth.uid))
+            incoming().memberIds.hasOnly(existing().memberIds.concat([request.auth.uid])) &&
+            memberExists(familyId, request.auth.uid)
           )
         );
 
       allow delete: if isValidId(familyId) && isSignedIn() && existing().ownerUid == request.auth.uid;
 
       match /members/{memberUid} {
-        allow get: if isValidId(familyId) && isValidId(memberUid) && isFamilyMember(familyId);
+        allow get: if isValidId(familyId) && isValidId(memberUid) &&
+          (isOwner(memberUid) || isFamilyMember(familyId));
         allow list: if isFamilyMember(familyId);
         allow create: if isValidId(familyId) && isValidId(memberUid) && isSignedIn() &&
+          incoming().keys().hasAll(['uid', 'displayName', 'role', 'inviteCodeUsed', 'schemaVersion', 'createdAt', 'updatedAt']) &&
+          incoming().keys().hasOnly(['uid', 'displayName', 'role', 'inviteCodeUsed', 'schemaVersion', 'createdAt', 'updatedAt']) &&
           incoming().uid == memberUid &&
+          isStringWithin(incoming().displayName, 1, 100) &&
           incoming().schemaVersion == 1 &&
           hasValidTimestampsOnCreate(incoming()) &&
           (
             (
+              familyExists(familyId) &&
               getFamilyDoc(familyId).ownerUid == request.auth.uid &&
-              incoming().role in ['owner', 'guardian', 'adult', 'teen']
+              (
+                (memberUid == request.auth.uid && incoming().role == 'owner' && incoming().inviteCodeUsed == null) ||
+                (memberUid != request.auth.uid && incoming().role in ['guardian', 'adult', 'teen'] && (incoming().inviteCodeUsed == null || isHighEntropyInviteCode(incoming().inviteCodeUsed)))
+              )
             ) ||
             (
               memberUid == request.auth.uid &&
               incoming().role in ['guardian', 'adult', 'teen'] &&
               incoming().inviteCodeUsed is string &&
-              isValidId(incoming().inviteCodeUsed) &&
+              isHighEntropyInviteCode(incoming().inviteCodeUsed) &&
+              exists(/databases/$(database)/documents/families/$(familyId)/invites/$(incoming().inviteCodeUsed)) &&
+              get(/databases/$(database)/documents/families/$(familyId)/invites/$(incoming().inviteCodeUsed)).data.used == true &&
               get(/databases/$(database)/documents/families/$(familyId)/invites/$(incoming().inviteCodeUsed)).data.usedByUid == request.auth.uid &&
-              get(/databases/$(database)/documents/families/$(familyId)/invites/$(incoming().inviteCodeUsed)).data.targetRole == incoming().role
+              get(/databases/$(database)/documents/families/$(familyId)/invites/$(incoming().inviteCodeUsed)).data.targetRole == incoming().role &&
+              get(/databases/$(database)/documents/families/$(familyId)/invites/$(incoming().inviteCodeUsed)).data.expiresAtMs > request.time.toMillis()
             )
           );
         allow update: if isValidId(familyId) && isValidId(memberUid) && isFamilyGuardianOrOwner(familyId) &&
+          familyExists(familyId) &&
+          incoming().keys().hasOnly(['uid', 'displayName', 'role', 'inviteCodeUsed', 'schemaVersion', 'createdAt', 'updatedAt']) &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'role', 'updatedAt']) &&
           incoming().uid == existing().uid &&
-          incoming().role in ['owner', 'guardian', 'adult', 'teen'] &&
+          incoming().inviteCodeUsed == existing().inviteCodeUsed &&
+          incoming().schemaVersion == 1 &&
+          isStringWithin(incoming().displayName, 1, 100) &&
+          (
+            (memberUid == getFamilyDoc(familyId).ownerUid && incoming().role == 'owner') ||
+            (memberUid != getFamilyDoc(familyId).ownerUid && incoming().role in ['guardian', 'adult', 'teen'])
+          ) &&
           hasValidTimestampsOnUpdate(incoming());
         allow delete: if isValidId(familyId) && isValidId(memberUid) &&
-          (isFamilyGuardianOrOwner(familyId) || isOwner(memberUid));
+          familyExists(familyId) &&
+          (
+            getFamilyDoc(familyId).ownerUid == request.auth.uid ||
+            (memberUid != getFamilyDoc(familyId).ownerUid && (isFamilyGuardianOrOwner(familyId) || isOwner(memberUid)))
+          );
       }
 
       match /invites/{inviteCode} {
-        allow get: if isValidId(familyId) && isValidId(inviteCode) && isSignedIn();
+        allow get: if isValidId(familyId) && isHighEntropyInviteCode(inviteCode) && isSignedIn();
         allow list: if isFamilyGuardianOrOwner(familyId);
-        allow create: if isValidId(familyId) && isValidId(inviteCode) && isFamilyGuardianOrOwner(familyId) &&
+        allow create: if isValidId(familyId) && isHighEntropyInviteCode(inviteCode) && isFamilyGuardianOrOwner(familyId) &&
+          incoming().keys().hasAll(['familyId', 'familyName', 'createdByUid', 'targetRole', 'expiresAtMs', 'used', 'usedByUid', 'signature', 'schemaVersion', 'createdAt', 'updatedAt']) &&
+          incoming().keys().hasOnly(['familyId', 'familyName', 'createdByUid', 'targetRole', 'expiresAtMs', 'used', 'usedByUid', 'signature', 'schemaVersion', 'createdAt', 'updatedAt']) &&
           incoming().familyId == familyId &&
+          isStringWithin(incoming().familyName, 1, 100) &&
           incoming().createdByUid == request.auth.uid &&
           incoming().targetRole in ['guardian', 'adult', 'teen'] &&
           incoming().used == false &&
           incoming().usedByUid == null &&
           incoming().expiresAtMs is int &&
+          incoming().expiresAtMs > request.time.toMillis() &&
+          incoming().expiresAtMs <= request.time.toMillis() + 604800000 &&
+          isStringWithin(incoming().signature, 16, 128) &&
           incoming().schemaVersion == 1 &&
           hasValidTimestampsOnCreate(incoming());
-        allow update: if isValidId(familyId) && isValidId(inviteCode) && isSignedIn() &&
+        allow update: if isValidId(familyId) && isHighEntropyInviteCode(inviteCode) && isSignedIn() &&
           hasValidTimestampsOnUpdate(incoming()) &&
+          incoming().keys().hasOnly(['familyId', 'familyName', 'createdByUid', 'targetRole', 'expiresAtMs', 'used', 'usedByUid', 'signature', 'schemaVersion', 'createdAt', 'updatedAt']) &&
           incoming().familyId == existing().familyId &&
+          incoming().familyName == existing().familyName &&
           incoming().createdByUid == existing().createdByUid &&
           incoming().targetRole == existing().targetRole &&
+          incoming().expiresAtMs == existing().expiresAtMs &&
+          incoming().signature == existing().signature &&
+          incoming().schemaVersion == 1 &&
+          existing().expiresAtMs > request.time.toMillis() &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['used', 'usedByUid', 'updatedAt']) &&
           (
             isFamilyGuardianOrOwner(familyId) ||
             (
               existing().used == false &&
+              existing().usedByUid == null &&
               incoming().used == true &&
-              incoming().usedByUid == request.auth.uid &&
-              incoming().diff(existing()).affectedKeys().hasOnly(['used', 'usedByUid', 'updatedAt'])
+              incoming().usedByUid == request.auth.uid
             )
           );
-        allow delete: if isValidId(familyId) && isValidId(inviteCode) && isFamilyGuardianOrOwner(familyId);
+        allow delete: if isValidId(familyId) && isHighEntropyInviteCode(inviteCode) && isFamilyGuardianOrOwner(familyId);
       }
 
       match /children/{childId} {
-        allow get: if isValidId(familyId) && isValidId(childId) && isFamilyMember(familyId);
-        allow list: if isFamilyMember(familyId);
+        allow get: if isValidId(familyId) && isValidId(childId) && isFamilyGuardianOrOwner(familyId);
+        allow list: if isFamilyGuardianOrOwner(familyId);
         allow create: if isValidId(familyId) && isValidId(childId) && isFamilyGuardianOrOwner(familyId) &&
-          incoming().familyId == familyId &&
-          isStringWithin(incoming().firstNameOrNickname, 1, 60) &&
-          incoming().ageBand in ['3-5', '6-9', '10-12'] &&
-          incoming().stars is int && incoming().stars >= 0 &&
-          incoming().aiAllowed == false &&
-          incoming().schemaVersion == 1 &&
+          incoming().keys().hasAll(['familyId', 'firstNameOrNickname', 'ageBand', 'guardianConsentAtIso', 'stars', 'avatarColor', 'pinHash', 'screenTimeScheduleNote', 'aiAllowed', 'schemaVersion', 'createdAt', 'updatedAt']) &&
+          incoming().keys().hasOnly(['familyId', 'firstNameOrNickname', 'ageBand', 'guardianConsentAtIso', 'stars', 'avatarColor', 'pinHash', 'screenTimeScheduleNote', 'aiAllowed', 'schemaVersion', 'createdAt', 'updatedAt']) &&
+          isValidChildProfile(incoming(), familyId) &&
           hasValidTimestampsOnCreate(incoming());
-        allow update: if isValidId(familyId) && isValidId(childId) && isFamilyMember(familyId) &&
+        allow update: if isValidId(familyId) && isValidId(childId) && isFamilyGuardianOrOwner(familyId) &&
+          incoming().keys().hasOnly(['familyId', 'firstNameOrNickname', 'ageBand', 'guardianConsentAtIso', 'stars', 'avatarColor', 'pinHash', 'screenTimeScheduleNote', 'aiAllowed', 'schemaVersion', 'createdAt', 'updatedAt']) &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['firstNameOrNickname', 'ageBand', 'stars', 'avatarColor', 'pinHash', 'screenTimeScheduleNote', 'updatedAt']) &&
           incoming().familyId == existing().familyId &&
-          incoming().aiAllowed == false &&
-          incoming().stars is int && incoming().stars >= 0 &&
+          incoming().guardianConsentAtIso == existing().guardianConsentAtIso &&
+          isValidChildProfile(incoming(), familyId) &&
           hasValidTimestampsOnUpdate(incoming());
         allow delete: if isValidId(familyId) && isValidId(childId) && isFamilyGuardianOrOwner(familyId);
 
         match /childTasks/{docId} {
-          allow get: if isFamilyMember(familyId);
-          allow list: if isFamilyMember(familyId);
-          allow create: if isFamilyGuardianOrOwner(familyId) && incoming().familyId == familyId && incoming().childId == childId &&
+          allow get: if isValidId(familyId) && isValidId(childId) && isValidId(docId) && isFamilyGuardianOrOwner(familyId);
+          allow list: if isFamilyGuardianOrOwner(familyId);
+          allow create: if isValidId(familyId) && isValidId(childId) && isValidId(docId) && isFamilyGuardianOrOwner(familyId) &&
+            incoming().keys().hasAll(['familyId', 'childId', 'title', 'starsReward', 'completedToday', 'lastCompletedDate', 'schemaVersion', 'createdAt', 'updatedAt']) &&
+            incoming().keys().hasOnly(['familyId', 'childId', 'title', 'starsReward', 'completedToday', 'lastCompletedDate', 'schemaVersion', 'createdAt', 'updatedAt']) &&
+            incoming().familyId == familyId &&
+            incoming().childId == childId &&
+            isStringWithin(incoming().title, 1, 120) &&
             incoming().starsReward is int && incoming().starsReward >= 1 && incoming().starsReward <= 20 &&
+            incoming().completedToday is bool &&
+            (incoming().lastCompletedDate == null || isIsoDate(incoming().lastCompletedDate)) &&
+            incoming().schemaVersion == 1 &&
             hasValidTimestampsOnCreate(incoming());
-          allow update: if isFamilyMember(familyId) && incoming().familyId == existing().familyId && incoming().childId == existing().childId &&
+          allow update: if isValidId(familyId) && isValidId(childId) && isValidId(docId) && isFamilyGuardianOrOwner(familyId) &&
+            incoming().keys().hasOnly(['familyId', 'childId', 'title', 'starsReward', 'completedToday', 'lastCompletedDate', 'schemaVersion', 'createdAt', 'updatedAt']) &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['title', 'starsReward', 'completedToday', 'lastCompletedDate', 'updatedAt']) &&
+            incoming().familyId == existing().familyId &&
+            incoming().childId == existing().childId &&
+            incoming().schemaVersion == 1 &&
+            isStringWithin(incoming().title, 1, 120) &&
+            incoming().starsReward is int && incoming().starsReward >= 1 && incoming().starsReward <= 20 &&
+            incoming().completedToday is bool &&
+            (incoming().lastCompletedDate == null || isIsoDate(incoming().lastCompletedDate)) &&
             hasValidTimestampsOnUpdate(incoming());
-          allow delete: if isFamilyGuardianOrOwner(familyId);
+          allow delete: if isValidId(familyId) && isValidId(childId) && isValidId(docId) && isFamilyGuardianOrOwner(familyId);
         }
 
         match /childRewards/{docId} {
-          allow get: if isFamilyMember(familyId);
-          allow list: if isFamilyMember(familyId);
-          allow create: if isFamilyGuardianOrOwner(familyId) && incoming().familyId == familyId && incoming().childId == childId &&
-            incoming().starCost is int && incoming().starCost >= 1 &&
+          allow get: if isValidId(familyId) && isValidId(childId) && isValidId(docId) && isFamilyGuardianOrOwner(familyId);
+          allow list: if isFamilyGuardianOrOwner(familyId);
+          allow create: if isValidId(familyId) && isValidId(childId) && isValidId(docId) && isFamilyGuardianOrOwner(familyId) &&
+            incoming().keys().hasAll(['familyId', 'childId', 'title', 'starCost', 'status', 'schemaVersion', 'createdAt', 'updatedAt']) &&
+            incoming().keys().hasOnly(['familyId', 'childId', 'title', 'starCost', 'status', 'schemaVersion', 'createdAt', 'updatedAt']) &&
+            incoming().familyId == familyId &&
+            incoming().childId == childId &&
+            isStringWithin(incoming().title, 1, 120) &&
+            incoming().starCost is int && incoming().starCost >= 1 && incoming().starCost <= 1000 &&
             incoming().status in ['available', 'requested', 'approved', 'redeemed'] &&
+            incoming().schemaVersion == 1 &&
             hasValidTimestampsOnCreate(incoming());
-          allow update: if isFamilyMember(familyId) && incoming().familyId == existing().familyId && incoming().childId == existing().childId &&
+          allow update: if isValidId(familyId) && isValidId(childId) && isValidId(docId) && isFamilyGuardianOrOwner(familyId) &&
+            incoming().keys().hasOnly(['familyId', 'childId', 'title', 'starCost', 'status', 'schemaVersion', 'createdAt', 'updatedAt']) &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['title', 'starCost', 'status', 'updatedAt']) &&
+            incoming().familyId == existing().familyId &&
+            incoming().childId == existing().childId &&
+            incoming().schemaVersion == 1 &&
+            isStringWithin(incoming().title, 1, 120) &&
+            incoming().starCost is int && incoming().starCost >= 1 && incoming().starCost <= 1000 &&
             incoming().status in ['available', 'requested', 'approved', 'redeemed'] &&
-            (isFamilyGuardianOrOwner(familyId) || incoming().status in ['requested', 'available']) &&
             hasValidTimestampsOnUpdate(incoming());
-          allow delete: if isFamilyGuardianOrOwner(familyId);
+          allow delete: if isValidId(familyId) && isValidId(childId) && isValidId(docId) && isFamilyGuardianOrOwner(familyId);
         }
 
         match /childReadingLogs/{docId} {
-          allow get: if isFamilyMember(familyId);
-          allow list: if isFamilyMember(familyId);
-          allow create: if isFamilyMember(familyId) && incoming().familyId == familyId && incoming().childId == childId &&
+          allow get: if isValidId(familyId) && isValidId(childId) && isValidId(docId) && isFamilyGuardianOrOwner(familyId);
+          allow list: if isFamilyGuardianOrOwner(familyId);
+          allow create: if isValidId(familyId) && isValidId(childId) && isValidId(docId) && isFamilyGuardianOrOwner(familyId) &&
+            incoming().keys().hasAll(['familyId', 'childId', 'bookTitle', 'minutesRead', 'dateIso', 'schemaVersion', 'createdAt', 'updatedAt']) &&
+            incoming().keys().hasOnly(['familyId', 'childId', 'bookTitle', 'minutesRead', 'dateIso', 'schemaVersion', 'createdAt', 'updatedAt']) &&
+            incoming().familyId == familyId &&
+            incoming().childId == childId &&
+            isStringWithin(incoming().bookTitle, 1, 140) &&
             incoming().minutesRead is int && incoming().minutesRead >= 1 && incoming().minutesRead <= 600 &&
+            isIsoDate(incoming().dateIso) &&
+            incoming().schemaVersion == 1 &&
             hasValidTimestampsOnCreate(incoming());
-          allow update: if isFamilyMember(familyId) && hasValidTimestampsOnUpdate(incoming());
-          allow delete: if isFamilyGuardianOrOwner(familyId);
+          allow update: if isValidId(familyId) && isValidId(childId) && isValidId(docId) && isFamilyGuardianOrOwner(familyId) &&
+            incoming().keys().hasOnly(['familyId', 'childId', 'bookTitle', 'minutesRead', 'dateIso', 'schemaVersion', 'createdAt', 'updatedAt']) &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['bookTitle', 'minutesRead', 'dateIso', 'updatedAt']) &&
+            incoming().familyId == existing().familyId &&
+            incoming().childId == existing().childId &&
+            incoming().schemaVersion == 1 &&
+            isStringWithin(incoming().bookTitle, 1, 140) &&
+            incoming().minutesRead is int && incoming().minutesRead >= 1 && incoming().minutesRead <= 600 &&
+            isIsoDate(incoming().dateIso) &&
+            hasValidTimestampsOnUpdate(incoming());
+          allow delete: if isValidId(familyId) && isValidId(childId) && isValidId(docId) && isFamilyGuardianOrOwner(familyId);
         }
       }
 
@@ -1010,17 +1162,22 @@ service cloud.firestore {
         allow get: if isValidId(familyId) && isValidId(docId) && isFamilyMember(familyId);
         allow list: if isFamilyMember(familyId);
         allow create: if isValidId(familyId) && isValidId(docId) && isFamilyMember(familyId) &&
-          incoming().familyId == familyId &&
+          incoming().keys().hasAll(['familyId', 'createdByUid', 'kind', 'title', 'dateIso', 'assignedToName', 'done', 'notes', 'schemaVersion', 'createdAt', 'updatedAt']) &&
+          incoming().keys().hasOnly(['familyId', 'createdByUid', 'kind', 'title', 'dateIso', 'assignedToName', 'done', 'notes', 'schemaVersion', 'createdAt', 'updatedAt']) &&
           incoming().createdByUid == request.auth.uid &&
-          incoming().kind in ['event', 'chore', 'grocery', 'meal'] &&
-          isStringWithin(incoming().title, 1, 180) &&
-          incoming().done is bool &&
-          incoming().schemaVersion == 1 &&
+          isValidSharedItem(incoming(), familyId) &&
           hasValidTimestampsOnCreate(incoming());
         allow update: if isValidId(familyId) && isValidId(docId) && isFamilyMember(familyId) &&
+          (existing().createdByUid == request.auth.uid || isFamilyGuardianOrOwner(familyId)) &&
+          incoming().keys().hasOnly(['familyId', 'createdByUid', 'kind', 'title', 'dateIso', 'assignedToName', 'done', 'notes', 'schemaVersion', 'createdAt', 'updatedAt']) &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['title', 'dateIso', 'assignedToName', 'done', 'notes', 'updatedAt']) &&
           incoming().familyId == existing().familyId &&
+          incoming().createdByUid == existing().createdByUid &&
+          incoming().kind == existing().kind &&
+          isValidSharedItem(incoming(), familyId) &&
           hasValidTimestampsOnUpdate(incoming());
-        allow delete: if isValidId(familyId) && isValidId(docId) && isFamilyMember(familyId);
+        allow delete: if isValidId(familyId) && isValidId(docId) && isFamilyMember(familyId) &&
+          (existing().createdByUid == request.auth.uid || isFamilyGuardianOrOwner(familyId));
       }
     }
   }

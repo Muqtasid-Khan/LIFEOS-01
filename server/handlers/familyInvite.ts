@@ -31,7 +31,7 @@ export function handleCreateFamilyInvite(req: AuthenticatedRequest, res: Respons
     return;
   }
 
-  const inviteCode = randomBytes(6).toString('hex').toUpperCase(); // 12 uppercase hex chars
+  const inviteCode = randomBytes(16).toString('hex').toUpperCase(); // 32 uppercase hex chars (128-bit entropy)
   const expiresAtMs = Date.now() + 72 * 60 * 60 * 1000;
   const payloadStr = `${parsed.data.familyId}:${inviteCode}:${parsed.data.targetRole}:${expiresAtMs}:${req.user.uid}`;
   const signature = createHmac('sha256', getInviteSigningKey()).update(payloadStr).digest('hex');

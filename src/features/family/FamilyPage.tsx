@@ -356,6 +356,16 @@ export function FamilyPage() {
     });
   }, [user, selectedFamilyId]);
 
+  const activeFamily = families.find((f) => f.id === selectedFamilyId) ?? null;
+  const currentMember = user ? members.find((m) => m.id === user.uid) ?? null : null;
+  const isGuardianOrOwner = Boolean(
+    user &&
+      activeFamily &&
+      (activeFamily.data.ownerUid === user.uid ||
+        currentMember?.data.role === 'owner' ||
+        currentMember?.data.role === 'guardian')
+  );
+
   useEffect(() => {
     if (!selectedFamilyId) {
       setMembers([]);
@@ -366,14 +376,19 @@ export function FamilyPage() {
     const unsubs = [
       subscribeFamilyMembers(selectedFamilyId, setMembers),
       subscribeFamilySharedItems(selectedFamilyId, setSharedItems),
-      subscribeFamilyChildren(selectedFamilyId, setChildren),
     ];
     return () => unsubs.forEach((u) => u());
   }, [selectedFamilyId]);
 
-  if (!user || !profile || !ready) return <PageSkeleton />;
+  useEffect(() => {
+    if (!selectedFamilyId || !isGuardianOrOwner) {
+      setChildren([]);
+      return;
+    }
+    return subscribeFamilyChildren(selectedFamilyId, setChildren);
+  }, [selectedFamilyId, isGuardianOrOwner]);
 
-  const activeFamily = families.find((f) => f.id === selectedFamilyId) ?? null;
+  if (!user || !profile || !ready) return <PageSkeleton />;
 
   const handleCreateFamily = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -563,28 +578,30 @@ export function FamilyPage() {
                 ))}
               </ul>
 
-              <div className="border-t border-[var(--border-hairline)] pt-3 space-y-2">
-                <p className="text-xs font-semibold text-[var(--text-muted)]">{t('familyPage.inviteTitle')}</p>
-                <div className="flex flex-wrap gap-2">
-                  <Select
-                    value={inviteRole}
-                    onChange={(e) => setInviteRole(e.target.value as typeof inviteRole)}
-                  >
-                    <option value="guardian">{t('extraUi.familyRoles.guardian')}</option>
-                    <option value="adult">{t('extraUi.familyRoles.adult')}</option>
-                    <option value="teen">{t('extraUi.familyRoles.teen')}</option>
-                  </Select>
-                  <Button size="sm" variant="secondary" onClick={() => void handleGenerateInvite()}>
-                    {t('familyPage.generateInvite')}
-                  </Button>
-                </div>
-                {generatedInvite && (
-                  <div className="rounded-lg bg-[var(--bg-subtle)] p-3 text-xs font-mono-tabular space-y-1">
-                    <p>{t('familyPage.familyIdPlaceholder')}: {generatedInvite.familyId}</p>
-                    <p>{t('familyPage.inviteCodePlaceholder')}: {generatedInvite.code}</p>
+              {isGuardianOrOwner && (
+                <div className="border-t border-[var(--border-hairline)] pt-3 space-y-2">
+                  <p className="text-xs font-semibold text-[var(--text-muted)]">{t('familyPage.inviteTitle')}</p>
+                  <div className="flex flex-wrap gap-2">
+                    <Select
+                      value={inviteRole}
+                      onChange={(e) => setInviteRole(e.target.value as typeof inviteRole)}
+                    >
+                      <option value="guardian">{t('extraUi.familyRoles.guardian')}</option>
+                      <option value="adult">{t('extraUi.familyRoles.adult')}</option>
+                      <option value="teen">{t('extraUi.familyRoles.teen')}</option>
+                    </Select>
+                    <Button size="sm" variant="secondary" onClick={() => void handleGenerateInvite()}>
+                      {t('familyPage.generateInvite')}
+                    </Button>
                   </div>
-                )}
-              </div>
+                  {generatedInvite && (
+                    <div className="rounded-lg bg-[var(--bg-subtle)] p-3 text-xs font-mono-tabular space-y-1">
+                      <p>{t('familyPage.familyIdPlaceholder')}: {generatedInvite.familyId}</p>
+                      <p>{t('familyPage.inviteCodePlaceholder')}: {generatedInvite.code}</p>
+                    </div>
+                  )}
+                </div>
+              )}
             </Card>
 
             {/* Shared Household Board */}
@@ -633,88 +650,96 @@ export function FamilyPage() {
               </form>
 
               <ul className="divide-y divide-[var(--border-hairline)] text-sm">
-                {sharedItems.map((item) => (
-                  <li key={item.id} className="flex items-center justify-between gap-2 py-2">
-                    <label className="flex flex-1 items-center gap-2.5 cursor-pointer">
-                      <input
-                        type="checkbox"
-                        checked={item.data.done}
-                        onChange={() => void toggleFamilySharedItem(activeFamily.id, item.id, !item.data.done)}
-                        className="h-4 w-4 accent-[var(--accent-primary)]"
-                      />
-                      <span className={item.data.done ? 'line-through text-[var(--text-muted)]' : ''}>
-                        {item.data.title}
-                      </span>
-                      <span className="text-xs text-[var(--text-muted)]">
-                        · {t(`extraUi.sharedKinds.${item.data.kind}`)}
-                        {item.data.assignedToName ? ` · ${item.data.assignedToName}` : ''}
-                      </span>
-                    </label>
-                    <button
-                      type="button"
-                      onClick={() => void deleteFamilySharedItem(activeFamily.id, item.id)}
-                      className="rounded p-1 text-[var(--text-muted)] hover:text-[var(--status-danger)] cursor-pointer"
-                    >
-                      <Trash2 className="h-3.5 w-3.5" />
-                    </button>
-                  </li>
-                ))}
+                {sharedItems.map((item) => {
+                  const canManageItem = isGuardianOrOwner || item.data.createdByUid === user.uid;
+                  return (
+                    <li key={item.id} className="flex items-center justify-between gap-2 py-2">
+                      <label className={`flex flex-1 items-center gap-2.5 ${canManageItem ? 'cursor-pointer' : 'cursor-default'}`}>
+                        <input
+                          type="checkbox"
+                          checked={item.data.done}
+                          disabled={!canManageItem}
+                          onChange={() => void toggleFamilySharedItem(activeFamily.id, item.id, !item.data.done)}
+                          className="h-4 w-4 accent-[var(--accent-primary)] disabled:opacity-50"
+                        />
+                        <span className={item.data.done ? 'line-through text-[var(--text-muted)]' : ''}>
+                          {item.data.title}
+                        </span>
+                        <span className="text-xs text-[var(--text-muted)]">
+                          · {t(`extraUi.sharedKinds.${item.data.kind}`)}
+                          {item.data.assignedToName ? ` · ${item.data.assignedToName}` : ''}
+                        </span>
+                      </label>
+                      {canManageItem && (
+                        <button
+                          type="button"
+                          onClick={() => void deleteFamilySharedItem(activeFamily.id, item.id)}
+                          className="rounded p-1 text-[var(--text-muted)] hover:text-[var(--status-danger)] cursor-pointer"
+                        >
+                          <Trash2 className="h-3.5 w-3.5" />
+                        </button>
+                      )}
+                    </li>
+                  );
+                })}
               </ul>
             </Card>
           </div>
 
-          {/* Supervised Child Profiles & PIN-Protected Child Mode */}
-          <Card className="space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <h2 className="font-display text-lg font-semibold">{t('familyPage.childrenTitle')}</h2>
-                <p className="text-xs text-[var(--text-muted)]">{t('familyPage.childPrivacyNote')}</p>
+          {/* Supervised Child Profiles & PIN-Protected Child Mode (Guardian/Owner Only) */}
+          {isGuardianOrOwner && (
+            <Card className="space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h2 className="font-display text-lg font-semibold">{t('familyPage.childrenTitle')}</h2>
+                  <p className="text-xs text-[var(--text-muted)]">{t('familyPage.childPrivacyNote')}</p>
+                </div>
+                <Button size="sm" variant="primary" onClick={() => setShowAddChild(true)}>
+                  <ShieldCheck className="h-4 w-4" />
+                  <span>{t('familyPage.addChildProfile')}</span>
+                </Button>
               </div>
-              <Button size="sm" variant="primary" onClick={() => setShowAddChild(true)}>
-                <ShieldCheck className="h-4 w-4" />
-                <span>{t('familyPage.addChildProfile')}</span>
-              </Button>
-            </div>
 
-            {children.length === 0 ? (
-              <p className="text-sm text-[var(--text-secondary)]">{t('familyPage.noChildren')}</p>
-            ) : (
-              <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                {children.map((child) => (
-                  <div
-                    key={child.id}
-                    className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)]/35 p-4 space-y-3"
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <div>
-                        <p className="text-base font-semibold">{child.data.firstNameOrNickname}</p>
-                        <p className="text-xs text-[var(--text-muted)]">
-                          {t('familyPage.ageBandLabel')}: {child.data.ageBand} · ★ {child.data.stars} · AI Disabled
-                        </p>
-                      </div>
-                      <div className="flex gap-2">
-                        <Button
-                          size="sm"
-                          variant="secondary"
-                          onClick={() => setManagingChild(child)}
-                        >
-                          {t('familyPage.manageChild')}
-                        </Button>
-                        <Button
-                          size="sm"
-                          variant="primary"
-                          onClick={() => setActiveChildMode(child)}
-                        >
-                          <Star className="h-3.5 w-3.5" />
-                          <span>{t('familyPage.launchChildMode')}</span>
-                        </Button>
+              {children.length === 0 ? (
+                <p className="text-sm text-[var(--text-secondary)]">{t('familyPage.noChildren')}</p>
+              ) : (
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                  {children.map((child) => (
+                    <div
+                      key={child.id}
+                      className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)]/35 p-4 space-y-3"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <div>
+                          <p className="text-base font-semibold">{child.data.firstNameOrNickname}</p>
+                          <p className="text-xs text-[var(--text-muted)]">
+                            {t('familyPage.ageBandLabel')}: {child.data.ageBand} · ★ {child.data.stars} · AI Disabled
+                          </p>
+                        </div>
+                        <div className="flex gap-2">
+                          <Button
+                            size="sm"
+                            variant="secondary"
+                            onClick={() => setManagingChild(child)}
+                          >
+                            {t('familyPage.manageChild')}
+                          </Button>
+                          <Button
+                            size="sm"
+                            variant="primary"
+                            onClick={() => setActiveChildMode(child)}
+                          >
+                            <Star className="h-3.5 w-3.5" />
+                            <span>{t('familyPage.launchChildMode')}</span>
+                          </Button>
+                        </div>
                       </div>
                     </div>
-                  </div>
-                ))}
-              </div>
-            )}
-          </Card>
+                  ))}
+                </div>
+              )}
+            </Card>
+          )}
         </>
       )}
 

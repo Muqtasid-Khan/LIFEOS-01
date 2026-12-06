@@ -1,4 +1,5 @@
 import {
+  arrayUnion,
   collection,
   deleteDoc,
   doc,
@@ -567,10 +568,8 @@ export async function redeemFamilyInvite(
   if (inv.used) throw new Error('This invite has already been used.');
   if (inv.expiresAtMs < Date.now()) throw new Error('This invite has expired.');
 
-  const famSnap = await getDoc(famRef);
-  if (!famSnap.exists()) throw new Error('Family group no longer exists.');
-  const fam = famSnap.data() as FamilyGroupInput;
-  if (fam.memberIds.includes(uid)) throw new Error('You are already a member of this family.');
+  const existingMemberSnap = await getDoc(memberRef);
+  if (existingMemberSnap.exists()) throw new Error('You are already a member of this family.');
 
   // Step 1: mark invite used by self
   await updateDoc(inviteRef, {
@@ -595,7 +594,7 @@ export async function redeemFamilyInvite(
 
   // Step 3: append self to family memberIds
   await updateDoc(famRef, {
-    memberIds: [...fam.memberIds, uid],
+    memberIds: arrayUnion(uid),
     updatedAt: serverTimestamp(),
   });
 }
