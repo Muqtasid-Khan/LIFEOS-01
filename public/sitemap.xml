@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:xhtml="http://www.w3.org/1999/xhtml"
+>
+  <url>
+    <loc>https://lifeos-01.ai.studio/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lifeos-01.ai.studio/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://lifeos-01.ai.studio/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="ur" href="https://lifeos-01.ai.studio/?lang=ur" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://lifeos-01.ai.studio/?lang=zh" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://lifeos-01.ai.studio/?lang=ar" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://lifeos-01.ai.studio/?lang=es" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lifeos-01.ai.studio/?lang=fr" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://lifeos-01.ai.studio/?lang=de" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://lifeos-01.ai.studio/?lang=ja" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://lifeos-01.ai.studio/?lang=ko" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://lifeos-01.ai.studio/?lang=hi" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://lifeos-01.ai.studio/?lang=pt" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://lifeos-01.ai.studio/?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://lifeos-01.ai.studio/?lang=bn" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://lifeos-01.ai.studio/?lang=id" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://lifeos-01.ai.studio/?lang=tr" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://lifeos-01.ai.studio/?lang=it" />
+  </url>
+  <url>
+    <loc>https://lifeos-01.ai.studio/privacy</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lifeos-01.ai.studio/privacy" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://lifeos-01.ai.studio/privacy?lang=en" />
+    <xhtml:link rel="alternate" hreflang="ur" href="https://lifeos-01.ai.studio/privacy?lang=ur" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://lifeos-01.ai.studio/privacy?lang=zh" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://lifeos-01.ai.studio/privacy?lang=ar" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://lifeos-01.ai.studio/privacy?lang=es" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lifeos-01.ai.studio/privacy?lang=fr" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://lifeos-01.ai.studio/privacy?lang=de" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://lifeos-01.ai.studio/privacy?lang=ja" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://lifeos-01.ai.studio/privacy?lang=ko" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://lifeos-01.ai.studio/privacy?lang=hi" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://lifeos-01.ai.studio/privacy?lang=pt" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://lifeos-01.ai.studio/privacy?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://lifeos-01.ai.studio/privacy?lang=bn" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://lifeos-01.ai.studio/privacy?lang=id" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://lifeos-01.ai.studio/privacy?lang=tr" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://lifeos-01.ai.studio/privacy?lang=it" />
+  </url>
+</urlset>

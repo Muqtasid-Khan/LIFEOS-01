@@ -1,0 +1,1264 @@
+{
+  "brand": {
+    "name": "LIFEOS",
+    "tagline": "井然有序的人生。"
+  },
+  "common": {
+    "loading": "加载中...",
+    "save": "保存",
+    "saving": "正在保存...",
+    "saved": "更改已保存",
+    "cancel": "取消",
+    "close": "关闭",
+    "back": "返回",
+    "next": "下一步",
+    "skip": "暂时跳过",
+    "finish": "完成设置",
+    "edit": "编辑",
+    "delete": "删除",
+    "undo": "撤销",
+    "add": "添加",
+    "search": "搜索",
+    "retry": "重试",
+    "signOut": "退出登录",
+    "learnMore": "了解更多",
+    "comingSoon": "即将推出",
+    "demoBadge": "示例数据",
+    "offlineBanner": "您当前处于离线状态。重新连接后更改将自动同步。",
+    "syncing": "正在同步...",
+    "online": "已同步",
+    "moveUp": "上移",
+    "moveDown": "下移",
+    "hide": "隐藏",
+    "show": "显示",
+    "reset": "重置",
+    "enabled": "已启用",
+    "disabled": "已禁用",
+    "optional": "可选",
+    "required": "必填"
+  },
+  "nav": {
+    "overview": "今日",
+    "tasks": "任务",
+    "calendar": "日历",
+    "goals": "目标",
+    "habits": "习惯",
+    "notes": "笔记",
+    "reports": "报告",
+    "study": "学习",
+    "work": "工作",
+    "home": "居家",
+    "wage": "日工记录",
+    "spiritual": "精神生活",
+    "finance": "财务",
+    "family": "家庭",
+    "settings": "设置",
+    "privacy": "隐私",
+    "more": "更多",
+    "openMenu": "打开导航菜单",
+    "collapseSidebar": "切换侧边栏",
+    "skipToContent": "跳转到正文"
+  },
+  "landing": {
+    "topFeatures": "核心功能",
+    "topRoles": "适用人群",
+    "topPrivacy": "隐私保护",
+    "topSignIn": "登录",
+    "heroHeadline": "一个从容有序的日常生活指挥中心。",
+    "heroSubheadline": "无论你在求学、上班、操持家务、记录日结收入还是照料家庭，LIFEOS 都能贴合你的真实生活，告别杂乱与焦虑。",
+    "heroPrimaryCta": "立即开始",
+    "heroSecondaryCta": "了解隐私原则",
+    "pillarsTitle": "围绕真实生活打造，而非僵硬模板",
+    "pillar1Title": "01. 按角色自适应",
+    "pillar1Desc": "将课程表、工作项目、家庭事务或简洁日结计工整合在同一空间，随时切换角色而不丢失数据。",
+    "pillar2Title": "02. 诚实且温和",
+    "pillar2Desc": "每项统计都源于你的真实记录。休息日与宽限期机制保护你的连续节奏，没有愧疚感。",
+    "pillar3Title": "03. 隐私优先设计",
+    "pillar3Desc": "你的记录通过严格数据库规则隔离在你个人名下。精神与财务模块默认关闭，仅由你主动开启。",
+    "rolesSectionTitle": "为人生的每个阶段而设计",
+    "rolesSectionSubtitle": "在引导设置中可同时选择多个身份（如大学生 + 自由职业者 + 家长），LIFEOS 会为你组合所需工具。",
+    "privacyCalloutTitle": "从第一天起守住边界",
+    "privacyCalloutBody": "无广告、无第三方追踪器，也不存储银行卡号或账号。你可以随时导出或彻底删除数据。",
+    "footerCopy": "LIFEOS — 通用个人操作系统。",
+    "topAbout": "关于 LIFEOS",
+    "heroImgAlt": "以森绿与暖象牙色调呈现的 LIFEOS 个人生活管理工作空间",
+    "pillarsImgAlt": "象征 LIFEOS 中从容日常规划与自律目标管理的建筑光影",
+    "rolesImgAlt": "为 {{role}} 定制的 LIFEOS 每日计划与自适应工作台预览",
+    "calloutImgAlt": "LIFEOS 面向全球的多语言个人组织与生产力体验",
+    "aboutEyebrow": "关于 LIFEOS",
+    "aboutTitle": "一款致力于简化日常生活的智能、自适应个人生活管理平台。",
+    "aboutLead": "LIFEOS 是一款智能、自适应的多语言个人生活管理平台，专为学生、职场人士、创业者、家庭主理人、一线劳动者及各行各业的个人而打造。",
+    "aboutVisionTitle": "愿景与使命",
+    "aboutVisionBody": "通过一个易于访问的数字平台，帮助人们理清日常责任、科学管理时间、养成有意义的习惯，并稳步实现个人目标。",
+    "aboutGlobalTitle": "全球可及性与日常自律",
+    "aboutGlobalBody": "集每日计划表、学习效率工具、习惯与目标追踪、可选 AI 智能日程规划以及包括中文、乌尔都语与阿拉伯语 RTL 在内的 16 种语言于一体，从容服务全球用户。",
+    "founderLabel": "创始人兼开发者",
+    "founderTitle": "Muqtasid Khan — LIFEOS 创始人兼开发者。",
+    "founderBody": "由 Muqtasid Khan 设计并开发，致力于为跨文化、跨语言的日常生活带来清晰、可靠且尊重隐私的个人管理体验。",
+    "footerCopyright": "LIFEOS © 2026。保留所有权利。",
+    "footerAttribution": "由 Muqtasid Khan 设计与开发。"
+  },
+  "auth": {
+    "signInTitle": "登录 LIFEOS",
+    "signInSubtitle": "在多台设备上访问你的个人工作区。",
+    "registerTitle": "创建你的 LIFEOS 账号",
+    "registerSubtitle": "开启一个私密、灵活、贴合日常节奏的个人空间。",
+    "resetTitle": "重置密码",
+    "resetSubtitle": "输入账号邮箱，我们将发送密码重置链接。",
+    "continueWithGoogle": "使用 Google 账号继续",
+    "orDivider": "或使用邮箱继续",
+    "emailLabel": "邮箱地址",
+    "emailPlaceholder": "you@example.com",
+    "passwordLabel": "密码",
+    "passwordPlaceholder": "至少 8 位字符",
+    "nameLabel": "显示名称",
+    "namePlaceholder": "希望 LIFEOS 如何称呼你？",
+    "signInButton": "登录",
+    "registerButton": "创建账号",
+    "sendResetButton": "发送重置链接",
+    "forgotPassword": "忘记密码？",
+    "noAccount": "初次使用 LIFEOS？",
+    "haveAccount": "已有账号？",
+    "createAccountLink": "创建账号",
+    "signInLink": "登录",
+    "backToSignIn": "返回登录",
+    "resetSent": "密码重置邮件已发送，请检查收件箱及垃圾邮件箱。",
+    "verifyBannerTitle": "验证你的邮箱地址",
+    "verifyBannerDesc": "我们已向 {{email}} 发送验证链接，请完成验证以保障账号找回安全。",
+    "resendVerification": "重新发送验证邮件",
+    "verificationSent": "验证邮件已发送。",
+    "refreshStatus": "我已完成验证",
+    "errors": {
+      "invalidEmail": "请输入有效的邮箱地址。",
+      "passwordMin": "密码至少需要 8 个字符。",
+      "nameRequired": "请输入你的名称。",
+      "wrongCredentials": "邮箱或密码不正确，请重试。",
+      "emailInUse": "该邮箱已注册账号，请直接登录。",
+      "differentProvider": "该邮箱关联了其他登录方式（如 Google），请使用该方式登录。",
+      "popupBlocked": "浏览器拦截了登录弹窗，正在跳转页面...",
+      "popupClosed": "登录窗口在完成前已关闭。",
+      "unauthorizedDomain": "当前预览域名未在 Firebase Authentication > Settings > Authorized domains 中授权。",
+      "emailNotEnabled": "此 Firebase 项目尚未启用邮箱/密码登录。请使用 Google 登录或在 Firebase 控制台中启用。",
+      "network": "网络错误，请检查网络连接后重试。",
+      "generic": "身份验证失败，请重试。"
+    }
+  },
+  "onboarding": {
+    "title": "设置你的 LIFEOS",
+    "stepCounter": "第 {{current}} 步 / 共 {{total}} 步",
+    "savedProgress": "进度已自动保存",
+    "steps": {
+      "language": {
+        "title": "选择你的语言",
+        "subtitle": "你可以随时在支持的语言间切换，界面布局方向会立即生效。",
+        "englishDesc": "英文从左向右界面",
+        "urduDesc": "乌尔都语从右向左界面"
+      },
+      "basics": {
+        "title": "地区与显示基础设置",
+        "subtitle": "配置你的时区、日期格式、时钟和货币，一切按你的习惯设定。",
+        "displayName": "常用称呼",
+        "country": "国家 / 地区",
+        "timeZone": "时区",
+        "dateFormat": "日期格式",
+        "weekStart": "每周起始日",
+        "clock": "时间格式",
+        "currency": "主要货币",
+        "units": "度量单位",
+        "numeralSystem": "数字格式",
+        "sunday": "星期日",
+        "monday": "星期一",
+        "saturday": "星期六",
+        "clock12": "12 小时制（上午/下午）",
+        "clock24": "24 小时制",
+        "metric": "公制（km, kg, °C）",
+        "imperial": "英制（mi, lb, °F）",
+        "numeralLatn": "标准数字（0–9）",
+        "numeralArab": "东阿拉伯数字（۰–۹）"
+      },
+      "roles": {
+        "title": "哪些身份符合你的日常生活？",
+        "subtitle": "可多选适合你的角色，之后也可随时调整且不会丢失已存数据。",
+        "educationGroup": "学习与教育",
+        "careerGroup": "工作与生计",
+        "lifeGroup": "家庭与日常生活",
+        "childNotice": "未成年儿童提示：建议为 13 岁以下儿童在完成引导后前往“家庭”设置中创建受监管的儿童档案，而非直接注册独立账号。",
+        "responsibilitiesLabel": "其他职责标签（可选）",
+        "responsibilitiesHint": "可添加如“社团负责人”或“照料长辈”等自定义标签。",
+        "responsibilityPlaceholder": "输入职责后点击添加"
+      },
+      "focus": {
+        "title": "当前关注重点",
+        "subtitle": "选择希望 LIFEOS 优先呈现的领域。"
+      },
+      "modules": {
+        "title": "推荐功能模块",
+        "subtitle": "核心模块保持启用。可选模块已根据你的角色预选，可自由开关。",
+        "coreLabel": "核心",
+        "recommendedLabel": "推荐",
+        "wageBanner": "将开启日工简化界面，配备大按钮和快捷出勤/工薪录入。"
+      },
+      "spiritual": {
+        "title": "精神生活（可选）",
+        "subtitle": "LIFEOS 绝不预设你的信仰。请按需选择，或保持完全关闭。",
+        "noneTitle": "无 / 隐藏精神模块",
+        "noneDesc": "保持所有精神组件、日程和 AI 相关内容完全关闭。",
+        "muslimTitle": "伊斯兰日常功修",
+        "muslimDesc": "礼拜时间计算（基于 adhan-js）、古兰经阅读记录与可选斋月模式。",
+        "otherTitle": "其他个人静思与冥想练习",
+        "otherDesc": "自定义正念、静修习惯与每日感恩记录。",
+        "cityLabel": "城市或手动坐标",
+        "cityPlaceholder": "例如：上海、伦敦、吉隆坡",
+        "latLabel": "纬度",
+        "lngLabel": "经度",
+        "asrLabel": "晡礼（Asr）计算学派",
+        "asrStandard": "标准（沙斐仪 / 马立克 / 罕百里）",
+        "asrHanafi": "哈乃斐"
+      },
+      "notifications": {
+        "title": "提醒与通知权限",
+        "subtitle": "温和提醒，减少打扰。关闭标签页后的后台推送取决于浏览器和设备支持。",
+        "inAppLabel": "应用内通知中心",
+        "inAppDesc": "随时在 LIFEOS 内接收待办任务与日程提醒。",
+        "browserLabel": "浏览器桌面/移动端通知",
+        "browserDesc": "需要浏览器明确授权，仅在浏览器或 Service Worker 允许时提醒。",
+        "requestPermission": "开启浏览器提醒",
+        "permissionGranted": "已允许浏览器通知",
+        "permissionDenied": "浏览器设置中已禁止通知",
+        "quietHours": "免打扰时段",
+        "quietStart": "从",
+        "quietEnd": "至",
+        "locationNote": "仅当你选择自动获取祈祷时间坐标时才会请求位置；手动输入城市无需位置权限。"
+      },
+      "finish": {
+        "title": "你的个人指挥中心已就绪",
+        "subtitle": "以下是你的自适应设置摘要。没有预填任何虚假数据，一切从零开始。",
+        "selectedRoles": "已启用角色",
+        "activeModules": "已启用模块",
+        "localeSummary": "语言与时区",
+        "spiritualSummary": "精神模块",
+        "enterDashboard": "进入我的仪表盘"
+      }
+    }
+  },
+  "roles": {
+    "nursery_preschool": {
+      "label": "幼儿 / 学龄前",
+      "desc": "早期习惯与图形化清单"
+    },
+    "primary_student": {
+      "label": "小学生",
+      "desc": "家庭作业、阅读与日常作息"
+    },
+    "middle_student": {
+      "label": "初中生",
+      "desc": "学科、作业与考试"
+    },
+    "high_school_student": {
+      "label": "高中生",
+      "desc": "备考计划、课表与复习"
+    },
+    "college_student": {
+      "label": "大专 / 学院学生",
+      "desc": "课程、成绩与截止日期"
+    },
+    "university_student": {
+      "label": "大学生 / 研究生",
+      "desc": "学期、GPA、课程表与社团活动"
+    },
+    "researcher": {
+      "label": "科研人员 / 博士生",
+      "desc": "论文里程碑、文献清单与节点管理"
+    },
+    "teacher": {
+      "label": "教师 / 教育工作者",
+      "desc": "授课安排、备课任务与课表"
+    },
+    "job_holder": {
+      "label": "在职员工",
+      "desc": "日常工作任务、会议与职业目标"
+    },
+    "freelancer": {
+      "label": "自由职业者",
+      "desc": "客户交付节点、成果与收入记录"
+    },
+    "business_owner": {
+      "label": "企业主 / 创业者",
+      "desc": "运营管理、目标与财务"
+    },
+    "wage_worker": {
+      "label": "日结 / 计件劳动者",
+      "desc": "大按钮出勤打卡与工薪结算记录"
+    },
+    "homemaker": {
+      "label": "全职家长 / 居家操持者",
+      "desc": "家务、三餐、采购清单与家庭账单"
+    },
+    "parent": {
+      "label": "父母 / 照护者",
+      "desc": "家庭日历、亲子习惯与协作事项"
+    },
+    "retired": {
+      "label": "退休人士 / 长者",
+      "desc": "大字显示、舒缓作息与家庭日程"
+    },
+    "general": {
+      "label": "通用用户",
+      "desc": "只想要一个从容有序的个人空间"
+    }
+  },
+  "focusAreas": {
+    "study": "学习与考试",
+    "work": "工作与职业",
+    "home": "居家与家务",
+    "health": "健康与习惯",
+    "faith": "精神修养",
+    "finances": "个人财务",
+    "family": "家庭与照料",
+    "learning": "阅读与技能",
+    "creativity": "创意项目"
+  },
+  "modules": {
+    "today": {
+      "name": "今日概览",
+      "description": "今日摘要与核心优先事项"
+    },
+    "schedule": {
+      "name": "每日日程",
+      "description": "今日分时段日程安排"
+    },
+    "tasks": {
+      "name": "任务管理",
+      "description": "任务清单、优先级与截止日期"
+    },
+    "calendar": {
+      "name": "日历",
+      "description": "日、周、月视图及周期性日程"
+    },
+    "goals": {
+      "name": "目标与里程碑",
+      "description": "可衡量的短中长期目标"
+    },
+    "habits": {
+      "name": "习惯与作息",
+      "description": "含休息日与宽限期的温和打卡"
+    },
+    "reminders": {
+      "name": "提醒",
+      "description": "定时提醒与免打扰时段"
+    },
+    "notes": {
+      "name": "笔记与日记",
+      "description": "私密笔记与每日随笔"
+    },
+    "reports": {
+      "name": "报告与洞察",
+      "description": "真实进度汇总与趋势分析"
+    },
+    "notifications": {
+      "name": "通知中心",
+      "description": "应用内提醒收件箱"
+    },
+    "study_core": {
+      "name": "学习与课程",
+      "description": "学科、课表、作业与考试"
+    },
+    "study_higher": {
+      "name": "高等教育与研究",
+      "description": "学期、GPA 跟踪与科研里程碑"
+    },
+    "work": {
+      "name": "工作与项目",
+      "description": "项目进度、会议、职业目标与技能"
+    },
+    "home": {
+      "name": "居家与生活",
+      "description": "家务、采购清单、食谱计划与账单"
+    },
+    "wage": {
+      "name": "日工与薪酬",
+      "description": "简洁的大按钮出勤与工资追踪"
+    },
+    "spiritual": {
+      "name": "精神生活",
+      "description": "可选礼拜时间、古兰经进度或静思记录"
+    },
+    "finance": {
+      "name": "个人财务",
+      "description": "私密收支记账、预算与储蓄目标"
+    },
+    "family": {
+      "name": "家庭群组",
+      "description": "家庭共享事项与受监管儿童模式"
+    }
+  },
+  "dashboard": {
+    "greetingMorning": "早上好，{{name}}",
+    "greetingAfternoon": "下午好，{{name}}",
+    "greetingEvening": "晚上好，{{name}}",
+    "customizeLayout": "自定义组件",
+    "doneCustomizing": "完成",
+    "quickAddTask": "快速添加任务",
+    "quickTaskPlaceholder": "需要关注什么事情？",
+    "quickTaskAdded": "任务已添加",
+    "emptyChecklistTitle": "从你的真实优先事项开始",
+    "emptyChecklistSubtitle": "你的工作区保持纯净——没有虚构图表或演示噪音。现在添加第一条真实记录，或加载清晰标记的示例数据进行体验。",
+    "checkAddTask": "添加第一条任务",
+    "checkReviewModules": "查看已启用模块",
+    "checkLoadDemo": "加载示例数据",
+    "removeDemo": "清除所有示例数据",
+    "demoLoaded": "示例数据已加载，请注意“示例数据”标签。",
+    "demoRemoved": "已移除 {{count}} 条示例记录，你的个人数据完好无损。",
+    "hiddenWidgetsTitle": "已隐藏的组件",
+    "restoreWidget": "恢复",
+    "dragHandle": "拖拽调整顺序",
+    "wageSimpleModeBanner": "日工简化视图已启用"
+  },
+  "widgets": {
+    "today_glance": {
+      "title": "今日一览",
+      "description": "日期、活跃身份与真实计数",
+      "openTasks": "待办任务",
+      "completedTasks": "已完成",
+      "activeHabits": "习惯",
+      "activeGoals": "进行中目标"
+    },
+    "today_schedule": {
+      "title": "今日日程",
+      "description": "时间段安排与日程承诺",
+      "empty": "暂无已安排时段。前往日历添加事件。",
+      "noEvents": "今日暂无日程安排。"
+    },
+    "priority_tasks": {
+      "title": "重点任务",
+      "description": "优先级最高的进行中任务",
+      "empty": "暂无任务，请在上方添加。",
+      "markDone": "完成",
+      "reopen": "重新打开"
+    },
+    "upcoming_deadlines": {
+      "title": "即将到期",
+      "description": "未来 7 天内到期的任务",
+      "empty": "未来 7 天暂无到期任务。"
+    },
+    "habit_checkins": {
+      "title": "习惯打卡",
+      "description": "温和连续天数与 30 天稳定度",
+      "empty": "暂未设置习惯。",
+      "consistency": "30 天达成率 {{pct}}%",
+      "checkIn": "打卡",
+      "checkedIn": "今日已完成"
+    },
+    "goal_progress": {
+      "title": "目标进度",
+      "description": "活跃目标的量化进度",
+      "empty": "暂无进行中的目标。"
+    },
+    "weekly_progress": {
+      "title": "本周进展",
+      "description": "基于真实完成记录统计",
+      "empty": "数据尚不足。完成几项任务后即可查看真实每周趋势。",
+      "summary": "已完成 {{done}} / {{total}} 项任务"
+    },
+    "ai_plan_day": {
+      "title": "规划今日",
+      "description": "结构化日程规划助手",
+      "availableNote": "每条建议均可预览并确认——未经你同意不会修改任何内容。",
+      "notConfiguredNote": "服务端尚未配置助手功能，其余所有 LIFEOS 工具均可正常使用。",
+      "actionLabel": "配置 AI 隐私权限",
+      "availableLiveNote": "预览不重叠的每日安排、任务拆解和周报总结，支持完整撤销。",
+      "openAssistant": "打开助手"
+    },
+    "study_focus": {
+      "title": "学习与课程",
+      "description": "学科、作业与考试",
+      "empty": "学习模块已启用。前往“学习”管理学科、课表、考试和 GPA。",
+      "noItems": "暂无待提交作业或考试。"
+    },
+    "work_focus": {
+      "title": "工作与项目",
+      "description": "项目、会议与职业里程碑",
+      "empty": "工作模块已启用。前往“工作”管理项目、会议与技能。",
+      "noItems": "暂无活跃工作项目或待开会议。"
+    },
+    "home_snapshot": {
+      "title": "居家与家庭事务",
+      "description": "家务、采购与膳食计划",
+      "empty": "居家模块已启用。前往“居家”管理家务、采购和餐单。",
+      "noItems": "所有家务与采购均已清空。"
+    },
+    "wage_quick_panel": {
+      "title": "日工与收入",
+      "description": "大按钮出勤与收款记录",
+      "workedBtn": "今日出工",
+      "restBtn": "休息日",
+      "clientPlaceholder": "工种或雇主名称（如：工地粉刷）",
+      "agreedPlaceholder": "约定工钱",
+      "logJob": "保存工作记录",
+      "totalEarned": "已收款",
+      "totalPending": "待结 / 欠款",
+      "markPaid": "标记已结清",
+      "empty": "暂无工作记录。点击“今日出工”或在下方添加。"
+    },
+    "prayer_times": {
+      "title": "精神日程",
+      "description": "礼拜时间与静思",
+      "empty": "精神模块（{{mode}}）已启用。前往设置位置或记录功修。"
+    },
+    "finance_snapshot": {
+      "title": "财务概览",
+      "description": "个人隐私收支与预算",
+      "empty": "财务模块已启用且仅你可见。前往“财务”记账或设置预算。"
+    },
+    "family_snapshot": {
+      "title": "家庭群组",
+      "description": "家庭共享日程与儿童档案",
+      "empty": "家庭模块已启用。前往“家庭”创建家庭群组或儿童模式。"
+    }
+  },
+  "settings": {
+    "title": "设置",
+    "subtitle": "随时调整你的角色、模块、地区语言、外观与隐私。",
+    "tabs": {
+      "profile": "资料与角色",
+      "modules": "模块与布局",
+      "localization": "语言与地区",
+      "appearance": "外观",
+      "privacy": "隐私与数据",
+      "demo": "示例数据"
+    },
+    "profile": {
+      "sectionTitle": "个人资料与当前角色",
+      "sectionDesc": "切换角色只会调整推荐模块，不会删除任何已保存的数据。",
+      "applyRecommendations": "按更新后的角色应用推荐模块"
+    },
+    "modules": {
+      "sectionTitle": "已启用模块",
+      "sectionDesc": "核心模块始终开启。可随时开启或关闭可选模块，隐藏模块的数据将始终保留。",
+      "coreBadge": "核心（始终开启）",
+      "wageModeLabel": "简化大按钮界面（适合日工记录）",
+      "elderlyModeLabel": "简化适老大字布局",
+      "widgetVisibility": "仪表盘组件",
+      "widgetVisibilityDesc": "选择在“今日”页面显示的组件。"
+    },
+    "appearance": {
+      "themeLabel": "色彩主题",
+      "themeLight": "浅色",
+      "themeDark": "深色",
+      "themeSystem": "跟随系统",
+      "textSizeLabel": "文字大小",
+      "textNormal": "标准",
+      "textLarge": "大号",
+      "textExtraLarge": "特大号",
+      "celebrationsLabel": "目标达成庆祝动画",
+      "reducedMotionLabel": "减弱动态效果"
+    },
+    "privacy": {
+      "title": "隐私与数据治理",
+      "storedTitle": "LIFEOS 存储的内容",
+      "storedDesc": "你的资料、地区设置、角色、启用模块以及创建的任务、目标、习惯或工作记录，均存储在 Cloud Firestore 的个人专有记录中。",
+      "isolationTitle": "严格的账号隔离",
+      "isolationDesc": "Firestore 安全规则确保只有经过认证的本人账号可读写个人记录。财务与精神记录绝不会自动分享。",
+      "noBankNotice": "LIFEOS 从不索取或存储银行账号、支付卡号或身份证件号码。",
+      "spiritualTitle": "精神模块状态",
+      "spiritualDisable": "停用精神功能",
+      "exportComingSoon": "可随时导出完整的 JSON 数据备份或永久删除账号。",
+      "exportJsonBtn": "导出完整备份 (JSON)",
+      "exportSuccess": "完整账号备份已下载。",
+      "deleteAccountBtn": "永久删除账号",
+      "confirmDeleteBtn": "确认永久删除",
+      "deleteWarning": "此操作将清除你的个人资料、设置及所有 LIFEOS 个人数据。请在下方输入 DELETE 以确认。",
+      "typeDeleteLabel": "输入 DELETE 以确认",
+      "aiPrivacyTitle": "AI 助手与数据权限",
+      "aiPrivacyDesc": "选择请求生成计划时允许与服务端助手共享的数据类别。财务、精神及日记数据默认排除，除非你主动勾选。",
+      "aiEnableToggle": "启用 AI 助手"
+    },
+    "demo": {
+      "title": "功能演示数据",
+      "desc": "加载带有清晰标识的示例任务、目标、习惯及日工记录以体验 LIFEOS。一键即可清除全部示例数据，不影响真实记录。"
+    }
+  },
+  "pages": {
+    "modulePlaceholderTitle": "{{module}} 工作区",
+    "modulePlaceholderDesc": "该模块已在你的资料中启用并接入导航，{{module}} 的完整业务流程将于后续阶段上线。",
+    "backToDashboard": "返回今日",
+    "notFoundTitle": "页面未找到",
+    "notFoundDesc": "你访问的页面不存在或已被移动。",
+    "errorTitle": "出了点问题",
+    "errorDesc": "发生意外错误，你保存在 Firestore 中的数据是安全的。",
+    "reloadPage": "重新加载应用"
+  },
+  "countries": {
+    "US": "美国",
+    "GB": "英国",
+    "CA": "加拿大",
+    "AU": "澳大利亚",
+    "PK": "巴基斯坦",
+    "IN": "印度",
+    "AE": "阿联酋",
+    "SA": "沙特阿拉伯",
+    "DE": "德国",
+    "FR": "法国",
+    "MY": "马来西亚",
+    "TR": "土耳其",
+    "EG": "埃及",
+    "BD": "孟加拉国",
+    "CN": "中国",
+    "JP": "日本",
+    "KR": "韩国",
+    "ID": "印度尼西亚",
+    "ES": "西班牙",
+    "IT": "意大利",
+    "BR": "巴西",
+    "RU": "俄罗斯"
+  },
+  "pwa": {
+    "installApp": "安装应用",
+    "updateAvailable": "LIFEOS 新版本已就绪。",
+    "updateRefresh": "刷新更新",
+    "dismiss": "稍后"
+  },
+  "assistant": {
+    "drawerTitle": "规划与协助",
+    "commandPlaceholder": "搜索页面或直接输入以添加任务...",
+    "disabledInPrivacy": "AI 助手当前已在“隐私与数据”设置中暂停。",
+    "actionLabel": "操作",
+    "actions": {
+      "plan_day": "规划我的今天",
+      "break_down_task": "拆解一项任务",
+      "prioritize_tasks": "整理待办任务优先级",
+      "weekly_review": "生成本周总结"
+    },
+    "selectTaskLabel": "选择要拆解的任务",
+    "chooseTask": "选择待办任务",
+    "promptLabel": "补充背景信息（可选）",
+    "promptPlaceholder": "例如：下午 4 点后专注复习考试",
+    "scopeNotice": "已授权共享类别：{{categories}}",
+    "generateBtn": "生成建议方案",
+    "generating": "正在拟定...",
+    "undoLastBatch": "撤销上次应用的方案",
+    "previewTitle": "预览变更（尚未保存）",
+    "proposedBlocks": "建议日程时段",
+    "proposedTasks": "建议任务",
+    "shiftedNonOverlap": "已自动顺延以避免时间冲突",
+    "discardBtn": "放弃",
+    "applySelectedBtn": "应用所选项",
+    "appliedToast": "已将所选建议应用到你的工作区。",
+    "undoneToast": "已撤销上一次助手批量操作。"
+  },
+  "tasksPage": {
+    "subtitle": "支持清单、看板与艾森豪威尔四象限管理。",
+    "quickHintPlaceholder": "快速添加（例如：提交实验报告 !urgent today）",
+    "viewList": "列表",
+    "viewBoard": "看板",
+    "viewMatrix": "四象限",
+    "emptyDesc": "在上方添加第一条任务，开始理顺今日事务。",
+    "overdue": "已逾期",
+    "selectedCount": "已选 {{count}} 项",
+    "bulkComplete": "批量完成",
+    "scheduleAction": "安排时段",
+    "scheduledToast": "已安排至今日日历。",
+    "editTask": "编辑任务",
+    "titleLabel": "标题",
+    "statusLabel": "状态",
+    "priorityLabel": "优先级",
+    "dueDateLabel": "截止日期",
+    "categoryLabel": "类别",
+    "quadrantLabel": "象限",
+    "notesLabel": "备注",
+    "subtasksLabel": "子任务",
+    "quadrantEmpty": "此象限暂无任务。",
+    "filters": {
+      "all": "全部",
+      "today": "今日到期",
+      "upcoming": "即将到期",
+      "overdue": "已逾期",
+      "completed": "已完成"
+    },
+    "statuses": {
+      "todo": "待办",
+      "in_progress": "进行中",
+      "done": "已完成",
+      "cancelled": "已取消"
+    },
+    "quadrants": {
+      "do_first": "立即去做（紧急且重要）",
+      "schedule": "计划安排（重要不紧急）",
+      "delegate": "委托处理（紧急不重要）",
+      "eliminate": "延后 / 精简"
+    }
+  },
+  "calendarPage": {
+    "todayBtnc": "今天",
+    "todayBtn": "今天",
+    "addCalendar": "新建日历",
+    "newEvent": "新建日程",
+    "editEvent": "编辑日程",
+    "calendarNameLabel": "日历名称",
+    "titleLabel": "日程标题",
+    "calendarLabel": "所属日历",
+    "dateLabel": "日期",
+    "startTimeLabel": "开始时间",
+    "endTimeLabel": "结束时间",
+    "allDayLabel": "全天",
+    "allDay": "全天",
+    "locationLabel": "地点",
+    "repeatLabel": "重复",
+    "repeatNone": "不重复",
+    "repeatDaily": "每天",
+    "repeatWeekly": "每周",
+    "repeatMonthly": "每月",
+    "repeatYearly": "每年",
+    "intervalLabel": "每 N 次",
+    "untilLabel": "直到",
+    "conflictWarning": "提示：与当日另一条日程时段重叠。",
+    "emptyTitle": "该时间段暂无日程",
+    "emptyDesc": "新增日程或将待办任务排入时间块。",
+    "noEventsDay": "空闲",
+    "timeBlockPanelTitle": "任务时间块规划",
+    "timeBlockPanelDesc": "将未排期的待办任务转化为今日日历块。",
+    "noUnscheduledTasks": "暂无未安排的待办任务。",
+    "blockBtn": "排期 1 小时",
+    "views": {
+      "day": "日",
+      "week": "周",
+      "month": "月",
+      "agenda": "议程",
+      "year": "年"
+    }
+  },
+  "notificationsPage": {
+    "subtitle": "定时提醒与免打扰设置。",
+    "markAllRead": "全部标记已读",
+    "addReminder": "添加提醒",
+    "reminderTitle": "提醒内容",
+    "whenLabel": "提醒时间",
+    "kindLabel": "类别",
+    "acknowledge": "知道了",
+    "emptyTitle": "暂无提醒",
+    "emptyDesc": "为重要事项创建一个提醒。",
+    "deliveryInfoTitle": "提醒工作方式",
+    "deliveryInfoDesc": "在非免打扰时段，应用内提醒始终会在 LIFEOS 中显示；关闭标签页后的后台推送取决于浏览器权限和设备支持情况。"
+  },
+  "notesPage": {
+    "subtitle": "私密工作笔记与每日心境随笔。",
+    "newNote": "新建笔记",
+    "newJournal": "新建日记",
+    "journalLockBtn": "日记 PIN 锁",
+    "pinConvenienceNote": "为当前账号浏览日记添加便捷保护锁。",
+    "newPinLabel": "新 PIN 码（至少 4 位数字）",
+    "leaveBlankRemovePin": "留空以移除 PIN 锁",
+    "pinSaved": "PIN 码已保存。",
+    "pinRemoved": "PIN 锁已移除。",
+    "removePin": "移除 PIN 锁",
+    "journalLockedTitle": "日记已锁定",
+    "journalLockedDesc": "请输入 PIN 码查看私密日记。",
+    "enterPin": "输入 PIN 码",
+    "enterPinPlaceholder": "请输入 PIN 码...",
+    "unlock": "解锁",
+    "unlockBtn": "解锁日记",
+    "wrongPin": "PIN 码错误。",
+    "emptyTitle": "暂无笔记或日记",
+    "emptyDesc": "记录一条笔记或写下今天的平静思考。",
+    "typeLabel": "类型",
+    "moodLabel": "心情",
+    "tagsLabel": "标签（逗号分隔）",
+    "contentLabel": "正文内容",
+    "pinToggle": "置顶",
+    "tabs": {
+      "all": "全部",
+      "note": "笔记",
+      "journal": "日记"
+    }
+  },
+  "goalsPage": {
+    "subtitle": "从容衡量有意义的人生里程碑。",
+    "newGoal": "新建目标",
+    "emptyDesc": "添加短、中或长期目标，并可附带阶段里程碑。",
+    "horizonLabel": "周期",
+    "targetValueLabel": "目标值",
+    "unitLabel": "单位",
+    "progressLabel": "当前进度",
+    "milestonesLabel": "里程碑",
+    "addMilestonePlaceholder": "添加里程碑...",
+    "achievedToast": "目标达成：{{title}}！"
+  },
+  "habitsPage": {
+    "subtitle": "带休息日与宽限期的温和习惯养成。",
+    "newHabit": "新建习惯",
+    "emptyDesc": "创建每日或每周习惯，并可设定固定休息日。",
+    "frequencyLabel": "频率",
+    "graceDaysLabel": "每周宽限天数",
+    "graceDaysBadge": "每周 {{count}} 天宽限",
+    "restDaysLabel": "休息日",
+    "consistencyLabel": "30 天坚持度",
+    "streakLabel": "当前连续天数",
+    "logRestDay": "记为休息日"
+  },
+  "habits": {
+    "supportiveKeepGoing": "稳步前进，每一步都算数。",
+    "supportiveGraceProtected": "宽限日保护了你的习惯节奏。",
+    "supportiveRestDay": "已安排的休息日。",
+    "supportiveDoneToday": "今日已完成。"
+  },
+  "studyPage": {
+    "subtitle": "学期、学科、课表、考试、成绩与专注计时。",
+    "tabs": {
+      "subjects": "学科",
+      "timetable": "课程表",
+      "assignments": "作业",
+      "exams": "考试",
+      "attendance": "考勤",
+      "grades": "成绩与 GPA",
+      "research": "学术研究",
+      "timer": "专注计时器"
+    },
+    "addSemester": "添加学期",
+    "semesterName": "学期名称",
+    "gpaScaleLabel": "GPA 满分制",
+    "addSubject": "添加学科",
+    "semesterLabel": "学期",
+    "subjectCode": "课程代码",
+    "subjectName": "学科名称",
+    "creditsLabel": "学分",
+    "targetAttLabel": "目标出勤率 %",
+    "emptySubjects": "尚未添加学科",
+    "emptySubjectsDesc": "在上方添加第一门课程或学科。",
+    "dayLabel": "星期",
+    "roomLabel": "教室",
+    "emptyAssignments": "暂无作业。",
+    "addExam": "添加考试",
+    "topicsLabel": "考试大纲知识点（逗号分隔）",
+    "logAttendance": "记录课堂出勤",
+    "belowThresholdWarning": "低于目标（{{pct}}% < {{target}}%）",
+    "cumulativeGpa": "累计 GPA",
+    "scorePctLabel": "百分制分数 %",
+    "gpaTrendTitle": "成绩分布",
+    "supervisorLabel": "导师",
+    "stageLabel": "当前阶段",
+    "startTimer": "开始专注",
+    "pauseTimer": "暂停",
+    "sessionLogged": "专注学习记录已保存。"
+  },
+  "workPage": {
+    "subtitle": "项目、客户交付物、会议及技能成长小时数。",
+    "projectsTitle": "项目",
+    "clientTeamLabel": "客户 / 团队",
+    "meetingsTitle": "会议",
+    "agendaLabel": "会议议程",
+    "skillsTitle": "技能成长",
+    "skillNameLabel": "技能名称",
+    "targetLevelLabel": "目标等级"
+  },
+  "homePage": {
+    "choresTab": "家务",
+    "groceriesTab": "采购清单",
+    "mealsTab": "膳食计划",
+    "billsTab": "家庭账单",
+    "chorePlaceholder": "家务事项...",
+    "assigneePlaceholder": "负责人",
+    "noChores": "尚未添加周期性家务。",
+    "nextDue": "下次",
+    "markDone": "完成",
+    "choreCompletedNext": "已完成！下次日期为 {{date}}。",
+    "groceryPlaceholder": "需购买的物品...",
+    "quantityPlaceholder": "数量",
+    "categoryPlaceholder": "分类",
+    "clearChecked": "清除已勾选项目",
+    "noGroceries": "采购清单为空。",
+    "mealDate": "日期",
+    "mealType": "餐次",
+    "mealTitle": "菜品或餐食",
+    "mealIngredients": "食材（逗号分隔）",
+    "noMeals": "暂无膳食计划。",
+    "addIngredientsToGrocery": "将食材加入采购清单",
+    "ingredientsAlreadyListed": "所有列出的食材已在采购清单中。",
+    "ingredientsAddedCount": "已将 {{count}} 种食材加入采购清单。",
+    "noLinkedBills": "暂无关联的家庭账单。",
+    "billsHint": "在财务中勾选“同步显示在居家模块”的账单会自动出现在这里。",
+    "billPaid": "已支付",
+    "markBillPaid": "标记为已付",
+    "freq": {
+      "daily": "每天",
+      "weekly": "每周",
+      "biweekly": "每两周",
+      "monthly": "每月"
+    },
+    "meals": {
+      "breakfast": "早餐",
+      "lunch": "午餐",
+      "dinner": "晚餐",
+      "snack": "加餐 / 点心"
+    }
+  },
+  "wagePage": {
+    "dateLabel": "日期",
+    "workedDaysCount": "出工天数",
+    "filterAll": "全部记录",
+    "filterPending": "待收工钱",
+    "paidBadge": "已结清"
+  },
+  "reportsPage": {
+    "chartView": "图表视图",
+    "tableView": "表格视图",
+    "exportCsv": "导出 CSV",
+    "print": "打印",
+    "summarizeWeek": "生成本周总结",
+    "range7d": "近 7 天",
+    "range30d": "近 30 天",
+    "range90d": "近 90 天",
+    "rangeAll": "全部时间",
+    "tasksCompleted": "已完成任务",
+    "completionRate": "完成率",
+    "habitConsistency": "习惯坚持度",
+    "studyFocusMinutes": "专注学习（分钟）",
+    "tasksByCategory": "按类别统计任务",
+    "completedCol": "已完成",
+    "openCol": "未完成",
+    "financeSummary": "财务概况",
+    "insightsTitle": "简明总结",
+    "insightTasks": "你完成了 {{total}} 项活跃任务中的 {{done}} 项（{{pct}}%）。",
+    "insightHabits": "你近 30 天的平均习惯坚持率为 {{pct}}%。",
+    "insightStudy": "你累计记录了 {{minutes}} 分钟的专注学习。",
+    "insightAttendance": "当前记录的课堂出勤率为 {{pct}}%。"
+  },
+  "spiritualPage": {
+    "enableMuslim": "开启穆斯林模式",
+    "enableOther": "开启自定义修养模式",
+    "settingsBtn": "礼拜与位置设置",
+    "hideModule": "隐藏模块",
+    "deleteAllData": "删除精神数据",
+    "deleteConfirmTitle": "永久删除精神记录？",
+    "deleteConfirmBody": "这将从 Firestore 彻底删除你保存的所有礼拜记录、古兰经进度及自定义练习。若选择隐藏，数据将被保留。",
+    "hiddenToast": "精神模块已隐藏（已保存的记录完整保留）。",
+    "deletedToast": "已删除 {{count}} 条精神记录。",
+    "locationMethodTitle": "位置与计算方式",
+    "detectLocation": "使用当前位置",
+    "geoUnsupported": "当前浏览器不支持地理定位。",
+    "geoDenied": "位置访问已被拒绝，请改用城市预设或手动坐标。",
+    "cityPreset": "城市预设",
+    "choosePreset": "选择城市",
+    "calcMethod": "计算方法",
+    "ramadanModeSetting": "斋月模式",
+    "ramadanAuto": "自动（伊历）",
+    "ramadanForceOn": "始终显示斋月面板",
+    "ramadanForceOff": "关闭",
+    "todayPrayers": "今日礼拜时刻",
+    "localMosqueDisclaimer": "使用 adhan 本地计算——当地清真寺实际时间可能略有差异。",
+    "nextPrayerBanner": "下一场：{{prayer}}（{{inTime}} 后）",
+    "needLocationTitle": "请设置城市或坐标",
+    "needLocationDesc": "选择城市或输入经纬度坐标以计算当地礼拜时刻。",
+    "tahajjudOpt": "今日已礼夜间拜（Tahajjud）",
+    "ramadanTitle": "斋月模式",
+    "suhoorEnd": "封斋截止（晨礼）",
+    "iftarTime": "开斋时间（昏礼）",
+    "fastingLabel": "封斋状态",
+    "taraweehOpt": "已礼泰拉威（Taraweeh）",
+    "sadaqahToday": "今日施舍（Sadaqah）",
+    "quranTracker": "古兰经诵读记录",
+    "currentPage": "当前页码",
+    "totalPages": "总页数",
+    "pagesPerDay": "每日页数",
+    "quranProjection": "已读 {{pct}}% · 按当前速度预计还需 {{days}} 天。",
+    "prayerConsistencyTitle": "近期每日礼拜记录",
+    "noLogsYet": "在上方勾选礼拜状态以记录坚持情况。",
+    "practicesMuslim": "赞念（Dhikr）与祈祷（Dua）计数",
+    "practicesOther": "正念与反思练习",
+    "practiceTitlePlaceholder": "练习名称...",
+    "practiceNotePlaceholder": "可选经文或感悟笔记...",
+    "targetCount": "目标次数",
+    "noPractices": "暂未添加自定义练习。",
+    "prayerNames": {
+      "fajr": "晨礼（Fajr）",
+      "sunrise": "日出",
+      "dhuhr": "晌礼（Dhuhr）",
+      "asr": "晡礼（Asr）",
+      "maghrib": "昏礼（Maghrib）",
+      "isha": "宵礼（Isha）",
+      "none": "无"
+    },
+    "status": {
+      "none": "未记录",
+      "on_time": "按时完成",
+      "late": "补礼 / 较晚",
+      "missed": "错过",
+      "exempt": "免除"
+    },
+    "fasting": {
+      "none": "未记录",
+      "fasted": "已封斋",
+      "exempt": "免除",
+      "missed": "未封斋"
+    }
+  },
+  "financePage": {
+    "privacyNotice": "仅限本人访问 · 绝不存储银行账号或银行卡号。",
+    "pinLockedTitle": "财务 PIN 锁已启用",
+    "setPin": "设置财务 PIN 码",
+    "income": "收入",
+    "expense": "支出",
+    "transfer": "转账",
+    "net": "净结余",
+    "txType": "类型",
+    "amount": "金额",
+    "wallet": "钱包 / 账户名称",
+    "notePlaceholder": "可选备注...",
+    "expenseBreakdown": "按类别统计支出",
+    "noTransactions": "暂无财务交易记录。",
+    "monthLabel": "月份",
+    "monthlyLimit": "月度预算",
+    "noBudgets": "暂未设置月度预算。",
+    "savingPlaceholder": "目标（如：应急基金）",
+    "targetAmount": "目标金额",
+    "noSavings": "暂无储蓄目标。",
+    "billTitlePlaceholder": "账单（如：电费）",
+    "linkBillHome": "同步显示在“居家”模块",
+    "noBills": "暂无周期性账单。",
+    "netWorthLabel": "净资产",
+    "assetKind": "资产",
+    "liabilityKind": "负债",
+    "assetPlaceholder": "项目名称（如：存款、贷款）",
+    "tabs": {
+      "ledger": "流水账",
+      "budgets": "预算",
+      "savings": "储蓄",
+      "bills": "账单",
+      "networth": "净资产"
+    }
+  },
+  "familyPage": {
+    "createFamilyTitle": "创建家庭群组",
+    "familyNamePlaceholder": "家庭群组名称",
+    "joinFamilyTitle": "通过邀请码加入",
+    "familyIdPlaceholder": "家庭 ID",
+    "inviteCodePlaceholder": "邀请码",
+    "joinBtn": "加入",
+    "joinedToast": "已成功加入家庭群组！",
+    "noFamilyYet": "在上方创建一个家庭群组，或输入邀请码加入。",
+    "membersTitle": "成员",
+    "inviteTitle": "邀请成员",
+    "generateInvite": "生成一次性邀请码",
+    "inviteReadyToast": "邀请码已生成（72 小时内有效）。",
+    "sharedBoardTitle": "共享家务、采购、餐饮与活动",
+    "childrenTitle": "受监管的儿童档案",
+    "childPrivacyNote": "适龄界面仅使用名字/昵称与年龄段，已完全禁用 AI 助手。",
+    "addChildProfile": "添加儿童档案",
+    "noChildren": "暂未设置儿童档案。",
+    "ageBandLabel": "年龄段",
+    "manageChild": "管理日常安排",
+    "launchChildMode": "儿童模式",
+    "childFirstName": "名字或昵称",
+    "childExitPinLabel": "家长退出 PIN 码（可选）",
+    "screenTimeLabel": "屏幕使用时间说明",
+    "guardianConsentCheckbox": "作为父母/监护人，我同意创建此受监管的儿童档案。",
+    "addRoutineTask": "添加每日习惯任务",
+    "addRewardItem": "添加星星奖励",
+    "childHello": "你好，{{name}}！",
+    "childSafeBadge": "受监管儿童模式",
+    "starsLabel": "颗星",
+    "exitChildMode": "退出儿童模式",
+    "childRoutinesTitle": "今日小任务",
+    "noChildTasks": "请让爸爸妈妈为你添加有趣的每日任务吧。",
+    "earnedStars": "真棒！获得 +{{stars}} 颗星。",
+    "readingLogTitle": "阅读记录",
+    "bookPlaceholder": "书名...",
+    "rewardsTitle": "星星奖励",
+    "noRewards": "暂未设置奖励。",
+    "requestReward": "兑换",
+    "guardianPinPrompt": "请输入监护人 PIN 码退出"
+  },
+  "languageSelector": {
+    "label": "语言",
+    "searchPlaceholder": "搜索语言...",
+    "browserSuggested": "浏览器语言",
+    "suggestedNote": "检测到浏览器首选语言：{{language}}",
+    "useSuggested": "使用推荐语言",
+    "rtlBadge": "RTL"
+  },
+  "extraUi": {
+    "primaryNavLabel": "主导航",
+    "mobileNavLabel": "移动端导航",
+    "shortcutSearchHint": "Ctrl/Cmd + K",
+    "personalLabel": "个人",
+    "internalLabel": "内部",
+    "independentLabel": "独立研究",
+    "selectTaskLabel": "选择 {{title}}",
+    "studySubjectMeta": "{{credits}} 学分 · 最低出勤率 {{target}}%",
+    "readinessPct": "准备度 {{pct}}%",
+    "attendanceSessionsMeta": "已出勤 {{attended}} / {{total}} 次（目标 {{target}}%）",
+    "recordedAssessmentsCount": "共 {{count}} 项考核记录",
+    "gradeEntryMeta": "{{score}}% ({{letter}}) · {{points}} 绩点 · {{credits}} 学分",
+    "spiritualModes": {
+      "none": "已关闭",
+      "muslim": "伊斯兰日常功修",
+      "other": "个人修养练习"
+    },
+    "aiCategories": {
+      "tasks": "任务",
+      "calendar": "日历",
+      "goals": "目标",
+      "habits": "习惯",
+      "study": "学习",
+      "spiritual": "精神",
+      "finance": "财务",
+      "journal": "日记"
+    },
+    "priorities": {
+      "urgent": "紧急",
+      "high": "高",
+      "normal": "普通",
+      "low": "低"
+    },
+    "horizons": {
+      "short": "短期",
+      "medium": "中期",
+      "long": "长期"
+    },
+    "habitTypes": {
+      "yes_no": "是 / 否",
+      "count": "次数",
+      "duration": "时长"
+    },
+    "billFreq": {
+      "once": "一次性",
+      "monthly": "每月",
+      "yearly": "每年"
+    },
+    "spiritualPracticeKinds": {
+      "dhikr": "赞念 (Dhikr)",
+      "dua": "祈祷 (Dua)",
+      "reflection": "静思感悟"
+    },
+    "familyRoles": {
+      "owner": "群主",
+      "guardian": "监护人",
+      "adult": "成年成员",
+      "teen": "青少年成员"
+    },
+    "sharedKinds": {
+      "chore": "家务",
+      "grocery": "采购",
+      "meal": "膳食",
+      "event": "活动"
+    },
+    "assignmentStatuses": {
+      "todo": "待办",
+      "in_progress": "进行中",
+      "submitted": "已提交",
+      "graded": "已评分"
+    },
+    "attendanceStatuses": {
+      "present": "出勤",
+      "absent": "缺勤",
+      "late": "迟到",
+      "cancelled": "课程取消"
+    },
+    "researchStages": {
+      "proposal": "开题报告",
+      "literature": "文献综述",
+      "methodology": "研究方法",
+      "writing": "论文撰写",
+      "defense": "答辩",
+      "published": "已发表"
+    },
+    "workStatuses": {
+      "active": "进行中",
+      "on_hold": "已搁置",
+      "completed": "已完成"
+    },
+    "placeholders": {
+      "mood": "平静、专注",
+      "tags": "反思, 学习",
+      "goalUnit": "本, 公里",
+      "habitUnit": "页, 分钟",
+      "semesterName": "2026 秋季学期",
+      "subjectCode": "CS-201",
+      "room": "B-12",
+      "examTitle": "期中考试",
+      "examTopics": "树, 图论, 动态规划",
+      "gradeTitle": "期末总评",
+      "mealTitle": "例如：番茄鸡蛋面",
+      "mealIngredients": "西红柿, 鸡蛋, 面条, 葱",
+      "pinDigits": "4 位及以上数字",
+      "screenTime": "例如：写完作业后 16:00 - 17:00",
+      "childTask": "例如：刷牙并整理书桌",
+      "childReward": "例如：挑选周末家庭电影"
+    }
+  },
+  "seo": {
+    "homeTitle": "LIFEOS – 井然有序的生活 | 个人生活管理平台",
+    "homeDescription": "探索由 Muqtasid Khan 打造的智能个人生活管理平台 LIFEOS。在一个自适应的多语言空间中高效规划日常任务、学习、目标与生活节奏。",
+    "privacyTitle": "隐私与数据治理 | LIFEOS",
+    "privacyDescription": "了解 LIFEOS 如何通过账户隔离存储与严格隐私边界保护您的任务、日程与个人记录。",
+    "appTitle": "工作台 | LIFEOS"
+  },
+  "lio": {
+    "name": "LIO",
+    "fullName": "LifeOS 智能助手",
+    "openButton": "打开 LIO 助手",
+    "welcomeSignedIn": "你好！我是 LIO，你的 LifeOS 智能助手。",
+    "welcomeGuest": "你好！我是 LIO，LifeOS 的智能伙伴。",
+    "welcomeHint": "你可以随时向我询问 LifeOS 的任何功能、操作流程或设置。",
+    "signInCta": "登录后与 LIO 对话",
+    "signInRequiredReply": "请先登录你的 LIFEOS 账户以开启实时语音或 AI 对话。你也可以通过下方链接查看简介、隐私政策或创建账户。",
+    "contextLabel": "当前页面：{{page}}",
+    "openRoute": "打开 {{route}}",
+    "inputPlaceholder": "向 LIO 询问关于 LifeOS 的任何问题...",
+    "status": {
+      "online": "在线",
+      "listening": "聆听中",
+      "thinking": "思考中",
+      "speaking": "朗读中",
+      "offline": "离线"
+    },
+    "controls": {
+      "voiceMode": "语音",
+      "textMode": "文字",
+      "switchToText": "切换到文字模式",
+      "switchToVoice": "切换到语音模式",
+      "mute": "静音",
+      "unmute": "取消静音",
+      "newChat": "新对话",
+      "close": "收起 LIO",
+      "voiceLanguage": "语音语言",
+      "stopSpeaking": "停止",
+      "startListening": "语音输入",
+      "stopListening": "停止聆听",
+      "stopResponse": "停止回复",
+      "send": "发送消息"
+    },
+    "voiceLang": {
+      "auto": "自动",
+      "en": "EN",
+      "ur": "UR"
+    },
+    "prompts": {
+      "thisPage": "这个页面可以做什么？",
+      "organizeDay": "如何管理任务和习惯？",
+      "settings": "在哪里更改语言或主题？",
+      "whatIsLifeos": "LIFEOS 可以帮我整理哪些事项？",
+      "howToStart": "如何开始使用 LIFEOS？"
+    },
+    "routes": {
+      "home": "首页",
+      "privacy": "隐私与数据",
+      "signIn": "登录",
+      "register": "创建账户",
+      "onboarding": "引导设置"
+    },
+    "errors": {
+      "offline": "当前似乎处于离线状态。连接网络后即可与 LIO 对话。",
+      "unavailable": "服务器尚未配置 LIO 的 AI 服务（请检查 GEMINI_API_KEY）。",
+      "rateLimited": "发送消息过于频繁，请稍候再试。",
+      "failed": "暂时无法完成回复，请重试。"
+    },
+    "micErrors": {
+      "unsupported": "当前浏览器不支持语音输入，你可以在下方直接输入文字。",
+      "permission_denied": "麦克风权限被拒绝。请在浏览器设置中允许麦克风，或直接打字输入。",
+      "no_microphone": "未检测到麦克风设备，请在下方输入文字。",
+      "no_speech": "没有检测到语音。点击麦克风重试，或在下方输入文字。",
+      "network": "语音识别遇到网络问题，请重试或在下方输入文字。",
+      "failed": "无法启动麦克风，请在下方输入文字。"
+    }
+  }
+}

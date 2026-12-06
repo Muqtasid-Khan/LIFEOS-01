@@ -1,0 +1,221 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Private user account profile, localization settings, roles, and onboarding state.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "locale": { "type": "string", "enum": ["en", "ur", "zh", "ar", "es", "fr", "de", "ja", "ko", "hi", "pt", "ru", "bn", "id", "tr", "it"] },
+        "country": { "type": "string", "minLength": 2, "maxLength": 10 },
+        "timeZone": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "dateFormat": { "type": "string" },
+        "weekStart": { "type": "integer" },
+        "clock": { "type": "string", "enum": ["12h", "24h"] },
+        "currency": { "type": "string", "minLength": 3, "maxLength": 3 },
+        "units": { "type": "string", "enum": ["metric", "imperial"] },
+        "numeralSystem": { "type": "string", "enum": ["latn", "arab"] },
+        "roles": { "type": "array" },
+        "responsibilities": { "type": "array" },
+        "focusAreas": { "type": "array" },
+        "onboardingCompleted": { "type": "boolean" },
+        "onboardingStep": { "type": "integer" },
+        "schemaVersion": { "type": "integer" }
+      },
+      "required": ["uid", "displayName", "email", "locale", "country", "timeZone", "dateFormat", "weekStart", "clock", "currency", "units", "numeralSystem", "roles", "responsibilities", "focusAreas", "onboardingCompleted", "onboardingStep", "schemaVersion"]
+    },
+    "ModulesSettings": {
+      "title": "Modules Settings",
+      "description": "Active modules, display order, and accessibility mode flags.",
+      "type": "object",
+      "properties": { "uid": { "type": "string" }, "enabledModules": { "type": "array" }, "moduleOrder": { "type": "array" }, "simplifiedWageMode": { "type": "boolean" }, "elderlyLargeMode": { "type": "boolean" }, "schemaVersion": { "type": "integer" } },
+      "required": ["uid", "enabledModules", "moduleOrder", "simplifiedWageMode", "elderlyLargeMode", "schemaVersion"]
+    },
+    "DashboardLayoutSettings": {
+      "title": "Dashboard Layout Settings",
+      "description": "User customized widget ordering and visibility.",
+      "type": "object",
+      "properties": { "uid": { "type": "string" }, "widgetOrder": { "type": "array" }, "hiddenWidgets": { "type": "array" }, "schemaVersion": { "type": "integer" } },
+      "required": ["uid", "widgetOrder", "hiddenWidgets", "schemaVersion"]
+    },
+    "AppearanceSettings": {
+      "title": "Appearance Settings",
+      "description": "Theme, text scaling, and motion preferences.",
+      "type": "object",
+      "properties": { "uid": { "type": "string" }, "theme": { "type": "string" }, "textSize": { "type": "string" }, "celebrationsEnabled": { "type": "boolean" }, "reducedMotion": { "type": "boolean" }, "schemaVersion": { "type": "integer" } },
+      "required": ["uid", "theme", "textSize", "celebrationsEnabled", "reducedMotion", "schemaVersion"]
+    },
+    "NotificationsSettings": {
+      "title": "Notifications Settings",
+      "description": "Notification preferences and quiet hours.",
+      "type": "object",
+      "properties": { "uid": { "type": "string" }, "inAppEnabled": { "type": "boolean" }, "browserNotificationsEnabled": { "type": "boolean" }, "quietHoursStart": { "type": "string" }, "quietHoursEnd": { "type": "string" }, "schemaVersion": { "type": "integer" } },
+      "required": ["uid", "inAppEnabled", "browserNotificationsEnabled", "quietHoursStart", "quietHoursEnd", "schemaVersion"]
+    },
+    "SpiritualSettings": {
+      "title": "Spiritual Settings",
+      "description": "Optional spiritual life mode and prayer calculation configuration.",
+      "type": "object",
+      "properties": { "uid": { "type": "string" }, "mode": { "type": "string" }, "cityName": { "type": "string" }, "locationMethod": { "type": "string" }, "calculationMethod": { "type": "string" }, "asrMethod": { "type": "string" }, "schemaVersion": { "type": "integer" } },
+      "required": ["uid", "mode", "cityName", "locationMethod", "calculationMethod", "asrMethod", "schemaVersion"]
+    },
+    "AiSettings": {
+      "title": "AI Privacy Settings",
+      "description": "AI assistant toggle and explicit per-category context allowlist.",
+      "type": "object",
+      "properties": { "uid": { "type": "string" }, "enabled": { "type": "boolean" }, "allowedCategories": { "type": "array" }, "schemaVersion": { "type": "integer" } },
+      "required": ["uid", "enabled", "allowedCategories", "schemaVersion"]
+    },
+    "SecurityPinSettings": {
+      "title": "Security PIN Settings",
+      "description": "Salted SHA-256 PIN lock hashes for optional Journal and Finance convenience lock.",
+      "type": "object",
+      "properties": { "uid": { "type": "string" }, "pinSalt": { "type": "string" }, "journalPinHash": { "type": "string" }, "financePinHash": { "type": "string" }, "schemaVersion": { "type": "integer" } },
+      "required": ["uid", "pinSalt", "schemaVersion"]
+    },
+    "TaskItem": {
+      "title": "Task Item",
+      "description": "Personal task with priority, due date, subtasks, tags, and schedule link.",
+      "type": "object",
+      "properties": { "uid": { "type": "string" }, "title": { "type": "string" }, "notes": { "type": "string" }, "status": { "type": "string" }, "priority": { "type": "string" }, "category": { "type": "string" }, "isDemo": { "type": "boolean" }, "schemaVersion": { "type": "integer" } },
+      "required": ["uid", "title", "notes", "status", "priority", "category", "isDemo", "schemaVersion"]
+    },
+    "Calendar": {
+      "title": "Calendar",
+      "description": "Named user calendar with color and visibility state.",
+      "type": "object",
+      "properties": { "uid": { "type": "string" }, "name": { "type": "string" }, "color": { "type": "string" }, "visible": { "type": "boolean" }, "isDefault": { "type": "boolean" }, "schemaVersion": { "type": "integer" } },
+      "required": ["uid", "name", "color", "visible", "isDefault", "schemaVersion"]
+    },
+    "CalendarEvent": {
+      "title": "Calendar Event",
+      "description": "Calendar event or time-block with IANA timezone, RRULE recurrence, and exception overrides.",
+      "type": "object",
+      "properties": { "uid": { "type": "string" }, "calendarId": { "type": "string" }, "title": { "type": "string" }, "startIso": { "type": "string" }, "endIso": { "type": "string" }, "allDay": { "type": "boolean" }, "timeZone": { "type": "string" }, "schemaVersion": { "type": "integer" } },
+      "required": ["uid", "calendarId", "title", "startIso", "endIso", "allDay", "timeZone", "schemaVersion"]
+    },
+    "GoalItem": {
+      "title": "Goal Item",
+      "description": "Personal goal with milestones and measured numeric targets.",
+      "type": "object",
+      "properties": { "uid": { "type": "string" }, "title": { "type": "string" }, "category": { "type": "string" }, "progress": { "type": "integer" }, "status": { "type": "string" }, "isDemo": { "type": "boolean" }, "schemaVersion": { "type": "integer" } },
+      "required": ["uid", "title", "category", "progress", "status", "isDemo", "schemaVersion"]
+    },
+    "HabitItem": {
+      "title": "Habit Item",
+      "description": "Forgiving habit item supporting rest days, grace days, yes/no, count, and duration.",
+      "type": "object",
+      "properties": { "uid": { "type": "string" }, "title": { "type": "string" }, "frequency": { "type": "string" }, "graceDays": { "type": "integer" }, "currentStreak": { "type": "integer" }, "consistency30d": { "type": "integer" }, "isDemo": { "type": "boolean" }, "schemaVersion": { "type": "integer" } },
+      "required": ["uid", "title", "frequency", "graceDays", "currentStreak", "consistency30d", "isDemo", "schemaVersion"]
+    },
+    "HabitLog": {
+      "title": "Habit Log",
+      "description": "Per-day habit check-in, rest day, or grace log.",
+      "type": "object",
+      "properties": { "uid": { "type": "string" }, "habitId": { "type": "string" }, "date": { "type": "string" }, "status": { "type": "string" }, "value": { "type": "number" }, "schemaVersion": { "type": "integer" } },
+      "required": ["uid", "habitId", "date", "status", "value", "schemaVersion"]
+    },
+    "NoteItem": {
+      "title": "Note or Journal Entry",
+      "description": "Sanitized note or private journal reflection with mood and tags.",
+      "type": "object",
+      "properties": { "uid": { "type": "string" }, "title": { "type": "string" }, "contentHtml": { "type": "string" }, "entryType": { "type": "string" }, "dateIso": { "type": "string" }, "schemaVersion": { "type": "integer" } },
+      "required": ["uid", "title", "contentHtml", "entryType", "dateIso", "schemaVersion"]
+    },
+    "NotificationItem": {
+      "title": "Notification Item",
+      "description": "In-app reminder and acknowledgment entry.",
+      "type": "object",
+      "properties": { "uid": { "type": "string" }, "title": { "type": "string" }, "scheduledAtIso": { "type": "string" }, "delivered": { "type": "boolean" }, "acknowledged": { "type": "boolean" }, "kind": { "type": "string" }, "schemaVersion": { "type": "integer" } },
+      "required": ["uid", "title", "scheduledAtIso", "delivered", "acknowledged", "kind", "schemaVersion"]
+    },
+    "WageJob": {
+      "title": "Wage Job Entry",
+      "description": "Daily-wage work log, attendance, and payment tracking.",
+      "type": "object",
+      "properties": { "uid": { "type": "string" }, "date": { "type": "string" }, "clientOrNote": { "type": "string" }, "attendanceStatus": { "type": "string" }, "amountAgreedMinor": { "type": "integer" }, "amountReceivedMinor": { "type": "integer" }, "currency": { "type": "string" }, "paymentStatus": { "type": "string" }, "isDemo": { "type": "boolean" }, "schemaVersion": { "type": "integer" } },
+      "required": ["uid", "date", "clientOrNote", "attendanceStatus", "amountAgreedMinor", "amountReceivedMinor", "currency", "paymentStatus", "isDemo", "schemaVersion"]
+    },
+    "StudyRecord": {
+      "title": "Study Domain Record",
+      "description": "Semesters, subjects, timetable slots, assignments, exams, attendance logs, grades, research projects, and study focus sessions.",
+      "type": "object",
+      "properties": { "uid": { "type": "string" }, "schemaVersion": { "type": "integer" } },
+      "required": ["uid", "schemaVersion"]
+    },
+    "WorkHomeRecord": {
+      "title": "Work & Home Domain Record",
+      "description": "Work projects, meetings, skills, household chores, groceries, and meal plans.",
+      "type": "object",
+      "properties": { "uid": { "type": "string" }, "schemaVersion": { "type": "integer" } },
+      "required": ["uid", "schemaVersion"]
+    },
+    "SpiritualRecord": {
+      "title": "Spiritual Record",
+      "description": "User prayer logs, fasting logs, sadaqah logs, and custom spiritual practices.",
+      "type": "object",
+      "properties": { "uid": { "type": "string" }, "schemaVersion": { "type": "integer" } },
+      "required": ["uid", "schemaVersion"]
+    },
+    "FinanceRecord": {
+      "title": "Finance Record",
+      "description": "Private personal finance ledger, budgets, savings goals, bills, and net worth items using integer minor units.",
+      "type": "object",
+      "properties": { "uid": { "type": "string" }, "currency": { "type": "string" }, "schemaVersion": { "type": "integer" } },
+      "required": ["uid", "currency", "schemaVersion"]
+    },
+    "FamilyGroup": {
+      "title": "Family Group",
+      "description": "Shared household group governed by role-based access control.",
+      "type": "object",
+      "properties": { "ownerUid": { "type": "string" }, "name": { "type": "string" }, "memberIds": { "type": "array" }, "schemaVersion": { "type": "integer" } },
+      "required": ["ownerUid", "name", "memberIds", "schemaVersion"]
+    },
+    "AiPlanRecord": {
+      "title": "AI Plan History Record",
+      "description": "Auditable AI assistant proposal and confirmation state.",
+      "type": "object",
+      "properties": { "uid": { "type": "string" }, "actionType": { "type": "string" }, "applied": { "type": "boolean" }, "undone": { "type": "boolean" }, "schemaVersion": { "type": "integer" } },
+      "required": ["uid", "actionType", "applied", "undone", "schemaVersion"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": { "schema": { "$ref": "#/entities/UserProfile" }, "description": "Private root user profile." },
+    "/users/{uid}/settings/{docId}": { "schema": { "$ref": "#/entities/ModulesSettings" }, "description": "Declared settings documents (modules, dashboardLayout, appearance, notifications, spiritual, ai, security)." },
+    "/users/{uid}/tasks/{taskId}": { "schema": { "$ref": "#/entities/TaskItem" }, "description": "User tasks." },
+    "/users/{uid}/calendars/{calId}": { "schema": { "$ref": "#/entities/Calendar" }, "description": "User calendars." },
+    "/users/{uid}/events/{eventId}": { "schema": { "$ref": "#/entities/CalendarEvent" }, "description": "User calendar events." },
+    "/users/{uid}/goals/{goalId}": { "schema": { "$ref": "#/entities/GoalItem" }, "description": "User goals." },
+    "/users/{uid}/habits/{habitId}": { "schema": { "$ref": "#/entities/HabitItem" }, "description": "User habits." },
+    "/users/{uid}/habitLogs/{logId}": { "schema": { "$ref": "#/entities/HabitLog" }, "description": "Daily habit completion/rest logs." },
+    "/users/{uid}/notes/{noteId}": { "schema": { "$ref": "#/entities/NoteItem" }, "description": "User notes and journal entries." },
+    "/users/{uid}/notifications/{notifId}": { "schema": { "$ref": "#/entities/NotificationItem" }, "description": "User notification inbox." },
+    "/users/{uid}/wageJobs/{entryId}": { "schema": { "$ref": "#/entities/WageJob" }, "description": "Daily wage logs." },
+    "/users/{uid}/semesters/{id}": { "schema": { "$ref": "#/entities/StudyRecord" }, "description": "Academic semesters." },
+    "/users/{uid}/subjects/{id}": { "schema": { "$ref": "#/entities/StudyRecord" }, "description": "Academic subjects." },
+    "/users/{uid}/timetableSlots/{id}": { "schema": { "$ref": "#/entities/StudyRecord" }, "description": "Weekly timetable slots." },
+    "/users/{uid}/assignments/{id}": { "schema": { "$ref": "#/entities/StudyRecord" }, "description": "Academic assignments." },
+    "/users/{uid}/exams/{id}": { "schema": { "$ref": "#/entities/StudyRecord" }, "description": "Academic exams and revision schedules." },
+    "/users/{uid}/attendanceLogs/{id}": { "schema": { "$ref": "#/entities/StudyRecord" }, "description": "Class attendance records." },
+    "/users/{uid}/grades/{id}": { "schema": { "$ref": "#/entities/StudyRecord" }, "description": "Graded assessments and course grades." },
+    "/users/{uid}/researchProjects/{id}": { "schema": { "$ref": "#/entities/StudyRecord" }, "description": "Thesis and research projects." },
+    "/users/{uid}/studySessions/{id}": { "schema": { "$ref": "#/entities/StudyRecord" }, "description": "Logged focus timer study sessions." },
+    "/users/{uid}/workProjects/{id}": { "schema": { "$ref": "#/entities/WorkHomeRecord" }, "description": "Work and freelance projects." },
+    "/users/{uid}/meetings/{id}": { "schema": { "$ref": "#/entities/WorkHomeRecord" }, "description": "Meeting notes and agendas." },
+    "/users/{uid}/skills/{id}": { "schema": { "$ref": "#/entities/WorkHomeRecord" }, "description": "Career skill development items." },
+    "/users/{uid}/chores/{id}": { "schema": { "$ref": "#/entities/WorkHomeRecord" }, "description": "Household recurring chores." },
+    "/users/{uid}/groceryItems/{id}": { "schema": { "$ref": "#/entities/WorkHomeRecord" }, "description": "Household grocery checklist." },
+    "/users/{uid}/mealPlans/{id}": { "schema": { "$ref": "#/entities/WorkHomeRecord" }, "description": "Weekly meal planning." },
+    "/users/{uid}/spiritualPrayerLogs/{date}": { "schema": { "$ref": "#/entities/SpiritualRecord" }, "description": "Daily prayer, fasting, and charity logs." },
+    "/users/{uid}/spiritualPractices/{id}": { "schema": { "$ref": "#/entities/SpiritualRecord" }, "description": "Custom duas, dhikr, or reflective practices." },
+    "/users/{uid}/financeTransactions/{id}": { "schema": { "$ref": "#/entities/FinanceRecord" }, "description": "Private transaction ledger." },
+    "/users/{uid}/financeBudgets/{id}": { "schema": { "$ref": "#/entities/FinanceRecord" }, "description": "Private monthly category budgets." },
+    "/users/{uid}/financeSavings/{id}": { "schema": { "$ref": "#/entities/FinanceRecord" }, "description": "Private savings goals." },
+    "/users/{uid}/financeBills/{id}": { "schema": { "$ref": "#/entities/FinanceRecord" }, "description": "Recurring bills tracker." },
+    "/users/{uid}/financeAssets/{id}": { "schema": { "$ref": "#/entities/FinanceRecord" }, "description": "Private assets and liabilities." },
+    "/users/{uid}/aiPlans/{id}": { "schema": { "$ref": "#/entities/AiPlanRecord" }, "description": "AI plan proposals and undo audit." },
+    "/families/{familyId}": { "schema": { "$ref": "#/entities/FamilyGroup" }, "description": "Shared family group root document." }
+  }
+}

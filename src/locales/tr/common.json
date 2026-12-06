@@ -1,0 +1,1264 @@
+{
+  "brand": {
+    "name": "LIFEOS",
+    "tagline": "Hayatınız, düzenli."
+  },
+  "common": {
+    "loading": "Yükleniyor...",
+    "save": "Kaydet",
+    "saving": "Kaydediliyor...",
+    "saved": "Değişiklikler kaydedildi",
+    "cancel": "İptal",
+    "close": "Kapat",
+    "back": "Geri",
+    "next": "İleri",
+    "skip": "Şimdilik atla",
+    "finish": "Kurulumu tamamla",
+    "edit": "Düzenle",
+    "delete": "Sil",
+    "undo": "Geri al",
+    "add": "Ekle",
+    "search": "Ara",
+    "retry": "Tekrar dene",
+    "signOut": "Çıkış yap",
+    "learnMore": "Daha fazla bilgi",
+    "comingSoon": "Gelecek aşama",
+    "demoBadge": "Demo verisi",
+    "offlineBanner": "Çevrimdışısınız. Bağlantı kurulduğunda değişiklikler eşitlenecektir.",
+    "syncing": "Eşitleniyor...",
+    "online": "Eşitlendi",
+    "moveUp": "Yukarı taşı",
+    "moveDown": "Aşağı taşı",
+    "hide": "Gizle",
+    "show": "Göster",
+    "reset": "Sıfırla",
+    "enabled": "Etkin",
+    "disabled": "Devre dışı",
+    "optional": "İsteğe bağlı",
+    "required": "Gerekli"
+  },
+  "nav": {
+    "overview": "Bugün",
+    "tasks": "Görevler",
+    "calendar": "Takvim",
+    "goals": "Hedefler",
+    "habits": "Alışkanlıklar",
+    "notes": "Notlar",
+    "reports": "Raporlar",
+    "study": "Eğitim",
+    "work": "İş",
+    "home": "Ev",
+    "wage": "Günlük İş",
+    "spiritual": "Maneviyat",
+    "finance": "Finans",
+    "family": "Aile",
+    "settings": "Ayarlar",
+    "privacy": "Gizlilik",
+    "more": "Daha fazla",
+    "openMenu": "Gezinme menüsünü aç",
+    "collapseSidebar": "Kenar çubuğunu aç/kapat",
+    "skipToContent": "Ana içeriğe geç"
+  },
+  "landing": {
+    "topFeatures": "Özellikler",
+    "topRoles": "Kimler için",
+    "topPrivacy": "Gizlilik",
+    "topSignIn": "Giriş yap",
+    "heroHeadline": "Günlük yaşam için sakin bir komuta merkezi.",
+    "heroSubheadline": "LIFEOS; eğitim, iş, ev düzeni, günlük yevmiye takibi veya aile bakımı gibi gerçek sorumluluklarınıza karmaşa ve baskı olmadan uyum sağlar.",
+    "heroPrimaryCta": "Başlayın",
+    "heroSecondaryCta": "Gizlilik yaklaşımını inceleyin",
+    "pillarsTitle": "Katı şablonlara göre değil, gerçek hayata göre tasarlandı",
+    "pillar1Title": "01. Role göre uyarlanır",
+    "pillar1Desc": "Öğrenci ders programlarını, iş projelerini, ev rutinlerini veya sade günlük iş takibini tek alanda birleştirin; veri kaybetmeden istediğiniz zaman değiştirin.",
+    "pillar2Title": "02. Dürüst ve anlayışlı",
+    "pillar2Desc": "Her sayı kendi gerçek kayıtlarınızdan gelir. Dinlenme günleri ve müsamaha günleri suçluluk duygusu olmadan düzeninizi korur.",
+    "pillar3Title": "03. Tasarım gereği gizli",
+    "pillar3Desc": "Kayıtlarınız sıkı veritabanı kurallarıyla hesabınıza özel olarak ayrılır. Maneviyat ve finans modülleri siz açmadıkça kapalı kalır.",
+    "rolesSectionTitle": "Hayatın her aşaması için tasarlandı",
+    "rolesSectionSubtitle": "Kurulum sırasında Üniversite Öğrencisi + Serbest Çalışan + Ebeveyn gibi birden fazla rol seçin; LIFEOS ihtiyacınız olan araçları birleştirsin.",
+    "privacyCalloutTitle": "İlk günden net sınırlar",
+    "privacyCalloutBody": "Reklam yok, üçüncü taraf takipçiler yok ve banka hesap numaraları saklanmaz. Verilerinizi istediğiniz zaman dışa aktarabilir veya silebilirsiniz.",
+    "footerCopy": "LIFEOS — Evrensel kişisel işletim sistemi.",
+    "topAbout": "Hakkında",
+    "heroImgAlt": "Orman yeşili ve sıcak fildişi tonlarında LIFEOS kişisel yaşam yönetimi çalışma alanı",
+    "pillarsImgAlt": "LIFEOS içinde günlük düzen ve hedef planlamasını yansıtan sakin mimari ışık",
+    "rolesImgAlt": "{{role}} rolüne göre uyarlanmış LIFEOS günlük planlayıcı önizlemesi",
+    "calloutImgAlt": "LIFEOS ile çok dilli küresel kişisel düzen deneyimi",
+    "aboutEyebrow": "LIFEOS Hakkında",
+    "aboutTitle": "Günlük yaşamı sadeleştirmek için tasarlanmış akıllı bir kişisel yaşam yönetimi platformu.",
+    "aboutLead": "LIFEOS; öğrenciler, profesyoneller, girişimciler, ev hanımları, çalışanlar ve hayatın her kesiminden bireyler için tasarlanmış akıllı, uyarlanabilir ve çok dilli bir kişisel yaşam yönetimi platformudur.",
+    "aboutVisionTitle": "Vizyon ve Misyon",
+    "aboutVisionBody": "İnsanların sorumluluklarını düzenlemelerine, zamanlarını yönetmelerine, anlamlı rutinler geliştirmelerine ve kişisel hedeflerine ulaşmalarına erişilebilir tek bir dijital platform üzerinden yardımcı olmak.",
+    "aboutGlobalTitle": "Küresel Erişilebilirlik ve Günlük Disiplin",
+    "aboutGlobalBody": "Günlük planlayıcı, öğrenci üretkenlik araçları, alışkanlık ve hedef takibi, isteğe bağlı yapay zekâ destekli planlama ile Urduca ve Arapça RTL dahil 16 dili bir araya getirir.",
+    "founderLabel": "Kurucu ve Geliştirici",
+    "founderTitle": "Muqtasid Khan — LIFEOS Kurucusu ve Geliştiricisi.",
+    "founderBody": "Farklı kültür ve dillerdeki insanların günlük yaşamına sakin, güvenilir ve gizliliğe saygılı bir düzen kazandırmak amacıyla Muqtasid Khan tarafından tasarlandı ve geliştirildi.",
+    "footerCopyright": "LIFEOS © 2026. Tüm Hakları Saklıdır.",
+    "footerAttribution": "Muqtasid Khan tarafından tasarlandı ve geliştirildi."
+  },
+  "auth": {
+    "signInTitle": "LIFEOS'a giriş yapın",
+    "signInSubtitle": "Kişisel çalışma alanınıza tüm cihazlardan erişin.",
+    "registerTitle": "LIFEOS hesabınızı oluşturun",
+    "registerSubtitle": "Günlük düzeninize göre uyarlanan gizli ve esnek bir çalışma alanıyla başlayın.",
+    "resetTitle": "Şifrenizi sıfırlayın",
+    "resetSubtitle": "Hesap e-posta adresinizi girin, size sıfırlama bağlantısı gönderelim.",
+    "continueWithGoogle": "Google ile devam et",
+    "orDivider": "veya e-posta ile devam et",
+    "emailLabel": "E-posta adresi",
+    "emailPlaceholder": "siz@ornek.com",
+    "passwordLabel": "Şifre",
+    "passwordPlaceholder": "En az 8 karakter",
+    "nameLabel": "Görünen ad",
+    "namePlaceholder": "LIFEOS size nasıl hitap etsin?",
+    "signInButton": "Giriş yap",
+    "registerButton": "Hesap oluştur",
+    "sendResetButton": "Sıfırlama bağlantısı gönder",
+    "forgotPassword": "Şifrenizi mi unuttunuz?",
+    "noAccount": "LIFEOS'ta yeni misiniz?",
+    "haveAccount": "Zaten bir hesabınız var mı?",
+    "createAccountLink": "Hesap oluştur",
+    "signInLink": "Giriş yap",
+    "backToSignIn": "Girişe dön",
+    "resetSent": "Şifre sıfırlama e-postası gönderildi. Gelen kutunuzu ve spam klasörünü kontrol edin.",
+    "verifyBannerTitle": "E-posta adresinizi doğrulayın",
+    "verifyBannerDesc": "{{email}} adresine bir doğrulama bağlantısı gönderdik. Hesap kurtarma güvenliği için lütfen doğrulayın.",
+    "resendVerification": "Doğrulama e-postasını tekrar gönder",
+    "verificationSent": "Doğrulama e-postası gönderildi.",
+    "refreshStatus": "Doğruladım",
+    "errors": {
+      "invalidEmail": "Lütfen geçerli bir e-posta adresi girin.",
+      "passwordMin": "Şifre en az 8 karakter olmalıdır.",
+      "nameRequired": "Lütfen adınızı girin.",
+      "wrongCredentials": "Hatalı e-posta veya şifre. Lütfen tekrar deneyin.",
+      "emailInUse": "Bu e-posta ile kayıtlı bir hesap zaten var. Giriş yapmayı deneyin.",
+      "differentProvider": "Bu e-posta başka bir giriş yöntemine (ör. Google) bağlı. Lütfen o yöntemi kullanın.",
+      "popupBlocked": "Giriş açılır penceresi tarayıcınız tarafından engellendi. Yönlendiriliyorsunuz...",
+      "popupClosed": "Giriş penceresi tamamlanmadan kapatıldı.",
+      "unauthorizedDomain": "Bu önizleme alan adı Firebase Authentication > Settings > Authorized domains içinde yetkilendirilmemiş.",
+      "emailNotEnabled": "Bu Firebase projesinde E-posta/Şifre ile giriş henüz etkinleştirilmemiş. Google ile Giriş kullanın veya Firebase Konsolundan etkinleştirin.",
+      "network": "Ağ hatası. Bağlantınızı kontrol edip tekrar deneyin.",
+      "generic": "Kimlik doğrulama başarısız oldu. Lütfen tekrar deneyin."
+    }
+  },
+  "onboarding": {
+    "title": "LIFEOS'unuzu kurun",
+    "stepCounter": "Adım {{current}} / {{total}}",
+    "savedProgress": "İlerleme otomatik olarak kaydedildi",
+    "steps": {
+      "language": {
+        "title": "Dilinizi seçin",
+        "subtitle": "Desteklenen tüm diller arasında istediğiniz zaman geçiş yapabilirsiniz. Yerleşim yönü anında güncellenir.",
+        "englishDesc": "Soldan sağa arayüz",
+        "urduDesc": "Sağdan sola arayüz"
+      },
+      "basics": {
+        "title": "Bölge ve görünüm temelleri",
+        "subtitle": "Saat diliminizi, tarih biçiminizi, saatinizi ve para biriminizi ayarlayın. Hiçbir şey varsayılmaz.",
+        "displayName": "Tercih edilen ad",
+        "country": "Ülke / bölge",
+        "timeZone": "Saat dilimi",
+        "dateFormat": "Tarih biçimi",
+        "weekStart": "Haftanın ilk günü",
+        "clock": "Saat biçimi",
+        "currency": "Ana para birimi",
+        "units": "Ölçü sistemi",
+        "numeralSystem": "Rakamlar",
+        "sunday": "Pazar",
+        "monday": "Pazartesi",
+        "saturday": "Cumartesi",
+        "clock12": "12 saat (AM/PM)",
+        "clock24": "24 saat",
+        "metric": "Metrik (km, kg, °C)",
+        "imperial": "İngiliz birimleri (mi, lb, °F)",
+        "numeralLatn": "Standart (0–9)",
+        "numeralArab": "Doğu Arapça (۰–۹)"
+      },
+      "roles": {
+        "title": "Günlük yaşamınızı neler tanımlıyor?",
+        "subtitle": "Size uyan tüm rolleri seçin. Kayıtlı verilerinizi kaybetmeden daha sonra değiştirebilirsiniz.",
+        "educationGroup": "Öğrenim ve Eğitim",
+        "careerGroup": "İş ve Geçim",
+        "lifeGroup": "Ev ve Günlük Yaşam",
+        "childNotice": "Küçük çocuklar hakkında not: 13 yaşından küçük çocuklara bağımsız bir hesap vermek yerine kurulumdan sonra Aile ayarlarından denetimli bir Çocuk Profili oluşturmanızı öneririz.",
+        "responsibilitiesLabel": "Ek sorumluluklar (isteğe bağlı)",
+        "responsibilitiesHint": "'Topluluk başkanı' veya 'Ebeveyn bakımı' gibi özel etiketler ekleyin.",
+        "responsibilityPlaceholder": "Bir sorumluluk yazıp Ekle'ye basın"
+      },
+      "focus": {
+        "title": "Mevcut odak alanlarınız",
+        "subtitle": "LIFEOS'un önce öne çıkarmasını istediğiniz alanları seçin."
+      },
+      "modules": {
+        "title": "Önerilen modüller",
+        "subtitle": "Temel modüller aktif kalır. İsteğe bağlı modüller rollerinize göre önceden seçilmiştir; dilediğinizi açıp kapatabilirsiniz.",
+        "coreLabel": "Temel",
+        "recommendedLabel": "Önerilen",
+        "wageBanner": "Büyük düğmeler ve hızlı devam/kazanç girişiyle basitleştirilmiş günlük iş modu etkinleştirilecektir."
+      },
+      "spiritual": {
+        "title": "Manevi yaşam (isteğe bağlı)",
+        "subtitle": "LIFEOS inançlarınızı asla varsaymaz. Size uygun olanı seçin veya tamamen kapalı bırakın.",
+        "noneTitle": "Yok / manevi özellikleri gizle",
+        "noneDesc": "Tüm manevi bileşenleri, vakit çizelgelerini ve yapay zeka referanslarını tamamen kapalı tutun.",
+        "muslimTitle": "İslami ibadetler",
+        "muslimDesc": "Hesaplanan namaz vakitleri (adhan-js ile), Kur'an okuma takibi ve isteğe bağlı Ramazan modu.",
+        "otherTitle": "Diğer kişisel tefekkür uygulamaları",
+        "otherDesc": "Özel manevi veya farkındalık rutinleri ve günlük şükür notları.",
+        "cityLabel": "Şehir veya manuel koordinatlar",
+        "cityPlaceholder": "ör. İstanbul, Ankara, Londra",
+        "latLabel": "Enlem",
+        "lngLabel": "Boylam",
+        "asrLabel": "İkindi (Asr) fıkhi yöntemi",
+        "asrStandard": "Standart (Şafii / Maliki / Hanbeli)",
+        "asrHanafi": "Hanefi"
+      },
+      "notifications": {
+        "title": "Hatırlatıcılar ve izinler",
+        "subtitle": "Gürültü olmadan nazikçe bilgilendirilin. Sekme kapalıyken tarayıcı hatırlatıcıları cihazınıza ve tarayıcınıza bağlıdır.",
+        "inAppLabel": "Uygulama içi bildirim merkezi",
+        "inAppDesc": "Yaklaşan görevler ve programlar için LIFEOS içinde her zaman kullanılabilir.",
+        "browserLabel": "Tarayıcı masaüstü/mobil uyarıları",
+        "browserDesc": "Açık tarayıcı izni gerektirir. Yalnızca tarayıcı/service worker izin verdiğinde uyarır.",
+        "requestPermission": "Tarayıcı uyarılarını etkinleştir",
+        "permissionGranted": "Tarayıcı uyarılarına izin verildi",
+        "permissionDenied": "Tarayıcı ayarlarında uyarılar engellendi",
+        "quietHours": "Sessiz saatler",
+        "quietStart": "Başlangıç",
+        "quietEnd": "Bitiş",
+        "locationNote": "Konum yalnızca namaz vakitleri için otomatik koordinat seçerseniz istenir; manuel şehir seçimi izin olmadan çalışır."
+      },
+      "finish": {
+        "title": "Komuta merkeziniz hazır",
+        "subtitle": "Uyarlanmış kurulumunuzun özeti aşağıdadır. Sahte ölçütlerle önceden doldurulmuş hiçbir şey yok; temiz bir başlangıç yaparsınız.",
+        "selectedRoles": "Aktif roller",
+        "activeModules": "Etkin modüller",
+        "localeSummary": "Dil ve saat dilimi",
+        "spiritualSummary": "Maneviyat modülü",
+        "enterDashboard": "Panomu aç"
+      }
+    }
+  },
+  "roles": {
+    "nursery_preschool": {
+      "label": "Kreş / Anaokulu",
+      "desc": "Erken rutinler ve görsel kontrol listeleri"
+    },
+    "primary_student": {
+      "label": "İlkokul Öğrencisi",
+      "desc": "Ödevler, okuma ve günlük rutin"
+    },
+    "middle_student": {
+      "label": "Ortaokul Öğrencisi",
+      "desc": "Dersler, ödevler ve sınavlar"
+    },
+    "high_school_student": {
+      "label": "Lise Öğrencisi",
+      "desc": "Sınav hazırlığı, ders programı ve tekrar"
+    },
+    "college_student": {
+      "label": "Yüksekokul Öğrencisi",
+      "desc": "Dersler, notlar ve teslim tarihleri"
+    },
+    "university_student": {
+      "label": "Üniversite / Lisansüstü",
+      "desc": "Dönemler, GNO, dersler ve kulüpler"
+    },
+    "researcher": {
+      "label": "Araştırmacı / Doktora",
+      "desc": "Tez kilometre taşları, okuma listesi ve teslim tarihleri"
+    },
+    "teacher": {
+      "label": "Öğretmen / Eğitimci",
+      "desc": "Sınıflar, hazırlık görevleri ve programlar"
+    },
+    "job_holder": {
+      "label": "Çalışan / Personel",
+      "desc": "Ofis görevleri, toplantılar ve kariyer hedefleri"
+    },
+    "freelancer": {
+      "label": "Serbest Çalışan / Bağımsız",
+      "desc": "Müşteri teslim tarihleri, çıktılar ve gelir"
+    },
+    "business_owner": {
+      "label": "İşletme Sahibi",
+      "desc": "Operasyonlar, hedefler ve finans"
+    },
+    "wage_worker": {
+      "label": "Emekçi / Yevmiyeli Çalışan",
+      "desc": "Büyük düğmeli iş günlüğü, devam ve ödemeler"
+    },
+    "homemaker": {
+      "label": "Ev Hanımı / Ev Yöneticisi",
+      "desc": "Ev işleri, yemekler, alışveriş ve faturalar"
+    },
+    "parent": {
+      "label": "Ebeveyn / Bakım Veren",
+      "desc": "Aile takvimi, rutinler ve ortak görevler"
+    },
+    "retired": {
+      "label": "Emekli / Kıdemli",
+      "desc": "Büyük yazı, sakin rutinler ve aile etkinlikleri"
+    },
+    "general": {
+      "label": "Genel Kullanıcı",
+      "desc": "Sadece sakin ve düzenli bir hayat istiyorum"
+    }
+  },
+  "focusAreas": {
+    "study": "Ders ve Sınavlar",
+    "work": "İş ve Kariyer",
+    "home": "Ev ve Günlük İşler",
+    "health": "Sağlık ve Alışkanlıklar",
+    "faith": "Manevi Uygulama",
+    "finances": "Kişisel Finans",
+    "family": "Aile ve Bakım",
+    "learning": "Okuma ve Beceriler",
+    "creativity": "Yaratıcı Projeler"
+  },
+  "modules": {
+    "today": {
+      "name": "Bugüne Genel Bakış",
+      "description": "Günlük özet ve öncelikler"
+    },
+    "schedule": {
+      "name": "Günlük Program",
+      "description": "Bugün için zaman bloklu ajanda"
+    },
+    "tasks": {
+      "name": "Görev Yöneticisi",
+      "description": "Görevler, öncelikler ve son tarihler"
+    },
+    "calendar": {
+      "name": "Takvim",
+      "description": "Gün, hafta, ay ve yinelenen etkinlikler"
+    },
+    "goals": {
+      "name": "Hedefler ve Kilometre Taşları",
+      "description": "Kısa ve uzun vadeli ölçülebilir hedefler"
+    },
+    "habits": {
+      "name": "Alışkanlıklar ve Rutinler",
+      "description": "Dinlenme ve müsamaha günleriyle esnek seriler"
+    },
+    "reminders": {
+      "name": "Hatırlatıcılar",
+      "description": "Zamanlanmış uyarılar ve sessiz saatler"
+    },
+    "notes": {
+      "name": "Notlar ve Günlük",
+      "description": "Özel notlar ve günlük tefekkür"
+    },
+    "reports": {
+      "name": "Raporlar ve İçgörüler",
+      "description": "Gerçek ilerleme özetleri ve eğilimler"
+    },
+    "notifications": {
+      "name": "Bildirim Merkezi",
+      "description": "Hatırlatıcılar için uygulama içi gelen kutusu"
+    },
+    "study_core": {
+      "name": "Eğitim ve Dersler",
+      "description": "Dersler, program, ödevler ve sınavlar"
+    },
+    "study_higher": {
+      "name": "Yükseköğretim ve Araştırma",
+      "description": "Dönemler, GNO takibi ve tez kilometre taşları"
+    },
+    "work": {
+      "name": "İş ve Projeler",
+      "description": "Projeler, toplantılar, kariyer hedefleri ve beceriler"
+    },
+    "home": {
+      "name": "Ev ve Hane",
+      "description": "Ev işleri, alışveriş listesi, yemek planı ve faturalar"
+    },
+    "wage": {
+      "name": "Günlük İş ve Yevmiye",
+      "description": "Büyük düğmeli basit devam ve ödeme takibi"
+    },
+    "spiritual": {
+      "name": "Manevi Yaşam",
+      "description": "İsteğe bağlı namaz vakitleri, Kur'an takibi veya özel tefekkür"
+    },
+    "finance": {
+      "name": "Kişisel Finans",
+      "description": "Özel gelir, gider, bütçe ve birikimler"
+    },
+    "family": {
+      "name": "Aile Grubu",
+      "description": "Ortak ev işleri ve denetimli çocuk modu"
+    }
+  },
+  "dashboard": {
+    "greetingMorning": "Günaydın, {{name}}",
+    "greetingAfternoon": "İyi günler, {{name}}",
+    "greetingEvening": "İyi akşamlar, {{name}}",
+    "customizeLayout": "Bileşenleri düzenle",
+    "doneCustomizing": "Bitti",
+    "quickAddTask": "Hızlı görev ekle",
+    "quickTaskPlaceholder": "İlginizi bekleyen ne var?",
+    "quickTaskAdded": "Görev eklendi",
+    "emptyChecklistTitle": "Gerçek önceliklerinizle başlayın",
+    "emptyChecklistSubtitle": "Çalışma alanınız temiz—uydurma grafikler veya örnek gürültüsü yok. İlk gerçek öğenizi ekleyin veya keşfetmek için açıkça işaretlenmiş demo kayıtlarını yükleyin.",
+    "checkAddTask": "İlk görevinizi ekleyin",
+    "checkReviewModules": "Aktif modülleri inceleyin",
+    "checkLoadDemo": "Demo verisi yükle",
+    "removeDemo": "Tüm demo verilerini kaldır",
+    "demoLoaded": "Demo kayıtları yüklendi. 'Demo verisi' etiketine bakın.",
+    "demoRemoved": "{{count}} demo kaydı kaldırıldı. Kendi verilerinize dokunulmadı.",
+    "hiddenWidgetsTitle": "Gizli bileşenler",
+    "restoreWidget": "Geri yükle",
+    "dragHandle": "Bileşeni yeniden sıralamak için sürükleyin",
+    "wageSimpleModeBanner": "Basitleştirilmiş Günlük İş Görünümü etkin"
+  },
+  "widgets": {
+    "today_glance": {
+      "title": "Bir bakışta bugün",
+      "description": "Tarih, aktif roller ve gerçek sayılar",
+      "openTasks": "Açık görevler",
+      "completedTasks": "Tamamlanan",
+      "activeHabits": "Alışkanlıklar",
+      "activeGoals": "Aktif hedefler"
+    },
+    "today_schedule": {
+      "title": "Bugünün programı",
+      "description": "Zaman blokları ve planlanmış etkinlikler",
+      "empty": "Henüz planlanmış zaman bloğu yok. Etkinlik planlamak için Takvim'i açın.",
+      "noEvents": "Bugün planlanmış blok yok."
+    },
+    "priority_tasks": {
+      "title": "Öncelikli görevler",
+      "description": "En yüksek öncelikli aktif görevleriniz",
+      "empty": "Henüz görev yok. Başlamak için yukarıdan bir görev ekleyin.",
+      "markDone": "Tamamla",
+      "reopen": "Yeniden aç"
+    },
+    "upcoming_deadlines": {
+      "title": "Yaklaşan son tarihler",
+      "description": "Önümüzdeki 7 gün içinde teslim edilecek görevler",
+      "empty": "Kayıtlı yaklaşan son tarih yok."
+    },
+    "habit_checkins": {
+      "title": "Alışkanlık yoklamaları",
+      "description": "Esnek seriler ve 30 günlük düzen",
+      "empty": "Henüz alışkanlık yapılandırılmadı.",
+      "consistency": "30 günde %{{pct}}",
+      "checkIn": "İşaretle",
+      "checkedIn": "Bugün yapıldı"
+    },
+    "goal_progress": {
+      "title": "Hedef ilerlemesi",
+      "description": "Aktif hedeflerde ölçülen ilerleme",
+      "empty": "Henüz aktif hedef yok."
+    },
+    "weekly_progress": {
+      "title": "Haftalık ilerleme",
+      "description": "Gerçek tamamlamalardan hesaplanır",
+      "empty": "Henüz yeterli veri yok. Gerçek haftalık eğiliminizi görmek için birkaç görevi tamamlayın.",
+      "summary": "{{total}} görevden {{done}} tanesi tamamlandı"
+    },
+    "ai_plan_day": {
+      "title": "Günümü planla",
+      "description": "Yapılandırılmış planlama asistanı",
+      "availableNote": "Her öneriyi önizleyin ve onaylayın—onayınız olmadan hiçbir şey değişmez.",
+      "notConfiguredNote": "Asistan bu sunucuda henüz yapılandırılmamış. Diğer tüm LIFEOS araçları normal çalışır.",
+      "actionLabel": "Yapay zeka gizliliğini yapılandır",
+      "availableLiveNote": "Çakışmasız gün planlarını, görev bölmelerini ve tam Geri Alma ile haftalık özetleri önizleyin.",
+      "openAssistant": "Asistanı aç"
+    },
+    "study_focus": {
+      "title": "Eğitim ve dersler",
+      "description": "Dersler, ödevler ve sınavlar",
+      "empty": "Eğitim modülü aktif. Dersleri, programı, sınavları ve GNO'yu yönetmek için Eğitim'i açın.",
+      "noItems": "Bekleyen ödev veya sınav yok."
+    },
+    "work_focus": {
+      "title": "İş ve projeler",
+      "description": "Projeler, toplantılar ve kariyer hedefleri",
+      "empty": "İş modülü aktif. Projeleri, toplantıları ve becerileri yönetmek için İş'i açın.",
+      "noItems": "Aktif iş projesi veya yaklaşan toplantı yok."
+    },
+    "home_snapshot": {
+      "title": "Ev ve hane",
+      "description": "Ev işleri, alışveriş ve yemek planlama",
+      "empty": "Ev modülü aktif. Ev işlerini, alışverişi ve yemekleri yönetmek için Ev'i açın.",
+      "noItems": "Tüm ev işleri ve alışveriş tamam."
+    },
+    "wage_quick_panel": {
+      "title": "Günlük iş ve kazanç",
+      "description": "Büyük düğmeli devam ve ödeme günlüğü",
+      "workedBtn": "Bugün çalıştım",
+      "restBtn": "Dinlenme günü",
+      "clientPlaceholder": "İş veya müşteri adı (ör. Şantiye boyası)",
+      "agreedPlaceholder": "Anlaşılan ücret",
+      "logJob": "İş kaydını kaydet",
+      "totalEarned": "Alınan",
+      "totalPending": "Alacak / bekleyen",
+      "markPaid": "Ödendi işaretle",
+      "empty": "Henüz iş kaydı yok. 'Bugün çalıştım'a dokunun veya aşağıdan kayıt ekleyin."
+    },
+    "prayer_times": {
+      "title": "Maneviyat programı",
+      "description": "Namaz vakitleri ve tefekkür",
+      "empty": "Maneviyat modülü ({{mode}}) aktif. Konumunuzu ayarlamak veya vakit işaretlemek için Maneviyat'ı açın."
+    },
+    "finance_snapshot": {
+      "title": "Finans özeti",
+      "description": "Özel gelir, gider ve bütçeler",
+      "empty": "Finans modülü aktif ve hesabınıza özeldir. İşlem veya bütçe eklemek için Finans'ı açın."
+    },
+    "family_snapshot": {
+      "title": "Aile grubu",
+      "description": "Ortak ev takvimi ve çocuk profilleri",
+      "empty": "Aile modülü aktif. Aile grubu veya Çocuk Modu oluşturmak için Aile'yi açın."
+    }
+  },
+  "settings": {
+    "title": "Ayarlar",
+    "subtitle": "Rollerinizi, modüllerinizi, dilinizi, görünümünüzü ve gizliliğinizi istediğiniz zaman düzenleyin.",
+    "tabs": {
+      "profile": "Profil ve Roller",
+      "modules": "Modüller ve Düzen",
+      "localization": "Dil ve Bölge",
+      "appearance": "Görünüm",
+      "privacy": "Gizlilik ve Veriler",
+      "demo": "Demo Verisi"
+    },
+    "profile": {
+      "sectionTitle": "Profil ve aktif roller",
+      "sectionDesc": "Rolleri değiştirmek mevcut verilerinizi silmeden önerilen modülleri ayarlar.",
+      "applyRecommendations": "Güncellenen roller için önerilen modülleri uygula"
+    },
+    "modules": {
+      "sectionTitle": "Aktif modüller",
+      "sectionDesc": "Temel modüller açık kalır. İsteğe bağlı modülleri açıp kapatın; gizlenen modül verileri her zaman korunur.",
+      "coreBadge": "Temel (her zaman açık)",
+      "wageModeLabel": "Basitleştirilmiş büyük düğmeli arayüz (günlük iş dostu)",
+      "elderlyModeLabel": "Büyükler için sadeleştirilmiş düzen",
+      "widgetVisibility": "Pano bileşenleri",
+      "widgetVisibilityDesc": "Bugün komuta merkezinizde hangi bileşenlerin görüneceğini seçin."
+    },
+    "appearance": {
+      "themeLabel": "Renk teması",
+      "themeLight": "Açık",
+      "themeDark": "Koyu",
+      "themeSystem": "Sisteme uy",
+      "textSizeLabel": "Metin boyutu",
+      "textNormal": "Varsayılan",
+      "textLarge": "Büyük",
+      "textExtraLarge": "Çok büyük",
+      "celebrationsLabel": "Hedef tamamlama kutlamaları",
+      "reducedMotionLabel": "Hareketi ve animasyonları azalt"
+    },
+    "privacy": {
+      "title": "Gizlilik ve Veri Yönetişimi",
+      "storedTitle": "LIFEOS neleri saklar",
+      "storedDesc": "Profiliniz, yerel ayarlarınız, rolleriniz, aktif modülleriniz ve oluşturduğunuz görevler, hedefler, alışkanlıklar veya iş kayıtları Cloud Firestore'daki özel kullanıcı kaydınızda saklanır.",
+      "isolationTitle": "Sıkı hesap izolasyonu",
+      "isolationDesc": "Firestore güvenlik kuralları, yalnızca kimliği doğrulanmış hesabınızın kişisel kayıtlarınızı okuyup yazabilmesini sağlar. Finans ve maneviyat kayıtları asla otomatik paylaşılmaz.",
+      "noBankNotice": "LIFEOS hiçbir zaman banka hesap numarası, ödeme kartı numarası veya kimlik numarası istemez ve saklamaz.",
+      "spiritualTitle": "Maneviyat modülü durumu",
+      "spiritualDisable": "Manevi özellikleri devre dışı bırak",
+      "exportComingSoon": "Verilerinizin tam JSON arşivini dışa aktarın veya hesabınızı istediğiniz zaman kalıcı olarak silin.",
+      "exportJsonBtn": "Tam yedeği dışa aktar (JSON)",
+      "exportSuccess": "Tam hesap yedeği indirildi.",
+      "deleteAccountBtn": "Hesabı kalıcı olarak sil",
+      "confirmDeleteBtn": "Kalıcı olarak sil",
+      "deleteWarning": "Bu işlem profilinizi, ayarlarınızı ve kişisel LIFEOS verilerinizi kaldırır. Onaylamak için aşağıya DELETE yazın.",
+      "typeDeleteLabel": "Onaylamak için DELETE yazın",
+      "aiPrivacyTitle": "Yapay Zeka Asistanı ve Veri İzinleri",
+      "aiPrivacyDesc": "Plan istediğinizde sunucu tarafındaki asistanla hangi kategorilerin paylaşılabileceğini seçin. Siz izin vermedikçe finans, maneviyat ve günlük verileri hariç tutulur.",
+      "aiEnableToggle": "Yapay Zeka Asistanını Etkinleştir"
+    },
+    "demo": {
+      "title": "Değerlendirme Demo Verisi",
+      "desc": "LIFEOS'u keşfetmek için açıkça etiketlenmiş örnek görevler, hedefler, alışkanlıklar ve günlük iş kayıtları yükleyin. Gerçek kayıtlarınızı etkilemeden tek tıkla tüm demo kayıtlarını kaldırabilirsiniz."
+    }
+  },
+  "pages": {
+    "modulePlaceholderTitle": "{{module}} çalışma alanı",
+    "modulePlaceholderDesc": "Bu modül profilinizde etkin ve gezinmeye bağlı. {{module}} için tam iş akışları bir sonraki uygulama aşamasında yer alacak.",
+    "backToDashboard": "Bugün'e dön",
+    "notFoundTitle": "Sayfa bulunamadı",
+    "notFoundDesc": "İstediğiniz sayfa mevcut değil veya taşınmış.",
+    "errorTitle": "Bir şeyler ters gitti",
+    "errorDesc": "Beklenmeyen bir hata oluştu. Firestore'da kayıtlı verileriniz güvende.",
+    "reloadPage": "Uygulamayı yeniden yükle"
+  },
+  "countries": {
+    "US": "Amerika Birleşik Devletleri",
+    "GB": "Birleşik Krallık",
+    "CA": "Kanada",
+    "AU": "Avustralya",
+    "PK": "Pakistan",
+    "IN": "Hindistan",
+    "AE": "Birleşik Arap Emirlikleri",
+    "SA": "Suudi Arabistan",
+    "DE": "Almanya",
+    "FR": "Fransa",
+    "MY": "Malezya",
+    "TR": "Türkiye",
+    "EG": "Mısır",
+    "BD": "Bangladeş",
+    "CN": "Çin",
+    "JP": "Japonya",
+    "KR": "Güney Kore",
+    "ID": "Endonezya",
+    "ES": "İspanya",
+    "IT": "İtalya",
+    "BR": "Brezilya",
+    "RU": "Rusya"
+  },
+  "pwa": {
+    "installApp": "Uygulamayı yükle",
+    "updateAvailable": "LIFEOS'un yeni bir sürümü hazır.",
+    "updateRefresh": "Yenile",
+    "dismiss": "Sonra"
+  },
+  "assistant": {
+    "drawerTitle": "Planla ve Yardım Al",
+    "commandPlaceholder": "Sayfalarda ara veya eklenecek bir görev yaz...",
+    "disabledInPrivacy": "Gizlilik ve Veriler ayarlarınızda yapay zeka yardımı şu anda duraklatılmış.",
+    "actionLabel": "Eylem",
+    "actions": {
+      "plan_day": "Günümü planla",
+      "break_down_task": "Bir görevi parçalara ayır",
+      "prioritize_tasks": "Açık görevleri önceliklendir",
+      "weekly_review": "Bu haftayı özetle"
+    },
+    "selectTaskLabel": "Bölünecek görev",
+    "chooseTask": "Açık bir görev seçin",
+    "promptLabel": "Ek bağlam (isteğe bağlı)",
+    "promptPlaceholder": "ör. 16:00'dan sonra sınav hazırlığına odaklan",
+    "scopeNotice": "Paylaşılan kategoriler: {{categories}}",
+    "generateBtn": "Öneri oluştur",
+    "generating": "Hazırlanıyor...",
+    "undoLastBatch": "Son uygulanan grubu geri al",
+    "previewTitle": "Değişiklik önizlemesi (henüz kaydedilmedi)",
+    "proposedBlocks": "Önerilen program blokları",
+    "proposedTasks": "Önerilen görevler",
+    "shiftedNonOverlap": "Çakışmayı önlemek için kaydırıldı",
+    "discardBtn": "Vazgeç",
+    "applySelectedBtn": "Seçilenleri uygula",
+    "appliedToast": "Seçilen öğeler çalışma alanınıza uygulandı.",
+    "undoneToast": "Son asistan grubu geri alındı."
+  },
+  "tasksPage": {
+    "subtitle": "Liste, Kanban panosu veya Eisenhower matrisiyle planlayın.",
+    "quickHintPlaceholder": "Hızlı ekle (ör. Laboratuvar raporunu teslim et !urgent today)",
+    "viewList": "Liste",
+    "viewBoard": "Pano",
+    "viewMatrix": "Matris",
+    "emptyDesc": "Gününüzü düzenlemek için yukarıdan ilk görevinizi ekleyin.",
+    "overdue": "Gecikmiş",
+    "selectedCount": "{{count}} seçildi",
+    "bulkComplete": "Seçilenleri tamamla",
+    "scheduleAction": "Blok planla",
+    "scheduledToast": "Bugünün takvimine planlandı.",
+    "editTask": "Görevi düzenle",
+    "titleLabel": "Başlık",
+    "statusLabel": "Durum",
+    "priorityLabel": "Öncelik",
+    "dueDateLabel": "Son tarih",
+    "categoryLabel": "Kategori",
+    "quadrantLabel": "Bölge",
+    "notesLabel": "Notlar",
+    "subtasksLabel": "Alt görevler",
+    "quadrantEmpty": "Bu bölgede görev yok.",
+    "filters": {
+      "all": "Tümü",
+      "today": "Bugün son",
+      "upcoming": "Yaklaşan",
+      "overdue": "Gecikmiş",
+      "completed": "Tamamlandı"
+    },
+    "statuses": {
+      "todo": "Yapılacak",
+      "in_progress": "Devam ediyor",
+      "done": "Tamamlandı",
+      "cancelled": "İptal edildi"
+    },
+    "quadrants": {
+      "do_first": "Önce Yap (Acil ve Önemli)",
+      "schedule": "Planla (Önemli)",
+      "delegate": "Devret (Acil)",
+      "eliminate": "Ele / Sonraya Bırak"
+    }
+  },
+  "calendarPage": {
+    "todayBtnc": "Bugün",
+    "todayBtn": "Bugün",
+    "addCalendar": "Takvim ekle",
+    "newEvent": "Yeni etkinlik",
+    "editEvent": "Etkinliği düzenle",
+    "calendarNameLabel": "Takvim adı",
+    "titleLabel": "Etkinlik başlığı",
+    "calendarLabel": "Takvim",
+    "dateLabel": "Tarih",
+    "startTimeLabel": "Başlangıç",
+    "endTimeLabel": "Bitiş",
+    "allDayLabel": "Tüm gün",
+    "allDay": "Tüm gün",
+    "locationLabel": "Konum",
+    "repeatLabel": "Yinele",
+    "repeatNone": "Yinelenmez",
+    "repeatDaily": "Günlük",
+    "repeatWeekly": "Haftalık",
+    "repeatMonthly": "Aylık",
+    "repeatYearly": "Yıllık",
+    "intervalLabel": "Her N",
+    "untilLabel": "Bitiş",
+    "conflictWarning": "Not: Bu gün başka bir planlanmış blokla çakışıyor.",
+    "emptyTitle": "Bu aralıkta planlanmış bir şey yok",
+    "emptyDesc": "Bir etkinlik ekleyin veya zamanlanmamış bir görevi zaman bloğuna dönüştürün.",
+    "noEventsDay": "Boş",
+    "timeBlockPanelTitle": "Görevleri zaman bloğuna al",
+    "timeBlockPanelDesc": "Açık görevleri bugünün takvim bloklarına dönüştürün.",
+    "noUnscheduledTasks": "Zamanlanmamış açık görev yok.",
+    "blockBtn": "1 sa blokla",
+    "views": {
+      "day": "Gün",
+      "week": "Hafta",
+      "month": "Ay",
+      "agenda": "Ajanda",
+      "year": "Yıl"
+    }
+  },
+  "notificationsPage": {
+    "subtitle": "Planlanmış hatırlatıcılar ve sessiz saatler.",
+    "markAllRead": "Tümünü onayla",
+    "addReminder": "Hatırlatıcı ekle",
+    "reminderTitle": "Hatırlatıcı başlığı",
+    "whenLabel": "Ne zaman",
+    "kindLabel": "Kategori",
+    "acknowledge": "Onayla",
+    "emptyTitle": "Henüz hatırlatıcı yok",
+    "emptyDesc": "Önemli bir sorumluluk için hatırlatıcı oluşturun.",
+    "deliveryInfoTitle": "Hatırlatıcılar nasıl çalışır",
+    "deliveryInfoDesc": "Uygulama içi hatırlatıcılar sessiz saatler dışında her zaman LIFEOS içinde görünür. Sekme kapalıyken arka plan uyarıları tarayıcı iznine ve cihaz desteğine bağlıdır."
+  },
+  "notesPage": {
+    "subtitle": "Özel çalışma alanı notları ve günlük tefekkürler.",
+    "newNote": "Yeni not",
+    "newJournal": "Yeni günlük kaydı",
+    "journalLockBtn": "Günlük PIN'i",
+    "pinConvenienceNote": "Bu hesapta günlük kayıtlarını görüntülemek için ek bir pratik kilit ayarlar.",
+    "newPinLabel": "Yeni PIN (4+ rakam)",
+    "leaveBlankRemovePin": "PIN'i kaldırmak için boş bırakın",
+    "pinSaved": "PIN kaydedildi.",
+    "pinRemoved": "PIN kaldırıldı.",
+    "removePin": "PIN'i kaldır",
+    "journalLockedTitle": "Günlük kilitli",
+    "journalLockedDesc": "Özel günlük kayıtlarını görmek için PIN'inizi girin.",
+    "enterPin": "PIN girin",
+    "enterPinPlaceholder": "PIN girin...",
+    "unlock": "Kilidi aç",
+    "unlockBtn": "Günlüğün kilidini aç",
+    "wrongPin": "Hatalı PIN.",
+    "emptyTitle": "Henüz not veya günlük kaydı yok",
+    "emptyDesc": "Bir not alın veya sakin bir günlük değerlendirme başlatın.",
+    "typeLabel": "Tür",
+    "moodLabel": "Ruh hali",
+    "tagsLabel": "Etiketler (virgülle ayrılmış)",
+    "contentLabel": "İçerik",
+    "pinToggle": "Üste sabitle",
+    "tabs": {
+      "all": "Tümü",
+      "note": "Notlar",
+      "journal": "Günlük"
+    }
+  },
+  "goalsPage": {
+    "subtitle": "Anlamlı kilometre taşlarını baskı olmadan ölçün.",
+    "newGoal": "Yeni hedef",
+    "emptyDesc": "İsteğe bağlı kilometre taşlarıyla kısa, orta veya uzun vadeli bir hedef ekleyin.",
+    "horizonLabel": "Vade",
+    "targetValueLabel": "Hedef değer",
+    "unitLabel": "Birim",
+    "progressLabel": "İlerleme",
+    "milestonesLabel": "Kilometre taşları",
+    "addMilestonePlaceholder": "Kilometre taşı ekle...",
+    "achievedToast": "Hedef tamamlandı: {{title}}!"
+  },
+  "habitsPage": {
+    "subtitle": "Müsamaha ve dinlenme günleriyle anlayışlı istikrar.",
+    "newHabit": "Yeni alışkanlık",
+    "emptyDesc": "İsteğe bağlı planlı dinlenme günleriyle günlük veya haftalık bir alışkanlık oluşturun.",
+    "frequencyLabel": "Sıklık",
+    "graceDaysLabel": "Müsamaha günü / hafta",
+    "graceDaysBadge": "haftada {{count}} müsamaha",
+    "restDaysLabel": "Dinlenme günleri",
+    "consistencyLabel": "30 günlük düzen",
+    "streakLabel": "Mevcut seri",
+    "logRestDay": "Dinlenme günü"
+  },
+  "habits": {
+    "supportiveKeepGoing": "İstikrarlı adımlar önemlidir.",
+    "supportiveGraceProtected": "Müsamaha günü serinizi korudu.",
+    "supportiveRestDay": "Planlanmış dinlenme günü.",
+    "supportiveDoneToday": "Bugün için tamamlandı."
+  },
+  "studyPage": {
+    "subtitle": "Dönemler, dersler, ders programı, sınavlar, notlar ve odak oturumları.",
+    "tabs": {
+      "subjects": "Dersler",
+      "timetable": "Ders Programı",
+      "assignments": "Ödevler",
+      "exams": "Sınavlar",
+      "attendance": "Devam",
+      "grades": "Notlar ve GNO",
+      "research": "Araştırma",
+      "timer": "Odak Zamanlayıcı"
+    },
+    "addSemester": "Dönem ekle",
+    "semesterName": "Dönem adı",
+    "gpaScaleLabel": "Not ölçeği",
+    "addSubject": "Ders ekle",
+    "semesterLabel": "Dönem",
+    "subjectCode": "Kod",
+    "subjectName": "Ders adı",
+    "creditsLabel": "Kredi",
+    "targetAttLabel": "Hedef devam %",
+    "emptySubjects": "Henüz ders eklenmedi",
+    "emptySubjectsDesc": "Yukarıdan ilk kursunuzu veya dersinizi ekleyin.",
+    "dayLabel": "Gün",
+    "roomLabel": "Derslik",
+    "emptyAssignments": "Henüz ödev yok.",
+    "addExam": "Sınav ekle",
+    "topicsLabel": "Müfredat konuları (virgülle ayrılmış)",
+    "logAttendance": "Ders yoklaması kaydet",
+    "belowThresholdWarning": "Hedefin altında (%{{pct}} < %{{target}})",
+    "cumulativeGpa": "Genel GNO",
+    "scorePctLabel": "Puan %",
+    "gpaTrendTitle": "Not dağılımı",
+    "supervisorLabel": "Danışman",
+    "stageLabel": "Aşama",
+    "startTimer": "Odağı başlat",
+    "pauseTimer": "Duraklat",
+    "sessionLogged": "Odak oturumu kaydedildi."
+  },
+  "workPage": {
+    "subtitle": "Projeler, müşteri çıktıları, toplantılar ve beceri saatleri.",
+    "projectsTitle": "Projeler",
+    "clientTeamLabel": "Müşteri / Ekip",
+    "meetingsTitle": "Toplantılar",
+    "agendaLabel": "Gündem",
+    "skillsTitle": "Beceriler ve gelişim",
+    "skillNameLabel": "Beceri adı",
+    "targetLevelLabel": "Hedef seviye"
+  },
+  "homePage": {
+    "choresTab": "Ev işleri",
+    "groceriesTab": "Alışveriş",
+    "mealsTab": "Yemek planı",
+    "billsTab": "Ev faturaları",
+    "chorePlaceholder": "Ev işi...",
+    "assigneePlaceholder": "Sorumlu kişi",
+    "noChores": "Henüz yinelenen ev işi eklenmedi.",
+    "nextDue": "Sonraki",
+    "markDone": "Tamam",
+    "choreCompletedNext": "Tamamlandı! Bir sonraki tarih: {{date}}.",
+    "groceryPlaceholder": "Alınacak ürün...",
+    "quantityPlaceholder": "Adet",
+    "categoryPlaceholder": "Kategori",
+    "clearChecked": "İşaretlileri temizle",
+    "noGroceries": "Alışveriş listesi boş.",
+    "mealDate": "Tarih",
+    "mealType": "Öğün",
+    "mealTitle": "Yemek veya öğün",
+    "mealIngredients": "Malzemeler (virgülle ayrılmış)",
+    "noMeals": "Henüz planlanmış yemek yok.",
+    "addIngredientsToGrocery": "Malzemeleri alışveriş listesine ekle",
+    "ingredientsAlreadyListed": "Belirtilen tüm malzemeler zaten alışveriş listenizde var.",
+    "ingredientsAddedCount": "Alışveriş listesine {{count}} malzeme eklendi.",
+    "noLinkedBills": "Bağlı ev faturası yok.",
+    "billsHint": "Finans bölümünde 'Eve Bağla' işaretlenen faturalar burada otomatik görünür.",
+    "billPaid": "Ödendi",
+    "markBillPaid": "Ödendi işaretle",
+    "freq": {
+      "daily": "Günlük",
+      "weekly": "Haftalık",
+      "biweekly": "İki haftada bir",
+      "monthly": "Aylık"
+    },
+    "meals": {
+      "breakfast": "Kahvaltı",
+      "lunch": "Öğle yemeği",
+      "dinner": "Akşam yemeği",
+      "snack": "Ara öğün"
+    }
+  },
+  "wagePage": {
+    "dateLabel": "Tarih",
+    "workedDaysCount": "Çalışılan günler",
+    "filterAll": "Tüm kayıtlar",
+    "filterPending": "Bekleyen ödemeler",
+    "paidBadge": "Ödendi"
+  },
+  "reportsPage": {
+    "chartView": "Grafik görünümü",
+    "tableView": "Tablo görünümü",
+    "exportCsv": "CSV dışa aktar",
+    "print": "Yazdır",
+    "summarizeWeek": "Haftayı özetle",
+    "range7d": "7 gün",
+    "range30d": "30 gün",
+    "range90d": "90 gün",
+    "rangeAll": "Tüm zamanlar",
+    "tasksCompleted": "Tamamlanan görevler",
+    "completionRate": "Tamamlama oranı",
+    "habitConsistency": "Alışkanlık düzeni",
+    "studyFocusMinutes": "Ders odağı (dk)",
+    "tasksByCategory": "Kategoriye göre görevler",
+    "completedCol": "Tamamlandı",
+    "openCol": "Açık",
+    "financeSummary": "Finans özeti",
+    "insightsTitle": "Yalın dilli özet",
+    "insightTasks": "{{total}} aktif görevden {{done}} tanesini tamamladınız (%{{pct}}).",
+    "insightHabits": "30 günlük ortalama alışkanlık düzeniniz %{{pct}}.",
+    "insightStudy": "{{minutes}} dakika odaklı çalışma kaydettiniz.",
+    "insightAttendance": "Kayıtlı ders devam oranı %{{pct}}."
+  },
+  "spiritualPage": {
+    "enableMuslim": "Müslüman modunu aç",
+    "enableOther": "Özel uygulamaları aç",
+    "settingsBtn": "Namaz ve konum ayarları",
+    "hideModule": "Modülü gizle",
+    "deleteAllData": "Manevi verileri sil",
+    "deleteConfirmTitle": "Manevi kayıtlar kalıcı olarak silinsin mi?",
+    "deleteConfirmBody": "Bu işlem tüm kayıtlı namaz günlüklerinizi, Kur'an ilerlemenizi ve özel uygulamalarınızı Firestore'dan siler. Verileri korumak için bunun yerine gizlemeyi seçin.",
+    "hiddenToast": "Maneviyat modülü gizlendi (kayıtlı veriler korundu).",
+    "deletedToast": "{{count}} manevi kayıt silindi.",
+    "locationMethodTitle": "Konum ve hesaplama yöntemi",
+    "detectLocation": "Mevcut konumu kullan",
+    "geoUnsupported": "Bu tarayıcıda konum servisi kullanılamıyor.",
+    "geoDenied": "Konum erişimi reddedildi. Şehir önayarlarını veya koordinatları kullanın.",
+    "cityPreset": "Şehir önayarı",
+    "choosePreset": "Şehir seçin",
+    "calcMethod": "Hesaplama yöntemi",
+    "ramadanModeSetting": "Ramazan modu",
+    "ramadanAuto": "Otomatik (Hicri takvim)",
+    "ramadanForceOn": "Ramazan panelini her zaman göster",
+    "ramadanForceOff": "Kapalı",
+    "todayPrayers": "Bugünün namazları",
+    "localMosqueDisclaimer": "adhan ile yerel olarak hesaplanmıştır — yerel cami vakitleri farklılık gösterebilir.",
+    "nextPrayerBanner": "Sonraki: {{prayer}} ({{inTime}} içinde)",
+    "needLocationTitle": "Şehir veya koordinat belirleyin",
+    "needLocationDesc": "Yerel namaz vakitlerini hesaplamak için bir şehir seçin veya koordinat girin.",
+    "tahajjudOpt": "Bugün Teheccüd kılındı",
+    "ramadanTitle": "Ramazan modu",
+    "suhoorEnd": "Sahur bitişi (İmsak)",
+    "iftarTime": "İftar (Akşam)",
+    "fastingLabel": "Oruç durumu",
+    "taraweehOpt": "Teravih kılındı",
+    "sadaqahToday": "Bugünkü sadaka",
+    "quranTracker": "Kur'an okuma takibi",
+    "currentPage": "Mevcut sayfa",
+    "totalPages": "Toplam sayfa",
+    "pagesPerDay": "Sayfa / gün",
+    "quranProjection": "%{{pct}} okundu · Mevcut hızla tahminen {{days}} gün kaldı.",
+    "prayerConsistencyTitle": "Son namaz yoklamaları (günlük)",
+    "noLogsYet": "Düzeninizi takip etmek için yukarıdan namazlarınızı işaretleyin.",
+    "practicesMuslim": "Dua ve Zikir sayacı",
+    "practicesOther": "Farkındalık ve tefekkür uygulamaları",
+    "practiceTitlePlaceholder": "Uygulama başlığı...",
+    "practiceNotePlaceholder": "İsteğe bağlı metin veya tefekkür notu...",
+    "targetCount": "Hedef sayı",
+    "noPractices": "Henüz özel uygulama eklenmedi.",
+    "prayerNames": {
+      "fajr": "Sabah (İmsak)",
+      "sunrise": "Güneş",
+      "dhuhr": "Öğle",
+      "asr": "İkindi",
+      "maghrib": "Akşam",
+      "isha": "Yatsı",
+      "none": "Yok"
+    },
+    "status": {
+      "none": "İşaretlenmedi",
+      "on_time": "Vaktinde",
+      "late": "Geç / Kaza",
+      "missed": "Kılınmadı",
+      "exempt": "Muaf"
+    },
+    "fasting": {
+      "none": "İşaretlenmedi",
+      "fasted": "Oruçlu",
+      "exempt": "Muaf",
+      "missed": "Tutulmadı"
+    }
+  },
+  "financePage": {
+    "privacyNotice": "Hesabınıza özel · Asla banka hesap veya kart numaralarını saklamaz.",
+    "pinLockedTitle": "Finans PIN'i etkin",
+    "setPin": "Finans PIN'i belirle",
+    "income": "Gelir",
+    "expense": "Gider",
+    "transfer": "Transfer",
+    "net": "Net",
+    "txType": "Tür",
+    "amount": "Tutar",
+    "wallet": "Cüzdan / Hesap etiketi",
+    "notePlaceholder": "İsteğe bağlı not...",
+    "expenseBreakdown": "Kategoriye göre giderler",
+    "noTransactions": "Henüz kaydedilmiş işlem yok.",
+    "monthLabel": "Ay",
+    "monthlyLimit": "Aylık bütçe",
+    "noBudgets": "Henüz aylık bütçe belirlenmedi.",
+    "savingPlaceholder": "Hedef (ör. Acil durum fonu)",
+    "targetAmount": "Hedef tutar",
+    "noSavings": "Henüz birikim hedefi yok.",
+    "billTitlePlaceholder": "Fatura (ör. Elektrik)",
+    "linkBillHome": "Ev ve Hane modülünde göster",
+    "noBills": "Henüz yinelenen fatura yok.",
+    "netWorthLabel": "Net değer",
+    "assetKind": "Varlık",
+    "liabilityKind": "Borç / Yükümlülük",
+    "assetPlaceholder": "Başlık (ör. Birikim, Kredi)",
+    "tabs": {
+      "ledger": "Defter",
+      "budgets": "Bütçeler",
+      "savings": "Birikimler",
+      "bills": "Faturalar",
+      "networth": "Net değer"
+    }
+  },
+  "familyPage": {
+    "createFamilyTitle": "Bir aile grubu oluşturun",
+    "familyNamePlaceholder": "Aile grubu adı",
+    "joinFamilyTitle": "Davet koduyla katılın",
+    "familyIdPlaceholder": "Aile ID",
+    "inviteCodePlaceholder": "Davet kodu",
+    "joinBtn": "Katıl",
+    "joinedToast": "Aile grubuna katıldınız!",
+    "noFamilyYet": "Yukarıdan bir aile grubu oluşturun veya davet kodu girin.",
+    "membersTitle": "Üyeler",
+    "inviteTitle": "Üye davet et",
+    "generateInvite": "Tek kullanımlık davet oluştur",
+    "inviteReadyToast": "Davet kodu oluşturuldu (72 saat geçerli).",
+    "sharedBoardTitle": "Ortak ev işleri, alışveriş, yemekler ve etkinlikler",
+    "childrenTitle": "Denetimli Çocuk Profilleri",
+    "childPrivacyNote": "Yalnızca ad/takma ad ve yaş grubunu içeren yaşa uygun görünüm. Yapay zeka asistanı devre dışıdır.",
+    "addChildProfile": "Çocuk profili ekle",
+    "noChildren": "Henüz çocuk profili yapılandırılmadı.",
+    "ageBandLabel": "Yaş grubu",
+    "manageChild": "Rutinleri yönet",
+    "launchChildMode": "Çocuk Modu",
+    "childFirstName": "Ad veya takma ad",
+    "childExitPinLabel": "Veli çıkış PIN'i (isteğe bağlı)",
+    "screenTimeLabel": "Ekran süresi notu",
+    "guardianConsentCheckbox": "Ebeveyn/veli olarak bu denetimli çocuk profilinin oluşturulmasına onay veriyorum.",
+    "addRoutineTask": "Günlük rutin görevi ekle",
+    "addRewardItem": "Yıldız ödülü ekle",
+    "childHello": "Merhaba, {{name}}!",
+    "childSafeBadge": "Denetimli Çocuk Modu",
+    "starsLabel": "yıldız",
+    "exitChildMode": "Çocuk Modundan Çık",
+    "childRoutinesTitle": "Bugünün rutinleri",
+    "noChildTasks": "Eğlenceli günlük rutinler eklemesi için ebeveyninden veya velinden rica et.",
+    "earnedStars": "Harika iş! +{{stars}} yıldız kazandın.",
+    "readingLogTitle": "Okuma günlüğü",
+    "bookPlaceholder": "Kitap adı...",
+    "rewardsTitle": "Yıldız ödülleri",
+    "noRewards": "Henüz ödül ayarlanmadı.",
+    "requestReward": "İste",
+    "guardianPinPrompt": "Çıkmak için veli PIN'ini girin"
+  },
+  "languageSelector": {
+    "label": "Dil",
+    "searchPlaceholder": "Dil ara...",
+    "browserSuggested": "Tarayıcı dili",
+    "suggestedNote": "Tarayıcı tercihi algılandı: {{language}}",
+    "useSuggested": "Önerileni kullan",
+    "rtlBadge": "RTL"
+  },
+  "extraUi": {
+    "primaryNavLabel": "Ana gezinme",
+    "mobileNavLabel": "Mobil gezinme",
+    "shortcutSearchHint": "Ctrl/Cmd + K",
+    "personalLabel": "Kişisel",
+    "internalLabel": "Dahili",
+    "independentLabel": "Bağımsız",
+    "selectTaskLabel": "{{title}} seç",
+    "studySubjectMeta": "{{credits}} kredi · En az %{{target}} devam",
+    "readinessPct": "%{{pct}} hazır",
+    "attendanceSessionsMeta": "{{attended}} / {{total}} ders (Hedef %{{target}})",
+    "recordedAssessmentsCount": "{{count}} kayıtlı değerlendirme",
+    "gradeEntryMeta": "%{{score}} ({{letter}}) · {{points}} puan · {{credits}} kr.",
+    "spiritualModes": {
+      "none": "Devre dışı",
+      "muslim": "İslami ibadetler",
+      "other": "Kişisel uygulamalar"
+    },
+    "aiCategories": {
+      "tasks": "Görevler",
+      "calendar": "Takvim",
+      "goals": "Hedefler",
+      "habits": "Alışkanlıklar",
+      "study": "Eğitim",
+      "spiritual": "Maneviyat",
+      "finance": "Finans",
+      "journal": "Günlük"
+    },
+    "priorities": {
+      "urgent": "Acil",
+      "high": "Yüksek",
+      "normal": "Normal",
+      "low": "Düşük"
+    },
+    "horizons": {
+      "short": "Kısa vadeli",
+      "medium": "Orta vadeli",
+      "long": "Uzun vadeli"
+    },
+    "habitTypes": {
+      "yes_no": "Evet / Hayır",
+      "count": "Adet",
+      "duration": "Süre"
+    },
+    "billFreq": {
+      "once": "Tek seferlik",
+      "monthly": "Aylık",
+      "yearly": "Yıllık"
+    },
+    "spiritualPracticeKinds": {
+      "dhikr": "Zikir",
+      "dua": "Dua",
+      "reflection": "Tefekkür"
+    },
+    "familyRoles": {
+      "owner": "Sahip",
+      "guardian": "Veli",
+      "adult": "Yetişkin üye",
+      "teen": "Genç üye"
+    },
+    "sharedKinds": {
+      "chore": "Ev işi",
+      "grocery": "Alışveriş",
+      "meal": "Yemek",
+      "event": "Etkinlik"
+    },
+    "assignmentStatuses": {
+      "todo": "Yapılacak",
+      "in_progress": "Devam ediyor",
+      "submitted": "Teslim edildi",
+      "graded": "Notlandırıldı"
+    },
+    "attendanceStatuses": {
+      "present": "Katıldı",
+      "absent": "Katılmadı",
+      "late": "Geç kaldı",
+      "cancelled": "İptal"
+    },
+    "researchStages": {
+      "proposal": "Öneri",
+      "literature": "Literatür taraması",
+      "methodology": "Yöntem",
+      "writing": "Yazım",
+      "defense": "Savunma",
+      "published": "Yayımlandı"
+    },
+    "workStatuses": {
+      "active": "Aktif",
+      "on_hold": "Beklemede",
+      "completed": "Tamamlandı"
+    },
+    "placeholders": {
+      "mood": "Sakin, odaklanmış",
+      "tags": "tefekkür, ders",
+      "goalUnit": "kitap, km",
+      "habitUnit": "sayfa, dk",
+      "semesterName": "Güz 2026",
+      "subjectCode": "BM-201",
+      "room": "B-12",
+      "examTitle": "Ara Sınav",
+      "examTopics": "Ağaçlar, Çizgeler, Dinamik Programlama",
+      "gradeTitle": "Final Notu",
+      "mealTitle": "ör. Mercimek çorbası ve ekmek",
+      "mealIngredients": "Mercimek, sarımsak, domates, un",
+      "pinDigits": "4+ rakam",
+      "screenTime": "ör. Ödevden sonra 16:00 - 17:00",
+      "childTask": "ör. Diş fırçala ve masanı topla",
+      "childReward": "ör. Hafta sonu aile filmini seç"
+    }
+  },
+  "seo": {
+    "homeTitle": "LIFEOS – Hayatınız, Düzenli | Kişisel Yaşam Yönetimi Platformu",
+    "homeDescription": "Muqtasid Khan tarafından geliştirilen akıllı kişisel yaşam yönetimi platformu LIFEOS’u keşfedin. Günlük görevleri, dersleri, hedefleri ve rutinleri 16 dilde tek bir alanda düzenleyin.",
+    "privacyTitle": "Gizlilik ve Veri Yönetimi | LIFEOS",
+    "privacyDescription": "LIFEOS’un görevlerinizi, programlarınızı ve kişisel kayıtlarınızı hesap izolasyonu ve katı gizlilik ilkeleriyle nasıl koruduğunu öğrenin.",
+    "appTitle": "Çalışma Alanı | LIFEOS"
+  },
+  "lio": {
+    "name": "LIO",
+    "fullName": "LifeOS Akıllı Operatörü",
+    "openButton": "LIO asistanını aç",
+    "welcomeSignedIn": "Merhaba! Ben LIO, LifeOS Akıllı Operatörün.",
+    "welcomeGuest": "Merhaba! Ben LIO, LifeOS yol arkadaşın.",
+    "welcomeHint": "Bana LifeOS özellikleri, adımları veya ayarları hakkında her şeyi sorabilirsin.",
+    "signInCta": "LIO ile sohbet etmek için giriş yap",
+    "signInRequiredReply": "Canlı sesli veya yapay zekâ sohbetine başlamak için lütfen LIFEOS hesabına giriş yap.",
+    "contextLabel": "Görüntülenen: {{page}}",
+    "openRoute": "{{route}} aç",
+    "inputPlaceholder": "LIO’ya LifeOS hakkında bir şey sor...",
+    "status": {
+      "online": "Çevrimiçi",
+      "listening": "Dinliyor",
+      "thinking": "Düşünüyor",
+      "speaking": "Konuşuyor",
+      "offline": "Çevrimdışı"
+    },
+    "controls": {
+      "voiceMode": "Ses",
+      "textMode": "Metin",
+      "switchToText": "Metin moduna geç",
+      "switchToVoice": "Ses moduna geç",
+      "mute": "Sesi kapat",
+      "unmute": "Sesi aç",
+      "newChat": "Yeni sohbet",
+      "close": "LIO’yu küçült",
+      "voiceLanguage": "Ses dili",
+      "stopSpeaking": "Durdur",
+      "startListening": "Mikrofonla konuş",
+      "stopListening": "Dinlemeyi durdur",
+      "stopResponse": "Yanıtı durdur",
+      "send": "Gönder"
+    },
+    "voiceLang": {
+      "auto": "Otomatik",
+      "en": "EN",
+      "ur": "UR"
+    },
+    "prompts": {
+      "thisPage": "Bu sayfada neler yapabilirim?",
+      "organizeDay": "Görevleri ve alışkanlıkları nasıl düzenlerim?",
+      "settings": "Dil veya temayı nereden değiştiririm?",
+      "whatIsLifeos": "LIFEOS neleri düzenlememe yardımcı olur?",
+      "howToStart": "LIFEOS kullanmaya nasıl başlarım?"
+    },
+    "routes": {
+      "home": "Ana Sayfa",
+      "privacy": "Gizlilik ve Veri",
+      "signIn": "Giriş Yap",
+      "register": "Hesap Oluştur",
+      "onboarding": "Başlangıç"
+    },
+    "errors": {
+      "offline": "Şu anda çevrimdışı görünüyorsun. LIO ile konuşmak için internete bağlan.",
+      "unavailable": "LIO yapay zekâ hizmeti bu sunucuda henüz yapılandırılmamış.",
+      "rateLimited": "Çok kısa sürede fazla mesaj gönderildi. Lütfen biraz bekleyin.",
+      "failed": "Şu anda yanıt tamamlanamadı. Lütfen tekrar deneyin."
+    },
+    "micErrors": {
+      "unsupported": "Bu tarayıcıda ses girişi desteklenmiyor. Aşağıya yazmaya devam edebilirsin.",
+      "permission_denied": "Mikrofon izni reddedildi. Tarayıcı ayarlarından izin ver veya aşağıya yaz.",
+      "no_microphone": "Cihazda mikrofon algılanamadı. Mesajını aşağıya yazabilirsin.",
+      "no_speech": "Bir ses duyulmadı. Tekrar denemek için mikrofona dokun veya aşağıya yaz.",
+      "network": "Ses tanımada ağ sorunu oluştu. Tekrar dene veya aşağıya yaz.",
+      "failed": "Mikrofon başlatılamadı. Lütfen mesajını aşağıya yaz."
+    }
+  }
+}

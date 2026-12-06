@@ -1,0 +1,1264 @@
+{
+  "brand": {
+    "name": "LIFEOS",
+    "tagline": "Votre vie, organisée."
+  },
+  "common": {
+    "loading": "Chargement...",
+    "save": "Enregistrer",
+    "saving": "Enregistrement...",
+    "saved": "Modifications enregistrées",
+    "cancel": "Annuler",
+    "close": "Fermer",
+    "back": "Retour",
+    "next": "Suivant",
+    "skip": "Passer pour l’instant",
+    "finish": "Terminer la configuration",
+    "edit": "Modifier",
+    "delete": "Supprimer",
+    "undo": "Annuler l’action",
+    "add": "Ajouter",
+    "search": "Rechercher",
+    "retry": "Réessayer",
+    "signOut": "Se déconnecter",
+    "learnMore": "En savoir plus",
+    "comingSoon": "Phase à venir",
+    "demoBadge": "Données démo",
+    "offlineBanner": "Vous êtes hors ligne. Les modifications seront synchronisées dès la reconnexion.",
+    "syncing": "Synchronisation...",
+    "online": "Synchronisé",
+    "moveUp": "Monter",
+    "moveDown": "Descendre",
+    "hide": "Masquer",
+    "show": "Afficher",
+    "reset": "Réinitialiser",
+    "enabled": "Activé",
+    "disabled": "Désactivé",
+    "optional": "Optionnel",
+    "required": "Obligatoire"
+  },
+  "nav": {
+    "overview": "Aujourd’hui",
+    "tasks": "Tâches",
+    "calendar": "Calendrier",
+    "goals": "Objectifs",
+    "habits": "Habitudes",
+    "notes": "Notes",
+    "reports": "Rapports",
+    "study": "Études",
+    "work": "Travail",
+    "home": "Maison",
+    "wage": "Travail journalier",
+    "spiritual": "Spiritualité",
+    "finance": "Finances",
+    "family": "Famille",
+    "settings": "Paramètres",
+    "privacy": "Confidentialité",
+    "more": "Plus",
+    "openMenu": "Ouvrir le menu",
+    "collapseSidebar": "Réduire le panneau latéral",
+    "skipToContent": "Aller au contenu principal"
+  },
+  "landing": {
+    "topFeatures": "Fonctionnalités",
+    "topRoles": "Pour qui",
+    "topPrivacy": "Confidentialité",
+    "topSignIn": "Connexion",
+    "heroHeadline": "Un centre de contrôle apaisé pour votre quotidien.",
+    "heroSubheadline": "LIFEOS s’adapte à vos vraies responsabilités — études, emploi, foyer, suivi du salaire journalier ou vie de famille — sans encombrement ni pression.",
+    "heroPrimaryCta": "Commencer",
+    "heroSecondaryCta": "Notre engagement confidentialité",
+    "pillarsTitle": "Conçu pour la vraie vie, pas des modèles rigides",
+    "pillar1Title": "01. Adaptatif par rôle",
+    "pillar1Desc": "Combinez emplois du temps étudiants, projets pro, tâches ménagères ou suivi journalier simplifié dans un seul espace, sans jamais perdre vos données.",
+    "pillar2Title": "02. Sincère et bienveillant",
+    "pillar2Desc": "Chaque chiffre provient de vos saisies réelles. Les jours de repos et de tolérance préservent votre élan sans culpabilité.",
+    "pillar3Title": "03. Privé par conception",
+    "pillar3Desc": "Vos données sont isolées sur votre compte par des règles strictes. Les modules spirituels et financiers restent désactivés sans votre accord explicite.",
+    "rolesSectionTitle": "Pensé pour chaque étape de la vie",
+    "rolesSectionSubtitle": "Sélectionnez plusieurs rôles lors de l’accueil — comme Étudiant + Indépendant + Parent — et LIFEOS assemble vos outils.",
+    "privacyCalloutTitle": "Des limites claires dès le départ",
+    "privacyCalloutBody": "Aucune publicité, aucun traceur tiers et aucun numéro de compte bancaire enregistré. Exportez ou supprimez vos données à tout moment.",
+    "footerCopy": "LIFEOS — Système d’organisation personnelle universel.",
+    "topAbout": "À propos",
+    "heroImgAlt": "Espace de travail LIFEOS dans une atmosphère éditoriale vert forêt et ivoire chaud",
+    "pillarsImgAlt": "Lumière architecturale illustrant la planification quotidienne et la sérénité dans LIFEOS",
+    "rolesImgAlt": "Aperçu du planificateur quotidien LIFEOS adapté au profil {{role}}",
+    "calloutImgAlt": "Expérience multilingue internationale d’organisation personnelle dans LIFEOS",
+    "aboutEyebrow": "À propos de LIFEOS",
+    "aboutTitle": "Une plateforme intelligente de gestion de vie conçue pour simplifier le quotidien.",
+    "aboutLead": "LIFEOS est une plateforme personnelle intelligente, adaptative et multilingue conçue pour les étudiants, professionnels, entrepreneurs, responsables de foyer, travailleurs et personnes de tous horizons.",
+    "aboutVisionTitle": "Vision et mission",
+    "aboutVisionBody": "Aider chacun à organiser ses responsabilités, gérer son temps, instaurer des routines durables et atteindre ses objectifs personnels via une plateforme numérique accessible et claire.",
+    "aboutGlobalTitle": "Accessibilité mondiale et discipline sereine",
+    "aboutGlobalBody": "Réunissant agenda quotidien, outils de productivité étudiante, suivi des habitudes et objectifs, planification assistée par IA et 16 langues dont l’ourdou et l’arabe en RTL.",
+    "founderLabel": "Fondateur et développeur",
+    "founderTitle": "Muqtasid Khan — Fondateur et développeur de LIFEOS.",
+    "founderBody": "Conçu et développé par Muqtasid Khan pour apporter clarté, fiabilité et respect de la vie privée à l’organisation quotidienne partout dans le monde.",
+    "footerCopyright": "LIFEOS © 2026. Tous droits réservés.",
+    "footerAttribution": "Conçu et développé par Muqtasid Khan."
+  },
+  "auth": {
+    "signInTitle": "Connexion à LIFEOS",
+    "signInSubtitle": "Accédez à votre espace personnel sur tous vos appareils.",
+    "registerTitle": "Créer votre compte LIFEOS",
+    "registerSubtitle": "Démarrez avec un espace privé et modulable adapté à votre routine.",
+    "resetTitle": "Réinitialiser le mot de passe",
+    "resetSubtitle": "Saisissez votre adresse e-mail pour recevoir un lien de réinitialisation.",
+    "continueWithGoogle": "Continuer avec Google",
+    "orDivider": "ou continuer par e-mail",
+    "emailLabel": "Adresse e-mail",
+    "emailPlaceholder": "vous@exemple.com",
+    "passwordLabel": "Mot de passe",
+    "passwordPlaceholder": "8 caractères minimum",
+    "nameLabel": "Nom affiché",
+    "namePlaceholder": "Comment LIFEOS doit-il vous appeler ?",
+    "signInButton": "Se connecter",
+    "registerButton": "Créer un compte",
+    "sendResetButton": "Envoyer le lien",
+    "forgotPassword": "Mot de passe oublié ?",
+    "noAccount": "Nouveau sur LIFEOS ?",
+    "haveAccount": "Déjà inscrit ?",
+    "createAccountLink": "Créer un compte",
+    "signInLink": "Se connecter",
+    "backToSignIn": "Retour à la connexion",
+    "resetSent": "E-mail de réinitialisation envoyé. Vérifiez votre boîte de réception et vos spams.",
+    "verifyBannerTitle": "Vérifiez votre adresse e-mail",
+    "verifyBannerDesc": "Nous avons envoyé un lien de vérification à {{email}}. Veuillez confirmer pour sécuriser la récupération du compte.",
+    "resendVerification": "Renvoyer l’e-mail",
+    "verificationSent": "E-mail de vérification envoyé.",
+    "refreshStatus": "J’ai vérifié",
+    "errors": {
+      "invalidEmail": "Veuillez saisir une adresse e-mail valide.",
+      "passwordMin": "Le mot de passe doit contenir au moins 8 caractères.",
+      "nameRequired": "Veuillez saisir votre nom.",
+      "wrongCredentials": "E-mail ou mot de passe incorrect. Veuillez réessayer.",
+      "emailInUse": "Un compte existe déjà avec cet e-mail. Essayez de vous connecter.",
+      "differentProvider": "Cet e-mail est lié à un autre mode de connexion (comme Google). Utilisez celui-ci.",
+      "popupBlocked": "La fenêtre pop-up a été bloquée par votre navigateur. Redirection en cours...",
+      "popupClosed": "La fenêtre de connexion a été fermée avant la fin.",
+      "unauthorizedDomain": "Ce domaine d’aperçu n’est pas autorisé dans Firebase Authentication > Settings > Authorized domains.",
+      "emailNotEnabled": "La connexion par e-mail/mot de passe n’est pas encore activée dans ce projet Firebase. Utilisez Google ou activez-la dans Firebase Console.",
+      "network": "Erreur réseau. Vérifiez votre connexion et réessayez.",
+      "generic": "Échec de l’authentification. Veuillez réessayer."
+    }
+  },
+  "onboarding": {
+    "title": "Configurer votre LIFEOS",
+    "stepCounter": "Étape {{current}} sur {{total}}",
+    "savedProgress": "Progression enregistrée automatiquement",
+    "steps": {
+      "language": {
+        "title": "Choisissez votre langue",
+        "subtitle": "Vous pouvez changer de langue à tout moment. Le sens de l’interface s’adapte immédiatement.",
+        "englishDesc": "Interface de gauche à droite en anglais",
+        "urduDesc": "Interface de droite à gauche en ourdou"
+      },
+      "basics": {
+        "title": "Paramètres régionaux et affichage",
+        "subtitle": "Réglez votre fuseau horaire, format de date, horloge et devise. Rien n’est imposé.",
+        "displayName": "Nom préféré",
+        "country": "Pays / région",
+        "timeZone": "Fuseau horaire",
+        "dateFormat": "Format de date",
+        "weekStart": "Premier jour de la semaine",
+        "clock": "Format de l’heure",
+        "currency": "Devise principale",
+        "units": "Système de mesure",
+        "numeralSystem": "Chiffres",
+        "sunday": "Dimanche",
+        "monday": "Lundi",
+        "saturday": "Samedi",
+        "clock12": "12 heures (AM/PM)",
+        "clock24": "24 heures",
+        "metric": "Métrique (km, kg, °C)",
+        "imperial": "Impérial (mi, lb, °F)",
+        "numeralLatn": "Standard (0–9)",
+        "numeralArab": "Chiffres arabes orientaux (۰–۹)"
+      },
+      "roles": {
+        "title": "Qu’est-ce qui décrit votre quotidien ?",
+        "subtitle": "Sélectionnez autant de rôles que nécessaire. Modifiable plus tard sans perte de données.",
+        "educationGroup": "Études et formation",
+        "careerGroup": "Travail et revenus",
+        "lifeGroup": "Maison et vie quotidienne",
+        "childNotice": "À propos des jeunes enfants : Pour les moins de 13 ans, nous recommandons de créer un Profil Enfant supervisé dans Paramètres famille après l’accueil.",
+        "responsibilitiesLabel": "Responsabilités supplémentaires (optionnel)",
+        "responsibilitiesHint": "Ajoutez des étiquettes comme « Responsable d’association » ou « Aidant familial ».",
+        "responsibilityPlaceholder": "Saisissez une responsabilité puis cliquez sur Ajouter"
+      },
+      "focus": {
+        "title": "Vos priorités actuelles",
+        "subtitle": "Choisissez les domaines que LIFEOS doit mettre en avant en premier."
+      },
+      "modules": {
+        "title": "Modules recommandés",
+        "subtitle": "Les modules essentiels restent actifs. Les modules optionnels sont présélectionnés selon vos rôles.",
+        "coreLabel": "Essentiel",
+        "recommendedLabel": "Recommandé",
+        "wageBanner": "Le mode simplifié travail journalier sera activé avec de grands boutons et une saisie rapide des présences et gains."
+      },
+      "spiritual": {
+        "title": "Vie spirituelle (optionnel)",
+        "subtitle": "LIFEOS ne présume jamais de vos convictions. Choisissez ce qui vous convient ou désactivez ce volet.",
+        "noneTitle": "Aucun / masquer les fonctions spirituelles",
+        "noneDesc": "Laisser tous les widgets, horaires et mentions dans l’IA entièrement désactivés.",
+        "muslimTitle": "Pratiques musulmanes",
+        "muslimDesc": "Horaires de prière calculés (via adhan-js), suivi du Coran et mode Ramadan optionnel.",
+        "otherTitle": "Autres pratiques personnelles de réflexion",
+        "otherDesc": "Routines de méditation, pleine conscience et gratitude quotidienne.",
+        "cityLabel": "Ville ou coordonnées manuelles",
+        "cityPlaceholder": "ex. : Paris, Montréal, Lyon",
+        "latLabel": "Latitude",
+        "lngLabel": "Longitude",
+        "asrLabel": "Méthode juridique pour Asr",
+        "asrStandard": "Standard (Chaféite / Malékite / Hanbalite)",
+        "asrHanafi": "Hanafite"
+      },
+      "notifications": {
+        "title": "Rappels et autorisations",
+        "subtitle": "Restez informé en douceur. Les notifications navigateur lorsque l’onglet est fermé dépendent de l’appareil et du navigateur.",
+        "inAppLabel": "Centre de notifications intégré",
+        "inAppDesc": "Toujours disponible dans LIFEOS pour vos tâches et rendez-vous.",
+        "browserLabel": "Alertes du navigateur (ordinateur/mobile)",
+        "browserDesc": "Nécessite l’autorisation explicite du navigateur.",
+        "requestPermission": "Activer les alertes",
+        "permissionGranted": "Alertes autorisées",
+        "permissionDenied": "Alertes bloquées dans le navigateur",
+        "quietHours": "Heures silencieuses",
+        "quietStart": "De",
+        "quietEnd": "À",
+        "locationNote": "La localisation n’est demandée que pour calculer automatiquement les prières ; la saisie manuelle d’une ville fonctionne sans permission."
+      },
+      "finish": {
+        "title": "Votre espace est prêt",
+        "subtitle": "Voici le récapitulatif de votre configuration. Aucune donnée fictive n’est pré-remplie.",
+        "selectedRoles": "Rôles actifs",
+        "activeModules": "Modules activés",
+        "localeSummary": "Langue et fuseau horaire",
+        "spiritualSummary": "Module spirituel",
+        "enterDashboard": "Ouvrir mon tableau de bord"
+      }
+    }
+  },
+  "roles": {
+    "nursery_preschool": {
+      "label": "Maternelle / Préscolaire",
+      "desc": "Routines douces et listes visuelles"
+    },
+    "primary_student": {
+      "label": "Élève de primaire",
+      "desc": "Devoirs, lecture et routine quotidienne"
+    },
+    "middle_student": {
+      "label": "Collégien",
+      "desc": "Matières, devoirs et contrôles"
+    },
+    "high_school_student": {
+      "label": "Lycéen",
+      "desc": "Préparation aux examens, emploi du temps et révisions"
+    },
+    "college_student": {
+      "label": "Étudiant en cycle court",
+      "desc": "Cours, notes et échéances"
+    },
+    "university_student": {
+      "label": "Université / Master",
+      "desc": "Semestres, moyenne, cours et associations"
+    },
+    "researcher": {
+      "label": "Chercheur / Doctorant",
+      "desc": "Jalons de thèse, lectures et échéances"
+    },
+    "teacher": {
+      "label": "Enseignant / Formateur",
+      "desc": "Cours, préparations et emplois du temps"
+    },
+    "job_holder": {
+      "label": "Salarié",
+      "desc": "Tâches pro, réunions et objectifs de carrière"
+    },
+    "freelancer": {
+      "label": "Indépendant / Freelance",
+      "desc": "Délais clients, livrables et revenus"
+    },
+    "business_owner": {
+      "label": "Dirigeant / Entrepreneur",
+      "desc": "Opérations, objectifs et finances"
+    },
+    "wage_worker": {
+      "label": "Travailleur journalier",
+      "desc": "Saisie à grands boutons des présences et paiements"
+    },
+    "homemaker": {
+      "label": "Parent au foyer",
+      "desc": "Tâches ménagères, repas, courses et factures"
+    },
+    "parent": {
+      "label": "Parent / Proche aidant",
+      "desc": "Agenda familial, routines et tâches partagées"
+    },
+    "retired": {
+      "label": "Retraité / Senior",
+      "desc": "Texte agrandi, routines sereines et vie familiale"
+    },
+    "general": {
+      "label": "Utilisateur général",
+      "desc": "Une vie simple, calme et organisée"
+    }
+  },
+  "focusAreas": {
+    "study": "Études et examens",
+    "work": "Travail et carrière",
+    "home": "Maison et tâches",
+    "health": "Bien-être et habitudes",
+    "faith": "Pratique spirituelle",
+    "finances": "Finances personnelles",
+    "family": "Famille et proches",
+    "learning": "Lecture et compétences",
+    "creativity": "Projets créatifs"
+  },
+  "modules": {
+    "today": {
+      "name": "Aperçu du jour",
+      "description": "Vue d’ensemble et priorités"
+    },
+    "schedule": {
+      "name": "Emploi du temps",
+      "description": "Programme de la journée par plages"
+    },
+    "tasks": {
+      "name": "Gestionnaire de tâches",
+      "description": "Tâches, priorités et échéances"
+    },
+    "calendar": {
+      "name": "Calendrier",
+      "description": "Jour, semaine, mois et récurrences"
+    },
+    "goals": {
+      "name": "Objectifs et jalons",
+      "description": "Cibles mesurables a court et long terme"
+    },
+    "habits": {
+      "name": "Habitudes et routines",
+      "description": "Séries souples avec jours de repos et tolérance"
+    },
+    "reminders": {
+      "name": "Rappels",
+      "description": "Alertes programmées et heures silencieuses"
+    },
+    "notes": {
+      "name": "Notes et journal",
+      "description": "Notes privées et réflexions quotidiennes"
+    },
+    "reports": {
+      "name": "Rapports et tendances",
+      "description": "Bilans réels et progression"
+    },
+    "notifications": {
+      "name": "Centre de notifications",
+      "description": "Boîte de réception interne"
+    },
+    "study_core": {
+      "name": "Études et cours",
+      "description": "Matières, emploi du temps, devoirs et examens"
+    },
+    "study_higher": {
+      "name": "Enseignement supérieur",
+      "description": "Semestres, moyenne et jalons de recherche"
+    },
+    "work": {
+      "name": "Travail et projets",
+      "description": "Projets, réunions, carrière et compétences"
+    },
+    "home": {
+      "name": "Maison et foyer",
+      "description": "Corvées, courses, menus et factures"
+    },
+    "wage": {
+      "name": "Travail journalier",
+      "description": "Suivi simple à grands boutons des présences et gains"
+    },
+    "spiritual": {
+      "name": "Vie spirituelle",
+      "description": "Prières optionnelles, suivi du Coran ou réflexion"
+    },
+    "finance": {
+      "name": "Finances personnelles",
+      "description": "Revenus, dépenses, budgets et épargne privés"
+    },
+    "family": {
+      "name": "Groupe familial",
+      "description": "Tâches partagées et mode enfant supervisé"
+    }
+  },
+  "dashboard": {
+    "greetingMorning": "Bonjour, {{name}}",
+    "greetingAfternoon": "Bon après-midi, {{name}}",
+    "greetingEvening": "Bonsoir, {{name}}",
+    "customizeLayout": "Personnaliser",
+    "doneCustomizing": "Terminé",
+    "quickAddTask": "Ajout rapide",
+    "quickTaskPlaceholder": "Qu’est-ce qui demande votre attention ?",
+    "quickTaskAdded": "Tâche ajoutée",
+    "emptyChecklistTitle": "Commencez par vos vraies priorités",
+    "emptyChecklistSubtitle": "Votre espace est vierge — aucun graphique factice. Ajoutez un premier élément réel ou chargez des données démo identifiées.",
+    "checkAddTask": "Ajouter votre première tâche",
+    "checkReviewModules": "Vérifier les modules actifs",
+    "checkLoadDemo": "Charger les données démo",
+    "removeDemo": "Supprimer les données démo",
+    "demoLoaded": "Données démo chargées (repérables au badge « Données démo »).",
+    "demoRemoved": "{{count}} éléments démo supprimés. Vos données restent intactes.",
+    "hiddenWidgetsTitle": "Widgets masqués",
+    "restoreWidget": "Restaurer",
+    "dragHandle": "Glisser pour réorganiser",
+    "wageSimpleModeBanner": "Vue simplifiée travail journalier active"
+  },
+  "widgets": {
+    "today_glance": {
+      "title": "Aujourd’hui en un coup d’œil",
+      "description": "Date, rôles actifs et compteurs réels",
+      "openTasks": "Tâches ouvertes",
+      "completedTasks": "Terminées",
+      "activeHabits": "Habitudes",
+      "activeGoals": "Objectifs actifs"
+    },
+    "today_schedule": {
+      "title": "Programme du jour",
+      "description": "Blocs horaires et engagements",
+      "empty": "Aucun bloc planifié. Ouvrez Calendrier pour en ajouter.",
+      "noEvents": "Aucun créneau prévu aujourd’hui."
+    },
+    "priority_tasks": {
+      "title": "Tâches prioritaires",
+      "description": "Vos tâches actives les plus importantes",
+      "empty": "Aucune tâche pour le moment.",
+      "markDone": "Terminer",
+      "reopen": "Rouvrir"
+    },
+    "upcoming_deadlines": {
+      "title": "Échéances proches",
+      "description": "Tâches dues dans les 7 prochains jours",
+      "empty": "Aucune échéance prochaine."
+    },
+    "habit_checkins": {
+      "title": "Suivi des habitudes",
+      "description": "Séries bienveillantes et régularité sur 30 jours",
+      "empty": "Aucune habitude configurée.",
+      "consistency": "{{pct}}% sur 30 jours",
+      "checkIn": "Valider",
+      "checkedIn": "Fait aujourd’hui"
+    },
+    "goal_progress": {
+      "title": "Progression des objectifs",
+      "description": "Avancement mesuré de vos objectifs actifs",
+      "empty": "Aucun objectif actif pour le moment."
+    },
+    "weekly_progress": {
+      "title": "Bilan hebdomadaire",
+      "description": "Calculé sur vos accomplissements réels",
+      "empty": "Pas encore assez de données. Terminez quelques tâches pour voir votre tendance.",
+      "summary": "{{done}} tâches sur {{total}} terminées"
+    },
+    "ai_plan_day": {
+      "title": "Planifier ma journée",
+      "description": "Assistant de planification structuré",
+      "availableNote": "Prévisualisez et validez chaque proposition — rien n’est modifié sans votre accord.",
+      "notConfiguredNote": "L’assistant n’est pas encore configuré sur ce serveur. Tous les autres outils LIFEOS fonctionnent normalement.",
+      "actionLabel": "Confidentialité IA",
+      "availableLiveNote": "Prévisualisez des journées sans chevauchement, des découpages de tâches et bilans avec Annulation complète.",
+      "openAssistant": "Ouvrir l’assistant"
+    },
+    "study_focus": {
+      "title": "Études et cours",
+      "description": "Matières, devoirs et examens",
+      "empty": "Module Études actif. Ouvrez Études pour gérer matières, devoirs et notes.",
+      "noItems": "Aucun devoir ni examen en attente."
+    },
+    "work_focus": {
+      "title": "Travail et projets",
+      "description": "Projets, réunions et objectifs pro",
+      "empty": "Module Travail actif. Ouvrez Travail pour gérer projets et réunions.",
+      "noItems": "Aucun projet actif ni réunion à venir."
+    },
+    "home_snapshot": {
+      "title": "Maison et foyer",
+      "description": "Tâches ménagères, courses et repas",
+      "empty": "Module Maison actif. Ouvrez Maison pour gérer corvées, courses et menus.",
+      "noItems": "Toutes les tâches et courses sont à jour."
+    },
+    "wage_quick_panel": {
+      "title": "Travail journalier et gains",
+      "description": "Saisie grands boutons des présences et paiements",
+      "workedBtn": "Travaillé aujourd’hui",
+      "restBtn": "Jour de repos",
+      "clientPlaceholder": "Chantier ou client (ex. : Peinture)",
+      "agreedPlaceholder": "Montant convenu",
+      "logJob": "Enregistrer",
+      "totalEarned": "Reçu",
+      "totalPending": "En attente / dû",
+      "markPaid": "Marquer payé",
+      "empty": "Aucune saisie. Touchez « Travaillé aujourd’hui » ou ajoutez ci-dessous."
+    },
+    "prayer_times": {
+      "title": "Programme spirituel",
+      "description": "Horaires de prière et réflexion",
+      "empty": "Le module spirituel ({{mode}}) est actif. Ouvrez-le pour régler votre ville."
+    },
+    "finance_snapshot": {
+      "title": "Aperçu financier",
+      "description": "Revenus, dépenses et budgets privés",
+      "empty": "Le module Finances est actif et privé. Ouvrez-le pour saisir vos opérations."
+    },
+    "family_snapshot": {
+      "title": "Groupe familial",
+      "description": "Calendrier partagé et profils enfants",
+      "empty": "Le module Famille est actif. Ouvrez-le pour créer un foyer ou le Mode Enfant."
+    }
+  },
+  "settings": {
+    "title": "Paramètres",
+    "subtitle": "Modifiez vos rôles, modules, langue, apparence et confidentialité à tout moment.",
+    "tabs": {
+      "profile": "Profil et rôles",
+      "modules": "Modules et disposition",
+      "localization": "Langue et région",
+      "appearance": "Apparence",
+      "privacy": "Confidentialité et données",
+      "demo": "Données démo"
+    },
+    "profile": {
+      "sectionTitle": "Profil et rôles actifs",
+      "sectionDesc": "Changer de rôle ajuste les recommandations sans supprimer vos données existantes.",
+      "applyRecommendations": "Appliquer les modules recommandés"
+    },
+    "modules": {
+      "sectionTitle": "Modules actifs",
+      "sectionDesc": "Les modules essentiels restent actifs. Les données des modules masqués sont toujours conservées.",
+      "coreBadge": "Essentiel (toujours actif)",
+      "wageModeLabel": "Interface simplifiée à grands boutons (travail journalier)",
+      "elderlyModeLabel": "Affichage simplifié pour seniors",
+      "widgetVisibility": "Widgets du tableau de bord",
+      "widgetVisibilityDesc": "Choisissez les widgets affichés sur votre page Aujourd’hui."
+    },
+    "appearance": {
+      "themeLabel": "Thème de couleur",
+      "themeLight": "Clair",
+      "themeDark": "Sombre",
+      "themeSystem": "Système",
+      "textSizeLabel": "Taille du texte",
+      "textNormal": "Normal",
+      "textLarge": "Grand",
+      "textExtraLarge": "Très grand",
+      "celebrationsLabel": "Célébrations d’objectifs atteints",
+      "reducedMotionLabel": "Réduire les animations"
+    },
+    "privacy": {
+      "title": "Confidentialité et gouvernance",
+      "storedTitle": "Ce que LIFEOS stocke",
+      "storedDesc": "Votre profil, langue, rôles, modules et vos tâches, objectifs, habitudes ou journaux sont enregistrés sous votre compte privé dans Cloud Firestore.",
+      "isolationTitle": "Isolement strict des comptes",
+      "isolationDesc": "Les règles Firestore garantissent que seul votre compte authentifié accède à vos données. Les entrées financières et spirituelles ne sont jamais partagées automatiquement.",
+      "noBankNotice": "LIFEOS ne demande ni ne stocke jamais de numéros de compte bancaire, de carte ou de pièce d’identité.",
+      "spiritualTitle": "État du module spirituel",
+      "spiritualDisable": "Désactiver les fonctions spirituelles",
+      "exportComingSoon": "Exportez une archive JSON complète ou supprimez définitivement votre compte à tout moment.",
+      "exportJsonBtn": "Exporter sauvegarde complète (JSON)",
+      "exportSuccess": "Sauvegarde complète téléchargée.",
+      "deleteAccountBtn": "Supprimer définitivement le compte",
+      "confirmDeleteBtn": "Supprimer définitivement",
+      "deleteWarning": "Cela supprime votre profil, vos paramètres et toutes vos données LIFEOS. Tapez DELETE ci-dessous pour confirmer.",
+      "typeDeleteLabel": "Tapez DELETE pour confirmer",
+      "aiPrivacyTitle": "Assistant IA et autorisations",
+      "aiPrivacyDesc": "Choisissez les catégories partagées avec l’assistant serveur lors d’une demande. Finances, spirituel et journal restent exclus par défaut.",
+      "aiEnableToggle": "Activer l’assistant IA"
+    },
+    "demo": {
+      "title": "Données de démonstration",
+      "desc": "Chargez des exemples clairement étiquetés pour explorer LIFEOS. Supprimez-les en un clic sans toucher à vos données réelles."
+    }
+  },
+  "pages": {
+    "modulePlaceholderTitle": "Espace {{module}}",
+    "modulePlaceholderDesc": "Ce module est activé et relié à la navigation. Les fonctionnalités complètes de {{module}} seront disponibles prochainement.",
+    "backToDashboard": "Retour à Aujourd’hui",
+    "notFoundTitle": "Page introuvable",
+    "notFoundDesc": "La page demandée n’existe pas ou a été déplacée.",
+    "errorTitle": "Une erreur est survenue",
+    "errorDesc": "Une erreur inattendue s’est produite. Vos données Firestore sont en sécurité.",
+    "reloadPage": "Recharger l’application"
+  },
+  "countries": {
+    "US": "États-Unis",
+    "GB": "Royaume-Uni",
+    "CA": "Canada",
+    "AU": "Australie",
+    "PK": "Pakistan",
+    "IN": "Inde",
+    "AE": "Émirats arabes unis",
+    "SA": "Arabie saoudite",
+    "DE": "Allemagne",
+    "FR": "France",
+    "MY": "Malaisie",
+    "TR": "Turquie",
+    "EG": "Égypte",
+    "BD": "Bangladesh",
+    "CN": "Chine",
+    "JP": "Japon",
+    "KR": "Corée du Sud",
+    "ID": "Indonésie",
+    "ES": "Espagne",
+    "IT": "Italie",
+    "BR": "Brésil",
+    "RU": "Russie"
+  },
+  "pwa": {
+    "installApp": "Installer l’app",
+    "updateAvailable": "Une nouvelle version de LIFEOS est prête.",
+    "updateRefresh": "Actualiser",
+    "dismiss": "Plus tard"
+  },
+  "assistant": {
+    "drawerTitle": "Planifier et assister",
+    "commandPlaceholder": "Rechercher une page ou saisir une tâche...",
+    "disabledInPrivacy": "L’assistant IA est actuellement en pause dans Confidentialité et données.",
+    "actionLabel": "Action",
+    "actions": {
+      "plan_day": "Planifier ma journée",
+      "break_down_task": "Découper une tâche",
+      "prioritize_tasks": "Prioriser les tâches ouvertes",
+      "weekly_review": "Résumer cette semaine"
+    },
+    "selectTaskLabel": "Tâche à découper",
+    "chooseTask": "Choisir une tâche ouverte",
+    "promptLabel": "Contexte supplémentaire (optionnel)",
+    "promptPlaceholder": "ex. : Priorité aux révisions après 16 h",
+    "scopeNotice": "Catégories partagées : {{categories}}",
+    "generateBtn": "Générer une proposition",
+    "generating": "Rédaction...",
+    "undoLastBatch": "Annuler le dernier lot appliqué",
+    "previewTitle": "Aperçu des modifications (rien n’est encore enregistré)",
+    "proposedBlocks": "Plages horaires suggérées",
+    "proposedTasks": "Tâches suggérées",
+    "shiftedNonOverlap": "Décalé pour éviter un chevauchement",
+    "discardBtn": "Ignorer",
+    "applySelectedBtn": "Appliquer la sélection",
+    "appliedToast": "Éléments appliqués à votre espace.",
+    "undoneToast": "Dernier lot de l’assistant annulé."
+  },
+  "tasksPage": {
+    "subtitle": "Organisez par liste, tableau Kanban ou matrice d’Eisenhower.",
+    "quickHintPlaceholder": "Ajout rapide (ex. : Rendre rapport TP !urgent today)",
+    "viewList": "Liste",
+    "viewBoard": "Tableau",
+    "viewMatrix": "Matrice",
+    "emptyDesc": "Ajoutez votre première tâche ci-dessus pour organiser votre journée.",
+    "overdue": "En retard",
+    "selectedCount": "{{count}} sélectionnées",
+    "bulkComplete": "Terminer la sélection",
+    "scheduleAction": "Planifier un bloc",
+    "scheduledToast": "Planifié dans le calendrier d’aujourd’hui.",
+    "editTask": "Modifier la tâche",
+    "titleLabel": "Titre",
+    "statusLabel": "Statut",
+    "priorityLabel": "Priorité",
+    "dueDateLabel": "Échéance",
+    "categoryLabel": "Catégorie",
+    "quadrantLabel": "Quadrant",
+    "notesLabel": "Notes",
+    "subtasksLabel": "Sous-tâches",
+    "quadrantEmpty": "Aucune tâche dans ce quadrant.",
+    "filters": {
+      "all": "Toutes",
+      "today": "Pour aujourd’hui",
+      "upcoming": "À venir",
+      "overdue": "En retard",
+      "completed": "Terminées"
+    },
+    "statuses": {
+      "todo": "À faire",
+      "in_progress": "En cours",
+      "done": "Terminée",
+      "cancelled": "Annulée"
+    },
+    "quadrants": {
+      "do_first": "À faire d’abord (Urgent et important)",
+      "schedule": "Planifier (Important)",
+      "delegate": "Déléguer (Urgent)",
+      "eliminate": "Éliminer / Plus tard"
+    }
+  },
+  "calendarPage": {
+    "todayBtnc": "Aujourd’hui",
+    "todayBtn": "Aujourd’hui",
+    "addCalendar": "Ajouter un agenda",
+    "newEvent": "Nouvel événement",
+    "editEvent": "Modifier l’événement",
+    "calendarNameLabel": "Nom de l’agenda",
+    "titleLabel": "Titre de l’événement",
+    "calendarLabel": "Agenda",
+    "dateLabel": "Date",
+    "startTimeLabel": "Début",
+    "endTimeLabel": "Fin",
+    "allDayLabel": "Toute la journée",
+    "allDay": "Toute la journée",
+    "locationLabel": "Lieu",
+    "repeatLabel": "Répétition",
+    "repeatNone": "Ne se répète pas",
+    "repeatDaily": "Quotidienne",
+    "repeatWeekly": "Hebdomadaire",
+    "repeatMonthly": "Mensuelle",
+    "repeatYearly": "Annuelle",
+    "intervalLabel": "Tous les N",
+    "untilLabel": "Jusqu’au",
+    "conflictWarning": "Note : chevauche un autre bloc ce jour-là.",
+    "emptyTitle": "Rien de prévu sur cette période",
+    "emptyDesc": "Ajoutez un événement ou bloquez du temps pour une tâche.",
+    "noEventsDay": "Libre",
+    "timeBlockPanelTitle": "Planifier des tâches",
+    "timeBlockPanelDesc": "Transformez des tâches en créneaux aujourd’hui.",
+    "noUnscheduledTasks": "Aucune tâche ouverte non planifiée.",
+    "blockBtn": "Bloquer 1h",
+    "views": {
+      "day": "Jour",
+      "week": "Semaine",
+      "month": "Mois",
+      "agenda": "Agenda",
+      "year": "Année"
+    }
+  },
+  "notificationsPage": {
+    "subtitle": "Rappels programmés et heures silencieuses.",
+    "markAllRead": "Tout marquer comme lu",
+    "addReminder": "Ajouter un rappel",
+    "reminderTitle": "Titre du rappel",
+    "whenLabel": "Quand",
+    "kindLabel": "Catégorie",
+    "acknowledge": "Valider",
+    "emptyTitle": "Aucun rappel pour l’instant",
+    "emptyDesc": "Créez un rappel pour un engagement important.",
+    "deliveryInfoTitle": "Fonctionnement des rappels",
+    "deliveryInfoDesc": "Les rappels intégrés s’affichent toujours dans LIFEOS hors des heures silencieuses. Les alertes onglet fermé dépendent du navigateur."
+  },
+  "notesPage": {
+    "subtitle": "Notes privées et réflexions quotidiennes.",
+    "newNote": "Nouvelle note",
+    "newJournal": "Nouvelle entrée de journal",
+    "journalLockBtn": "PIN du journal",
+    "pinConvenienceNote": "Ajoute un verrouillage pratique pour consulter les entrées de journal sur ce compte.",
+    "newPinLabel": "Nouveau PIN (4+ chiffres)",
+    "leaveBlankRemovePin": "Laisser vide pour supprimer",
+    "pinSaved": "PIN enregistré.",
+    "pinRemoved": "PIN supprimé.",
+    "removePin": "Supprimer le PIN",
+    "journalLockedTitle": "Journal verrouillé",
+    "journalLockedDesc": "Saisissez votre PIN pour consulter vos entrées privées.",
+    "enterPin": "Saisir le PIN",
+    "enterPinPlaceholder": "Saisir le PIN...",
+    "unlock": "Déverrouiller",
+    "unlockBtn": "Déverrouiller le journal",
+    "wrongPin": "PIN incorrect.",
+    "emptyTitle": "Aucune note ni entrée de journal",
+    "emptyDesc": "Capturez une note ou commencez une réflexion apaisée.",
+    "typeLabel": "Type",
+    "moodLabel": "Humeur",
+    "tagsLabel": "Tags (séparés par une virgule)",
+    "contentLabel": "Contenu",
+    "pinToggle": "Épingler en haut",
+    "tabs": {
+      "all": "Tout",
+      "note": "Notes",
+      "journal": "Journal"
+    }
+  },
+  "goalsPage": {
+    "subtitle": "Suivez vos étapes clés sans pression.",
+    "newGoal": "Nouvel objectif",
+    "emptyDesc": "Ajoutez un objectif à court, moyen ou long terme avec jalons.",
+    "horizonLabel": "Horizon",
+    "targetValueLabel": "Valeur cible",
+    "unitLabel": "Unité",
+    "progressLabel": "Progression",
+    "milestonesLabel": "Jalons",
+    "addMilestonePlaceholder": "Ajouter un jalon...",
+    "achievedToast": "Objectif atteint : {{title}} !"
+  },
+  "habitsPage": {
+    "subtitle": "Régularité bienveillante avec jours de grâce et de repos.",
+    "newHabit": "Nouvelle habitude",
+    "emptyDesc": "Créez une habitude quotidienne ou hebdomadaire avec jours de repos.",
+    "frequencyLabel": "Fréquence",
+    "graceDaysLabel": "Jours de grâce / sem.",
+    "graceDaysBadge": "{{count}} grâce/sem",
+    "restDaysLabel": "Jours de repos",
+    "consistencyLabel": "Régularité sur 30 jours",
+    "streakLabel": "Série actuelle",
+    "logRestDay": "Jour de repos"
+  },
+  "habits": {
+    "supportiveKeepGoing": "Chaque petit pas régulier compte.",
+    "supportiveGraceProtected": "Le jour de grâce a préservé votre série.",
+    "supportiveRestDay": "Jour de repos prévu.",
+    "supportiveDoneToday": "Accompli pour aujourd’hui."
+  },
+  "studyPage": {
+    "subtitle": "Semestres, matières, emploi du temps, examens, notes et sessions focus.",
+    "tabs": {
+      "subjects": "Matières",
+      "timetable": "Emploi du temps",
+      "assignments": "Devoirs",
+      "exams": "Examens",
+      "attendance": "Présence",
+      "grades": "Notes et moyenne",
+      "research": "Recherche",
+      "timer": "Minuteur Focus"
+    },
+    "addSemester": "Ajouter un semestre",
+    "semesterName": "Nom du semestre",
+    "gpaScaleLabel": "Barème",
+    "addSubject": "Ajouter une matière",
+    "semesterLabel": "Semestre",
+    "subjectCode": "Code",
+    "subjectName": "Matière",
+    "creditsLabel": "Crédits",
+    "targetAttLabel": "Présence cible %",
+    "emptySubjects": "Aucune matière ajoutée",
+    "emptySubjectsDesc": "Ajoutez votre premier cours ci-dessus.",
+    "dayLabel": "Jour",
+    "roomLabel": "Salle",
+    "emptyAssignments": "Aucun devoir pour le moment.",
+    "addExam": "Ajouter un examen",
+    "topicsLabel": "Thèmes du programme (séparés par une virgule)",
+    "logAttendance": "Noter la présence",
+    "belowThresholdWarning": "Sous le seuil ({{pct}}% < {{target}}%)",
+    "cumulativeGpa": "Moyenne cumulée",
+    "scorePctLabel": "Note %",
+    "gpaTrendTitle": "Répartition des notes",
+    "supervisorLabel": "Directeur / Tuteur",
+    "stageLabel": "Étape",
+    "startTimer": "Démarrer",
+    "pauseTimer": "Pause",
+    "sessionLogged": "Session de concentration enregistrée."
+  },
+  "workPage": {
+    "subtitle": "Projets, livrables, réunions et heures de montée en compétence.",
+    "projectsTitle": "Projets",
+    "clientTeamLabel": "Client / Équipe",
+    "meetingsTitle": "Réunions",
+    "agendaLabel": "Ordre du jour",
+    "skillsTitle": "Compétences",
+    "skillNameLabel": "Compétence",
+    "targetLevelLabel": "Niveau cible"
+  },
+  "homePage": {
+    "choresTab": "Tâches ménagères",
+    "groceriesTab": "Courses",
+    "mealsTab": "Repas",
+    "billsTab": "Factures maison",
+    "chorePlaceholder": "Tâche ménagère...",
+    "assigneePlaceholder": "Assigné à",
+    "noChores": "Aucune tâche récurrente ajoutée.",
+    "nextDue": "Prochaine",
+    "markDone": "Fait",
+    "choreCompletedNext": "Fait ! Prochaine échéance le {{date}}.",
+    "groceryPlaceholder": "Article à acheter...",
+    "quantityPlaceholder": "Qté",
+    "categoryPlaceholder": "Catégorie",
+    "clearChecked": "Effacer les articles cochés",
+    "noGroceries": "La liste de courses est vide.",
+    "mealDate": "Date",
+    "mealType": "Repas",
+    "mealTitle": "Plat ou menu",
+    "mealIngredients": "Ingrédients (séparés par une virgule)",
+    "noMeals": "Aucun repas planifié.",
+    "addIngredientsToGrocery": "Ajouter les ingrédients aux courses",
+    "ingredientsAlreadyListed": "Tous ces ingrédients figurent déjà sur votre liste.",
+    "ingredientsAddedCount": "{{count}} ingrédients ajoutés à la liste.",
+    "noLinkedBills": "Aucune facture maison liée.",
+    "billsHint": "Les factures liées à Maison depuis Finances s’affichent ici.",
+    "billPaid": "Payée",
+    "markBillPaid": "Marquer payée",
+    "freq": {
+      "daily": "Quotidienne",
+      "weekly": "Hebdomadaire",
+      "biweekly": "Bimensuelle",
+      "monthly": "Mensuelle"
+    },
+    "meals": {
+      "breakfast": "Petit-déjeuner",
+      "lunch": "Déjeuner",
+      "dinner": "Dîner",
+      "snack": "Collation"
+    }
+  },
+  "wagePage": {
+    "dateLabel": "Date",
+    "workedDaysCount": "Jours travaillés",
+    "filterAll": "Toutes les entrées",
+    "filterPending": "En attente de paiement",
+    "paidBadge": "Payé"
+  },
+  "reportsPage": {
+    "chartView": "Graphique",
+    "tableView": "Tableau",
+    "exportCsv": "Exporter CSV",
+    "print": "Imprimer",
+    "summarizeWeek": "Résumer la semaine",
+    "range7d": "7 jours",
+    "range30d": "30 jours",
+    "range90d": "90 jours",
+    "rangeAll": "Tout",
+    "tasksCompleted": "Tâches terminées",
+    "completionRate": "Taux de réussite",
+    "habitConsistency": "Régularité des habitudes",
+    "studyFocusMinutes": "Étude focalisée (min)",
+    "tasksByCategory": "Tâches par catégorie",
+    "completedCol": "Terminées",
+    "openCol": "Ouvertes",
+    "financeSummary": "Aperçu financier",
+    "insightsTitle": "Synthèse en langage clair",
+    "insightTasks": "Vous avez terminé {{done}} tâches actives sur {{total}} ({{pct}}%).",
+    "insightHabits": "Votre régularité moyenne sur 30 jours est de {{pct}}%.",
+    "insightStudy": "Vous avez enregistré {{minutes}} minutes d’étude concentrée.",
+    "insightAttendance": "Votre présence enregistrée en cours est de {{pct}}%."
+  },
+  "spiritualPage": {
+    "enableMuslim": "Activer le mode musulman",
+    "enableOther": "Activer des pratiques libres",
+    "settingsBtn": "Paramètres de prière et lieu",
+    "hideModule": "Masquer le module",
+    "deleteAllData": "Supprimer les données spirituelles",
+    "deleteConfirmTitle": "Supprimer définitivement vos données spirituelles ?",
+    "deleteConfirmBody": "Supprime tous vos suivis de prières, lectures du Coran et pratiques dans Firestore. Masquer conserve les données.",
+    "hiddenToast": "Module spirituel masqué (données conservées).",
+    "deletedToast": "{{count}} enregistrements supprimés.",
+    "locationMethodTitle": "Lieu et méthode de calcul",
+    "detectLocation": "Utiliser ma position actuelle",
+    "geoUnsupported": "Géolocalisation indisponible dans ce navigateur.",
+    "geoDenied": "Accès à la position refusé. Utilisez une ville ou des coordonnées.",
+    "cityPreset": "Ville prédéfinie",
+    "choosePreset": "Choisir une ville",
+    "calcMethod": "Méthode de calcul",
+    "ramadanModeSetting": "Mode Ramadan",
+    "ramadanAuto": "Automatique (calendrier hégirien)",
+    "ramadanForceOn": "Toujours afficher le panneau Ramadan",
+    "ramadanForceOff": "Désactivé",
+    "todayPrayers": "Prières d’aujourd’hui",
+    "localMosqueDisclaimer": "Calcul local via adhan — les horaires de votre mosquée peuvent différer.",
+    "nextPrayerBanner": "Prochaine : {{prayer}} dans {{inTime}}",
+    "needLocationTitle": "Définir une ville ou des coordonnées",
+    "needLocationDesc": "Choisissez une ville ou saisissez vos coordonnées pour calculer les horaires.",
+    "tahajjudOpt": "Tahajjud prié aujourd’hui",
+    "ramadanTitle": "Mode Ramadan",
+    "suhoorEnd": "Fin du Suhoor (Fajr)",
+    "iftarTime": "Iftar (Maghrib)",
+    "fastingLabel": "État du jeûne",
+    "taraweehOpt": "Tarawih prié",
+    "sadaqahToday": "Sadaqah du jour",
+    "quranTracker": "Suivi de lecture du Coran",
+    "currentPage": "Page actuelle",
+    "totalPages": "Pages totales",
+    "pagesPerDay": "Pages / jour",
+    "quranProjection": "{{pct}}% lu · Environ {{days}} jours restants à ce rythme.",
+    "prayerConsistencyTitle": "Suivi récent des prières",
+    "noLogsYet": "Cochez vos prières ci-dessus pour suivre votre régularité.",
+    "practicesMuslim": "Compteur de Duas et Dhikr",
+    "practicesOther": "Pratiques de pleine conscience et réflexion",
+    "practiceTitlePlaceholder": "Nom de la pratique...",
+    "practiceNotePlaceholder": "Texte optionnel ou note de réflexion...",
+    "targetCount": "Objectif",
+    "noPractices": "Aucune pratique ajoutée.",
+    "prayerNames": {
+      "fajr": "Fajr",
+      "sunrise": "Lever du soleil",
+      "dhuhr": "Dhuhr",
+      "asr": "Asr",
+      "maghrib": "Maghrib",
+      "isha": "Isha",
+      "none": "Aucune"
+    },
+    "status": {
+      "none": "Non saisi",
+      "on_time": "À l’heure",
+      "late": "En retard",
+      "missed": "Manquée",
+      "exempt": "Dispensé(e)"
+    },
+    "fasting": {
+      "none": "Non saisi",
+      "fasted": "Jeûné",
+      "exempt": "Dispensé(e)",
+      "missed": "Non jeûné"
+    }
+  },
+  "financePage": {
+    "privacyNotice": "Privé · Ne stocke jamais de numéro de compte bancaire ni de carte.",
+    "pinLockedTitle": "PIN Finances activé",
+    "setPin": "Définir le PIN Finances",
+    "income": "Revenu",
+    "expense": "Dépense",
+    "transfer": "Virement",
+    "net": "Solde net",
+    "txType": "Type",
+    "amount": "Montant",
+    "wallet": "Portefeuille / Compte",
+    "notePlaceholder": "Note optionnelle...",
+    "expenseBreakdown": "Dépenses par catégorie",
+    "noTransactions": "Aucune opération enregistrée.",
+    "monthLabel": "Mois",
+    "monthlyLimit": "Budget mensuel",
+    "noBudgets": "Aucun budget mensuel défini.",
+    "savingPlaceholder": "Objectif (ex. : Fonds d’urgence)",
+    "targetAmount": "Montant cible",
+    "noSavings": "Aucun objectif d’épargne.",
+    "billTitlePlaceholder": "Facture (ex. : Électricité)",
+    "linkBillHome": "Afficher dans Maison",
+    "noBills": "Aucune facture récurrente.",
+    "netWorthLabel": "Patrimoine net",
+    "assetKind": "Actif",
+    "liabilityKind": "Passif / Dette",
+    "assetPlaceholder": "Libellé (ex. : Épargne, Prêt)",
+    "tabs": {
+      "ledger": "Journal",
+      "budgets": "Budgets",
+      "savings": "Épargne",
+      "bills": "Factures",
+      "networth": "Patrimoine"
+    }
+  },
+  "familyPage": {
+    "createFamilyTitle": "Créer un groupe familial",
+    "familyNamePlaceholder": "Nom du groupe familial",
+    "joinFamilyTitle": "Rejoindre avec un code",
+    "familyIdPlaceholder": "ID famille",
+    "inviteCodePlaceholder": "Code d’invitation",
+    "joinBtn": "Rejoindre",
+    "joinedToast": "Vous avez rejoint le groupe familial !",
+    "noFamilyYet": "Créez un groupe ou entrez un code d’invitation ci-dessus.",
+    "membersTitle": "Membres",
+    "inviteTitle": "Inviter un membre",
+    "generateInvite": "Générer une invitation unique",
+    "inviteReadyToast": "Code prêt (valable 72 h).",
+    "sharedBoardTitle": "Tâches, courses, repas et événements partagés",
+    "childrenTitle": "Profils enfants supervisés",
+    "childPrivacyNote": "Vue adaptée à l’âge avec prénom/surnom et tranche d’âge uniquement. L’assistant IA est désactivé.",
+    "addChildProfile": "Ajouter un profil enfant",
+    "noChildren": "Aucun profil enfant configuré.",
+    "ageBandLabel": "Tranche d’âge",
+    "manageChild": "Gérer les routines",
+    "launchChildMode": "Mode Enfant",
+    "childFirstName": "Prénom ou surnom",
+    "childExitPinLabel": "PIN parent de sortie (optionnel)",
+    "screenTimeLabel": "Note sur le temps d’écran",
+    "guardianConsentCheckbox": "En tant que parent/tuteur, je consens à la création de ce profil enfant supervisé.",
+    "addRoutineTask": "Ajouter une routine quotidienne",
+    "addRewardItem": "Ajouter une récompense étoile",
+    "childHello": "Coucou, {{name}} !",
+    "childSafeBadge": "Mode Enfant Supervisé",
+    "starsLabel": "étoiles",
+    "exitChildMode": "Quitter le Mode Enfant",
+    "childRoutinesTitle": "Routines du jour",
+    "noChildTasks": "Demande à un parent d’ajouter de chouettes routines.",
+    "earnedStars": "Bravo ! +{{stars}} étoiles gagnées.",
+    "readingLogTitle": "Carnet de lecture",
+    "bookPlaceholder": "Titre du livre...",
+    "rewardsTitle": "Récompenses",
+    "noRewards": "Aucune récompense configurée.",
+    "requestReward": "Demander",
+    "guardianPinPrompt": "Saisissez le PIN parent pour quitter"
+  },
+  "languageSelector": {
+    "label": "Langue",
+    "searchPlaceholder": "Rechercher une langue...",
+    "browserSuggested": "Langue du navigateur",
+    "suggestedNote": "Langue détectée du navigateur : {{language}}",
+    "useSuggested": "Utiliser la langue suggérée",
+    "rtlBadge": "RTL"
+  },
+  "extraUi": {
+    "primaryNavLabel": "Navigation principale",
+    "mobileNavLabel": "Navigation mobile",
+    "shortcutSearchHint": "Ctrl/Cmd + K",
+    "personalLabel": "Personnel",
+    "internalLabel": "Interne",
+    "independentLabel": "Indépendant",
+    "selectTaskLabel": "Sélectionner {{title}}",
+    "studySubjectMeta": "{{credits}} crédits · Présence min. {{target}}%",
+    "readinessPct": "Prêt à {{pct}}%",
+    "attendanceSessionsMeta": "{{attended}} / {{total}} séances (Cible {{target}}%)",
+    "recordedAssessmentsCount": "{{count}} évaluations enregistrées",
+    "gradeEntryMeta": "{{score}}% ({{letter}}) · {{points}} pts · {{credits}} cr",
+    "spiritualModes": {
+      "none": "Désactivé",
+      "muslim": "Pratiques musulmanes",
+      "other": "Pratiques personnelles"
+    },
+    "aiCategories": {
+      "tasks": "Tâches",
+      "calendar": "Calendrier",
+      "goals": "Objectifs",
+      "habits": "Habitudes",
+      "study": "Études",
+      "spiritual": "Spiritualité",
+      "finance": "Finances",
+      "journal": "Journal"
+    },
+    "priorities": {
+      "urgent": "Urgent",
+      "high": "Haute",
+      "normal": "Normale",
+      "low": "Basse"
+    },
+    "horizons": {
+      "short": "Court terme",
+      "medium": "Moyen terme",
+      "long": "Long terme"
+    },
+    "habitTypes": {
+      "yes_no": "Oui / Non",
+      "count": "Compteur",
+      "duration": "Durée"
+    },
+    "billFreq": {
+      "once": "Ponctuelle",
+      "monthly": "Mensuelle",
+      "yearly": "Annuelle"
+    },
+    "spiritualPracticeKinds": {
+      "dhikr": "Dhikr",
+      "dua": "Doua",
+      "reflection": "Réflexion"
+    },
+    "familyRoles": {
+      "owner": "Propriétaire",
+      "guardian": "Tuteur",
+      "adult": "Membre adulte",
+      "teen": "Membre ado"
+    },
+    "sharedKinds": {
+      "chore": "Corvée",
+      "grocery": "Courses",
+      "meal": "Repas",
+      "event": "Événement"
+    },
+    "assignmentStatuses": {
+      "todo": "À faire",
+      "in_progress": "En cours",
+      "submitted": "Rendu",
+      "graded": "Noté"
+    },
+    "attendanceStatuses": {
+      "present": "Présent",
+      "absent": "Absent",
+      "late": "En retard",
+      "cancelled": "Annulé"
+    },
+    "researchStages": {
+      "proposal": "Proposition",
+      "literature": "Revue de littérature",
+      "methodology": "Méthodologie",
+      "writing": "Rédaction",
+      "defense": "Soutenance",
+      "published": "Publié"
+    },
+    "workStatuses": {
+      "active": "Actif",
+      "on_hold": "En pause",
+      "completed": "Terminé"
+    },
+    "placeholders": {
+      "mood": "Calme, concentré",
+      "tags": "réflexion, études",
+      "goalUnit": "livres, km",
+      "habitUnit": "pages, min",
+      "semesterName": "Automne 2026",
+      "subjectCode": "CS-201",
+      "room": "Salle B-12",
+      "examTitle": "Examen partiel",
+      "examTopics": "Arbres, Graphes, Programmation dynamique",
+      "gradeTitle": "Note finale",
+      "mealTitle": "ex. : Soupe de lentilles et pain",
+      "mealIngredients": "Lentilles, ail, tomates, farine",
+      "pinDigits": "4+ chiffres",
+      "screenTime": "ex. : 16h00 - 17h00 après les devoirs",
+      "childTask": "ex. : Se brosser les dents et ranger",
+      "childReward": "ex. : Choisir le film familial du week-end"
+    }
+  },
+  "seo": {
+    "homeTitle": "LIFEOS – Votre vie, organisée | Plateforme de gestion personnelle",
+    "homeDescription": "Découvrez LIFEOS, une plateforme intelligente de gestion de vie créée par Muqtasid Khan. Organisez tâches quotidiennes, études, objectifs et routines dans un espace multilingue.",
+    "privacyTitle": "Confidentialité et gouvernance des données | LIFEOS",
+    "privacyDescription": "Découvrez comment LIFEOS protège vos tâches, plannings, routines et données personnelles grâce à un cloisonnement strict par compte.",
+    "appTitle": "Espace de travail | LIFEOS"
+  },
+  "lio": {
+    "name": "LIO",
+    "fullName": "Opérateur Intelligent LifeOS",
+    "openButton": "Ouvrir l’assistant LIO",
+    "welcomeSignedIn": "Bonjour ! Je suis LIO, votre Opérateur Intelligent LifeOS.",
+    "welcomeGuest": "Bonjour ! Je suis LIO, votre compagnon LifeOS.",
+    "welcomeHint": "Posez-moi vos questions sur les fonctionnalités, workflows ou réglages de LifeOS.",
+    "signInCta": "Se connecter pour discuter avec LIO",
+    "signInRequiredReply": "Connectez-vous à votre compte LIFEOS pour démarrer une conversation vocale ou écrite en direct avec moi.",
+    "contextLabel": "Page actuelle : {{page}}",
+    "openRoute": "Ouvrir {{route}}",
+    "inputPlaceholder": "Posez une question à LIO sur LifeOS...",
+    "status": {
+      "online": "En ligne",
+      "listening": "À l’écoute",
+      "thinking": "Réflexion",
+      "speaking": "Parle",
+      "offline": "Hors ligne"
+    },
+    "controls": {
+      "voiceMode": "Voix",
+      "textMode": "Texte",
+      "switchToText": "Passer en mode texte",
+      "switchToVoice": "Passer en mode voix",
+      "mute": "Couper la voix",
+      "unmute": "Activer la voix",
+      "newChat": "Nouvelle discussion",
+      "close": "Réduire LIO",
+      "voiceLanguage": "Langue vocale",
+      "stopSpeaking": "Arrêter",
+      "startListening": "Parler au micro",
+      "stopListening": "Arrêter l’écoute",
+      "stopResponse": "Arrêter la réponse",
+      "send": "Envoyer"
+    },
+    "voiceLang": {
+      "auto": "Auto",
+      "en": "EN",
+      "ur": "UR"
+    },
+    "prompts": {
+      "thisPage": "Que puis-je faire sur cette page ?",
+      "organizeDay": "Comment organiser tâches et habitudes ?",
+      "settings": "Où changer la langue ou le thème ?",
+      "whatIsLifeos": "Que permet d’organiser LIFEOS ?",
+      "howToStart": "Comment bien démarrer avec LIFEOS ?"
+    },
+    "routes": {
+      "home": "Accueil",
+      "privacy": "Confidentialité",
+      "signIn": "Connexion",
+      "register": "Créer un compte",
+      "onboarding": "Démarrage"
+    },
+    "errors": {
+      "offline": "Vous semblez hors ligne. Reconnectez-vous pour discuter avec LIO.",
+      "unavailable": "Le service IA de LIO n’est pas configuré sur ce serveur.",
+      "rateLimited": "Trop de messages envoyés rapidement. Patientez quelques instants.",
+      "failed": "Impossible de terminer cette réponse pour le moment. Réessayez."
+    },
+    "micErrors": {
+      "unsupported": "La saisie vocale n’est pas prise en charge par ce navigateur. Saisissez votre texte ci-dessous.",
+      "permission_denied": "Accès au micro refusé. Autorisez-le dans votre navigateur ou écrivez ci-dessous.",
+      "no_microphone": "Aucun microphone détecté sur cet appareil. Écrivez votre message ci-dessous.",
+      "no_speech": "Je n’ai rien entendu. Touchez le micro pour réessayer ou écrivez ci-dessous.",
+      "network": "Erreur réseau lors de la reconnaissance vocale. Réessayez ou écrivez ci-dessous.",
+      "failed": "Impossible de démarrer le micro. Écrivez votre message ci-dessous."
+    }
+  }
+}

@@ -1,0 +1,1264 @@
+{
+  "brand": {
+    "name": "LIFEOS",
+    "tagline": "Hidup Anda, Tertata."
+  },
+  "common": {
+    "loading": "Memuat...",
+    "save": "Simpan",
+    "saving": "Menyimpan...",
+    "saved": "Perubahan disimpan",
+    "cancel": "Batal",
+    "close": "Tutup",
+    "back": "Kembali",
+    "next": "Lanjut",
+    "skip": "Lewati dulu",
+    "finish": "Selesaikan pengaturan",
+    "edit": "Ubah",
+    "delete": "Hapus",
+    "undo": "Urungkan",
+    "add": "Tambah",
+    "search": "Cari",
+    "retry": "Coba lagi",
+    "signOut": "Keluar",
+    "learnMore": "Pelajari lebih lanjut",
+    "comingSoon": "Tahap berikutnya",
+    "demoBadge": "Data demo",
+    "offlineBanner": "Anda sedang offline. Perubahan akan disinkronkan saat terhubung kembali.",
+    "syncing": "Menyinkronkan...",
+    "online": "Tersinkron",
+    "moveUp": "Pindah ke atas",
+    "moveDown": "Pindah ke bawah",
+    "hide": "Sembunyikan",
+    "show": "Tampilkan",
+    "reset": "Atur ulang",
+    "enabled": "Aktif",
+    "disabled": "Nonaktif",
+    "optional": "Opsional",
+    "required": "Wajib"
+  },
+  "nav": {
+    "overview": "Hari Ini",
+    "tasks": "Tugas",
+    "calendar": "Kalender",
+    "goals": "Tujuan",
+    "habits": "Kebiasaan",
+    "notes": "Catatan",
+    "reports": "Laporan",
+    "study": "Belajar",
+    "work": "Kerja",
+    "home": "Rumah",
+    "wage": "Kerja Harian",
+    "spiritual": "Spiritual",
+    "finance": "Keuangan",
+    "family": "Keluarga",
+    "settings": "Pengaturan",
+    "privacy": "Privasi",
+    "more": "Lainnya",
+    "openMenu": "Buka menu navigasi",
+    "collapseSidebar": "Alihkan bilah sisi",
+    "skipToContent": "Lewati ke konten utama"
+  },
+  "landing": {
+    "topFeatures": "Kemampuan",
+    "topRoles": "Untuk siapa",
+    "topPrivacy": "Privasi",
+    "topSignIn": "Masuk",
+    "heroHeadline": "Satu pusat kendali yang tenang untuk kehidupan sehari-hari.",
+    "heroSubheadline": "LIFEOS menyesuaikan diri dengan tanggung jawab nyata Anda—baik saat belajar, bekerja, mengurus rumah tangga, kerja harian, atau merawat keluarga—tanpa kekacauan atau tekanan.",
+    "heroPrimaryCta": "Mulai sekarang",
+    "heroSecondaryCta": "Lihat prinsip privasi",
+    "pillarsTitle": "Dibangun mengikuti kehidupan nyata, bukan templat kaku",
+    "pillar1Title": "01. Adaptif sesuai peran",
+    "pillar1Desc": "Gabungkan jadwal kuliah, proyek kerja, rutinitas rumah tangga, atau pencatatan upah harian sederhana dalam satu ruang kerja—dan ubah kapan saja tanpa kehilangan data.",
+    "pillar2Title": "02. Jujur & penuh empati",
+    "pillar2Desc": "Setiap angka berasal dari catatan asli Anda. Hari istirahat dan hari tenggang melindungi konsistensi Anda tanpa rasa bersalah.",
+    "pillar3Title": "03. Privat sejak awal",
+    "pillar3Desc": "Catatan Anda terisolasi khusus di akun Anda dengan aturan basis data yang ketat. Modul spiritual dan keuangan tetap nonaktif sampai Anda mengaktifkannya.",
+    "rolesSectionTitle": "Dirancang untuk setiap fase kehidupan",
+    "rolesSectionSubtitle": "Pilih beberapa peran saat pengaturan awal—seperti Mahasiswa + Pekerja Lepas + Orang Tua—dan LIFEOS akan memadukan alat yang Anda butuhkan.",
+    "privacyCalloutTitle": "Batasan jelas sejak hari pertama",
+    "privacyCalloutBody": "Tanpa iklan, tanpa pelacak pihak ketiga, dan tidak menyimpan nomor rekening bank. Anda dapat mengekspor atau menghapus data Anda kapan saja.",
+    "footerCopy": "LIFEOS — Sistem operasi pribadi universal.",
+    "topAbout": "Tentang",
+    "heroImgAlt": "Ruang kerja editorial LIFEOS dengan nuansa hijau hutan dan gading hangat",
+    "pillarsImgAlt": "Cahaya arsitektural tenang yang melambangkan perencanaan harian di LIFEOS",
+    "rolesImgAlt": "Pratinjau perencana harian LIFEOS yang disesuaikan untuk {{role}}",
+    "calloutImgAlt": "Pengalaman organisasi pribadi multibahasa global di LIFEOS",
+    "aboutEyebrow": "Tentang LIFEOS",
+    "aboutTitle": "Platform manajemen kehidupan pribadi yang cerdas dan tenang untuk menyederhanakan keseharian.",
+    "aboutLead": "LIFEOS adalah platform manajemen kehidupan pribadi yang cerdas, adaptif, dan multibahasa, dirancang untuk pelajar, profesional, wirausahawan, pengelola rumah tangga, pekerja, dan individu dari berbagai latar belakang.",
+    "aboutVisionTitle": "Visi & Misi",
+    "aboutVisionBody": "Membantu setiap orang menata tanggung jawab, mengelola waktu, membangun rutinitas bermakna, dan meraih tujuan pribadi melalui satu platform digital yang mudah diakses.",
+    "aboutGlobalTitle": "Aksesibilitas Global & Disiplin Harian",
+    "aboutGlobalBody": "Menyatukan perencana harian, fitur produktivitas pelajar, pelacakan kebiasaan dan target, perencanaan AI opsional, serta 16 bahasa termasuk dukungan RTL untuk bahasa Urdu dan Arab.",
+    "founderLabel": "Pendiri & Pengembang",
+    "founderTitle": "Muqtasid Khan — Pendiri & Pengembang LIFEOS.",
+    "founderBody": "Dirancang dan dikembangkan oleh Muqtasid Khan untuk menghadirkan pengelolaan hidup yang tenang, tepercaya, dan menjaga privasi lintas budaya dan bahasa.",
+    "footerCopyright": "LIFEOS © 2026. Hak Cipta Dilindungi.",
+    "footerAttribution": "Dirancang & Dikembangkan oleh Muqtasid Khan."
+  },
+  "auth": {
+    "signInTitle": "Masuk ke LIFEOS",
+    "signInSubtitle": "Akses ruang kerja pribadi Anda di berbagai perangkat.",
+    "registerTitle": "Buat akun LIFEOS Anda",
+    "registerSubtitle": "Mulai dengan ruang kerja privat dan adaptif yang disesuaikan dengan rutinitas harian Anda.",
+    "resetTitle": "Atur ulang kata sandi",
+    "resetSubtitle": "Masukkan email akun Anda dan kami akan mengirimkan tautan atur ulang.",
+    "continueWithGoogle": "Lanjutkan dengan Google",
+    "orDivider": "atau lanjutkan dengan email",
+    "emailLabel": "Alamat email",
+    "emailPlaceholder": "anda@contoh.com",
+    "passwordLabel": "Kata sandi",
+    "passwordPlaceholder": "Minimal 8 karakter",
+    "nameLabel": "Nama tampilan",
+    "namePlaceholder": "Bagaimana LIFEOS sebaiknya menyapa Anda?",
+    "signInButton": "Masuk",
+    "registerButton": "Buat akun",
+    "sendResetButton": "Kirim tautan atur ulang",
+    "forgotPassword": "Lupa kata sandi?",
+    "noAccount": "Baru di LIFEOS?",
+    "haveAccount": "Sudah punya akun?",
+    "createAccountLink": "Buat akun",
+    "signInLink": "Masuk",
+    "backToSignIn": "Kembali ke halaman masuk",
+    "resetSent": "Email atur ulang kata sandi telah dikirim. Periksa kotak masuk dan folder spam Anda.",
+    "verifyBannerTitle": "Verifikasi alamat email Anda",
+    "verifyBannerDesc": "Kami telah mengirim tautan verifikasi ke {{email}}. Harap verifikasi untuk mengamankan pemulihan akun.",
+    "resendVerification": "Kirim ulang email verifikasi",
+    "verificationSent": "Email verifikasi terkirim.",
+    "refreshStatus": "Saya sudah memverifikasi",
+    "errors": {
+      "invalidEmail": "Masukkan alamat email yang valid.",
+      "passwordMin": "Kata sandi harus minimal 8 karakter.",
+      "nameRequired": "Masukkan nama Anda.",
+      "wrongCredentials": "Email atau kata sandi salah. Silakan coba lagi.",
+      "emailInUse": "Akun dengan email ini sudah terdaftar. Coba masuk.",
+      "differentProvider": "Email ini terhubung dengan metode masuk lain (seperti Google). Gunakan metode tersebut.",
+      "popupBlocked": "Popup masuk diblokir oleh browser Anda. Mengalihkan Anda...",
+      "popupClosed": "Jendela masuk ditutup sebelum selesai.",
+      "unauthorizedDomain": "Domain pratinjau ini belum diotorisasi di Firebase Authentication > Settings > Authorized domains.",
+      "emailNotEnabled": "Masuk dengan Email/Kata Sandi belum diaktifkan di proyek Firebase ini. Gunakan Masuk dengan Google atau aktifkan di Firebase Console.",
+      "network": "Kesalahan jaringan. Periksa koneksi Anda dan coba lagi.",
+      "generic": "Autentikasi gagal. Silakan coba lagi."
+    }
+  },
+  "onboarding": {
+    "title": "Atur LIFEOS Anda",
+    "stepCounter": "Langkah {{current}} dari {{total}}",
+    "savedProgress": "Progres disimpan otomatis",
+    "steps": {
+      "language": {
+        "title": "Pilih bahasa Anda",
+        "subtitle": "Anda dapat beralih antar semua bahasa yang didukung kapan saja. Arah tata letak langsung diperbarui.",
+        "englishDesc": "Antarmuka kiri-ke-kanan",
+        "urduDesc": "Antarmuka kanan-ke-kiri"
+      },
+      "basics": {
+        "title": "Dasar wilayah & tampilan",
+        "subtitle": "Atur zona waktu, format tanggal, jam, dan mata uang Anda. Tidak ada yang diasumsikan secara sepihak.",
+        "displayName": "Nama panggilan",
+        "country": "Negara / wilayah",
+        "timeZone": "Zona waktu",
+        "dateFormat": "Format tanggal",
+        "weekStart": "Hari pertama minggu",
+        "clock": "Format jam",
+        "currency": "Mata uang utama",
+        "units": "Sistem satuan",
+        "numeralSystem": "Angka",
+        "sunday": "Minggu",
+        "monday": "Senin",
+        "saturday": "Sabtu",
+        "clock12": "12-jam (AM/PM)",
+        "clock24": "24-jam",
+        "metric": "Metrik (km, kg, °C)",
+        "imperial": "Imperial (mi, lb, °F)",
+        "numeralLatn": "Standar (0–9)",
+        "numeralArab": "Arab Timur (۰–۹)"
+      },
+      "roles": {
+        "title": "Apa yang menggambarkan keseharian Anda?",
+        "subtitle": "Pilih sebanyak mungkin peran yang sesuai. Anda dapat mengubahnya nanti tanpa kehilangan data tersimpan.",
+        "educationGroup": "Belajar & Pendidikan",
+        "careerGroup": "Pekerjaan & Mata Pencaharian",
+        "lifeGroup": "Rumah & Kehidupan Sehari-hari",
+        "childNotice": "Catatan tentang anak kecil: Untuk anak di bawah 13 tahun, kami menyarankan membuat Profil Anak terawasi di pengaturan Keluarga setelah onboarding daripada memberi akun mandiri.",
+        "responsibilitiesLabel": "Tanggung jawab tambahan (opsional)",
+        "responsibilitiesHint": "Tambahkan label khusus seperti 'Ketua organisasi' atau 'Merawat orang tua'.",
+        "responsibilityPlaceholder": "Ketik tanggung jawab lalu tekan Tambah"
+      },
+      "focus": {
+        "title": "Area fokus Anda saat ini",
+        "subtitle": "Pilih area yang ingin Anda utamakan terlebih dahulu di LIFEOS."
+      },
+      "modules": {
+        "title": "Modul yang disarankan",
+        "subtitle": "Modul inti tetap aktif. Modul opsional sudah dipilih berdasarkan peran Anda—aktifkan atau nonaktifkan sesuka Anda.",
+        "coreLabel": "Inti",
+        "recommendedLabel": "Disarankan",
+        "wageBanner": "Mode sederhana kerja harian akan diaktifkan dengan tombol besar dan pencatatan kehadiran/penghasilan cepat."
+      },
+      "spiritual": {
+        "title": "Kehidupan spiritual (opsional)",
+        "subtitle": "LIFEOS tidak pernah mengasumsikan keyakinan Anda. Pilih yang sesuai untuk Anda, atau biarkan nonaktif sepenuhnya.",
+        "noneTitle": "Tidak ada / sembunyikan fitur spiritual",
+        "noneDesc": "Nonaktifkan sepenuhnya semua widget, jadwal, dan referensi AI spiritual.",
+        "muslimTitle": "Ibadah Muslim",
+        "muslimDesc": "Jadwal salat terhitung (menggunakan adhan-js), pelacak bacaan Al-Qur'an, dan mode Ramadan opsional.",
+        "otherTitle": "Praktik refleksi pribadi lainnya",
+        "otherDesc": "Rutinitas spiritual atau kesadaran diri khusus serta refleksi rasa syukur harian.",
+        "cityLabel": "Kota atau koordinat manual",
+        "cityPlaceholder": "mis., Jakarta, Surabaya, London",
+        "latLabel": "Lintang",
+        "lngLabel": "Bujur",
+        "asrLabel": "Metode fikih Asar",
+        "asrStandard": "Standar (Syafi'i / Maliki / Hanbali)",
+        "asrHanafi": "Hanafi"
+      },
+      "notifications": {
+        "title": "Pengingat & izin",
+        "subtitle": "Tetap terinformasi dengan tenang tanpa gangguan berlebih. Pengingat browser saat tab tertutup bergantung pada perangkat dan browser Anda.",
+        "inAppLabel": "Pusat notifikasi dalam aplikasi",
+        "inAppDesc": "Selalu tersedia di dalam LIFEOS untuk tugas dan jadwal mendatang.",
+        "browserLabel": "Peringatan browser desktop/seluler",
+        "browserDesc": "Memerlukan izin browser secara eksplisit. Hanya memberi peringatan selama browser/service worker mengizinkan.",
+        "requestPermission": "Aktifkan peringatan browser",
+        "permissionGranted": "Peringatan browser diizinkan",
+        "permissionDenied": "Peringatan browser diblokir di pengaturan browser",
+        "quietHours": "Jam tenang",
+        "quietStart": "Dari",
+        "quietEnd": "Hingga",
+        "locationNote": "Lokasi hanya diminta jika Anda memilih koordinat otomatis untuk waktu salat; pemilihan kota manual berjalan tanpa izin lokasi."
+      },
+      "finish": {
+        "title": "Pusat kendali Anda sudah siap",
+        "subtitle": "Berikut ringkasan pengaturan adaptif Anda. Tidak ada angka palsu yang diisi sebelumnya—Anda mulai dengan bersih.",
+        "selectedRoles": "Peran aktif",
+        "activeModules": "Modul aktif",
+        "localeSummary": "Bahasa & zona waktu",
+        "spiritualSummary": "Modul spiritual",
+        "enterDashboard": "Buka dasbor saya"
+      }
+    }
+  },
+  "roles": {
+    "nursery_preschool": {
+      "label": "PAUD / TK",
+      "desc": "Rutinitas awal dan daftar periksa visual"
+    },
+    "primary_student": {
+      "label": "Siswa SD",
+      "desc": "PR, membaca, dan rutinitas harian"
+    },
+    "middle_student": {
+      "label": "Siswa SMP",
+      "desc": "Mata pelajaran, tugas, dan ujian"
+    },
+    "high_school_student": {
+      "label": "Siswa SMA / SMK / MA",
+      "desc": "Persiapan ujian, jadwal pelajaran, dan ulasan"
+    },
+    "college_student": {
+      "label": "Mahasiswa Diploma / Vokasi",
+      "desc": "Mata kuliah, nilai, dan tenggat waktu"
+    },
+    "university_student": {
+      "label": "Mahasiswa S1 / Pascasarjana",
+      "desc": "Semester, IPK, kuliah, dan organisasi kampus"
+    },
+    "researcher": {
+      "label": "Peneliti / Kandidat Doktor",
+      "desc": "Tonggak tesis, daftar bacaan, dan tenggat waktu"
+    },
+    "teacher": {
+      "label": "Guru / Dosen",
+      "desc": "Kelas, persiapan mengajar, dan jadwal"
+    },
+    "job_holder": {
+      "label": "Karyawan / Pegawai",
+      "desc": "Tugas kantor, rapat, dan target karier"
+    },
+    "freelancer": {
+      "label": "Pekerja Lepas / Independen",
+      "desc": "Tenggat klien, hasil kerja, dan pendapatan"
+    },
+    "business_owner": {
+      "label": "Pemilik Usaha",
+      "desc": "Operasional, target, dan keuangan"
+    },
+    "wage_worker": {
+      "label": "Pekerja Harian / Buruh",
+      "desc": "Catatan kerja bertombol besar, absensi, dan upah"
+    },
+    "homemaker": {
+      "label": "Ibu/Bapak Rumah Tangga",
+      "desc": "Pekerjaan rumah, menu makan, belanja, dan tagihan"
+    },
+    "parent": {
+      "label": "Orang Tua / Pengasuh",
+      "desc": "Kalender keluarga, rutinitas, dan tugas bersama"
+    },
+    "retired": {
+      "label": "Pensiunan / Lansia",
+      "desc": "Teks lebih besar, rutinitas tenang, dan acara keluarga"
+    },
+    "general": {
+      "label": "Pengguna Umum",
+      "desc": "Saya hanya ingin hidup yang tenang dan tertata"
+    }
+  },
+  "focusAreas": {
+    "study": "Belajar & Ujian",
+    "work": "Pekerjaan & Karier",
+    "home": "Rumah & Pekerjaan Rumah",
+    "health": "Kesehatan & Kebiasaan",
+    "faith": "Praktik Spiritual",
+    "finances": "Keuangan Pribadi",
+    "family": "Keluarga & Pengasuhan",
+    "learning": "Membaca & Keterampilan",
+    "creativity": "Proyek Kreatif"
+  },
+  "modules": {
+    "today": {
+      "name": "Ringkasan Hari Ini",
+      "description": "Sekilas harian dan prioritas"
+    },
+    "schedule": {
+      "name": "Jadwal Harian",
+      "description": "Agenda blok waktu untuk hari ini"
+    },
+    "tasks": {
+      "name": "Pengelola Tugas",
+      "description": "Tugas, prioritas, dan tenggat waktu"
+    },
+    "calendar": {
+      "name": "Kalender",
+      "description": "Tampilan hari, minggu, bulan, dan acara berulang"
+    },
+    "goals": {
+      "name": "Tujuan & Tonggak",
+      "description": "Target terukur jangka pendek dan panjang"
+    },
+    "habits": {
+      "name": "Kebiasaan & Rutinitas",
+      "description": "Rentetan fleksibel dengan hari istirahat dan hari tenggang"
+    },
+    "reminders": {
+      "name": "Pengingat",
+      "description": "Peringatan terjadwal dan jam tenang"
+    },
+    "notes": {
+      "name": "Catatan & Jurnal",
+      "description": "Catatan pribadi dan refleksi harian"
+    },
+    "reports": {
+      "name": "Laporan & Wawasan",
+      "description": "Ringkasan kemajuan nyata dan tren"
+    },
+    "notifications": {
+      "name": "Pusat Notifikasi",
+      "description": "Kotak masuk pengingat dalam aplikasi"
+    },
+    "study_core": {
+      "name": "Belajar & Mata Pelajaran",
+      "description": "Mata pelajaran, jadwal, tugas, dan ujian"
+    },
+    "study_higher": {
+      "name": "Pendidikan Tinggi & Riset",
+      "description": "Semester, pelacak IPK, dan tonggak tesis"
+    },
+    "work": {
+      "name": "Kerja & Proyek",
+      "description": "Proyek, rapat, target karier, dan keterampilan"
+    },
+    "home": {
+      "name": "Rumah & Rumah Tangga",
+      "description": "Pekerjaan rumah, daftar belanja, rencana makan, dan tagihan"
+    },
+    "wage": {
+      "name": "Kerja Harian & Upah",
+      "description": "Pelacakan kehadiran dan pembayaran bertombol besar"
+    },
+    "spiritual": {
+      "name": "Kehidupan Spiritual",
+      "description": "Salat opsional, pelacak Al-Qur'an, atau refleksi khusus"
+    },
+    "finance": {
+      "name": "Keuangan Pribadi",
+      "description": "Pemasukan, pengeluaran, anggaran, dan tabungan pribadi"
+    },
+    "family": {
+      "name": "Grup Keluarga",
+      "description": "Daftar rumah tangga bersama dan mode anak terawasi"
+    }
+  },
+  "dashboard": {
+    "greetingMorning": "Selamat pagi, {{name}}",
+    "greetingAfternoon": "Selamat siang, {{name}}",
+    "greetingEvening": "Selamat malam, {{name}}",
+    "customizeLayout": "Atur widget",
+    "doneCustomizing": "Selesai",
+    "quickAddTask": "Tambah tugas cepat",
+    "quickTaskPlaceholder": "Apa yang perlu Anda perhatikan?",
+    "quickTaskAdded": "Tugas ditambahkan",
+    "emptyChecklistTitle": "Mulai dengan prioritas nyata Anda",
+    "emptyChecklistSubtitle": "Ruang kerja Anda bersih—tanpa grafik rekaan atau data contoh palsu. Tambahkan item nyata pertama Anda, atau muat catatan demo berlabel jelas untuk mencoba.",
+    "checkAddTask": "Tambah tugas pertama Anda",
+    "checkReviewModules": "Tinjau modul aktif",
+    "checkLoadDemo": "Muat data demo",
+    "removeDemo": "Hapus semua data demo",
+    "demoLoaded": "Catatan demo dimuat. Cari label 'Data demo'.",
+    "demoRemoved": "{{count}} catatan demo dihapus. Data asli Anda tetap utuh.",
+    "hiddenWidgetsTitle": "Widget tersembunyi",
+    "restoreWidget": "Pulihkan",
+    "dragHandle": "Seret untuk mengubah urutan widget",
+    "wageSimpleModeBanner": "Tampilan Kerja Harian Sederhana aktif"
+  },
+  "widgets": {
+    "today_glance": {
+      "title": "Sekilas hari ini",
+      "description": "Tanggal, peran aktif, dan hitungan nyata",
+      "openTasks": "Tugas terbuka",
+      "completedTasks": "Selesai",
+      "activeHabits": "Kebiasaan",
+      "activeGoals": "Tujuan aktif"
+    },
+    "today_schedule": {
+      "title": "Jadwal hari ini",
+      "description": "Blok waktu dan komitmen terjadwal",
+      "empty": "Belum ada blok waktu terjadwal. Buka Kalender untuk menjadwalkan acara.",
+      "noEvents": "Tidak ada blok terjadwal hari ini."
+    },
+    "priority_tasks": {
+      "title": "Tugas prioritas",
+      "description": "Tugas aktif dengan prioritas tertinggi",
+      "empty": "Belum ada tugas. Tambahkan di atas untuk memulai.",
+      "markDone": "Selesaikan",
+      "reopen": "Buka kembali"
+    },
+    "upcoming_deadlines": {
+      "title": "Tenggat mendatang",
+      "description": "Tugas yang jatuh tempo dalam 7 hari ke depan",
+      "empty": "Tidak ada tenggat waktu mendatang yang tercatat."
+    },
+    "habit_checkins": {
+      "title": "Check-in kebiasaan",
+      "description": "Rentetan fleksibel dan konsistensi 30 hari",
+      "empty": "Belum ada kebiasaan yang diatur.",
+      "consistency": "{{pct}}% selama 30 hari",
+      "checkIn": "Catat",
+      "checkedIn": "Selesai hari ini"
+    },
+    "goal_progress": {
+      "title": "Progres tujuan",
+      "description": "Kemajuan terukur pada tujuan aktif",
+      "empty": "Belum ada tujuan aktif."
+    },
+    "weekly_progress": {
+      "title": "Progres mingguan",
+      "description": "Dihitung dari penyelesaian nyata",
+      "empty": "Belum cukup data. Selesaikan beberapa tugas untuk melihat tren mingguan Anda.",
+      "summary": "{{done}} dari {{total}} tugas selesai"
+    },
+    "ai_plan_day": {
+      "title": "Rencanakan hari saya",
+      "description": "Asisten penjadwalan terstruktur",
+      "availableNote": "Pratinjau dan konfirmasi setiap saran—tidak ada yang berubah tanpa persetujuan Anda.",
+      "notConfiguredNote": "Asisten belum dikonfigurasi di server ini. Semua alat LIFEOS lainnya berjalan normal.",
+      "actionLabel": "Atur privasi AI",
+      "availableLiveNote": "Pratinjau rencana harian tanpa tumpang tindih, pemecahan tugas, dan ulasan mingguan dengan Urungkan penuh.",
+      "openAssistant": "Buka asisten"
+    },
+    "study_focus": {
+      "title": "Belajar & mata kuliah",
+      "description": "Mata pelajaran, tugas, dan ujian",
+      "empty": "Modul Belajar aktif. Buka Belajar untuk mengelola mata pelajaran, jadwal, ujian, dan IPK.",
+      "noItems": "Tidak ada tugas atau ujian tertunda."
+    },
+    "work_focus": {
+      "title": "Kerja & proyek",
+      "description": "Proyek, rapat, dan pencapaian karier",
+      "empty": "Modul Kerja aktif. Buka Kerja untuk mengelola proyek, rapat, dan keterampilan.",
+      "noItems": "Tidak ada proyek aktif atau rapat mendatang."
+    },
+    "home_snapshot": {
+      "title": "Rumah & rumah tangga",
+      "description": "Pekerjaan rumah, belanja, dan rencana makan",
+      "empty": "Modul Rumah aktif. Buka Rumah untuk mengelola pekerjaan rumah, belanja, dan menu makan.",
+      "noItems": "Semua pekerjaan rumah & belanja beres."
+    },
+    "wage_quick_panel": {
+      "title": "Kerja harian & penghasilan",
+      "description": "Catatan kehadiran dan pembayaran bertombol besar",
+      "workedBtn": "Bekerja hari ini",
+      "restBtn": "Hari istirahat",
+      "clientPlaceholder": "Nama pekerjaan atau klien (mis., Pengecatan proyek)",
+      "agreedPlaceholder": "Upah disepakati",
+      "logJob": "Simpan catatan kerja",
+      "totalEarned": "Diterima",
+      "totalPending": "Belum dibayar / tertunda",
+      "markPaid": "Tandai dibayar",
+      "empty": "Belum ada catatan kerja. Ketuk 'Bekerja hari ini' atau tambah catatan di bawah."
+    },
+    "prayer_times": {
+      "title": "Jadwal spiritual",
+      "description": "Waktu salat & refleksi",
+      "empty": "Modul Spiritual ({{mode}}) aktif. Buka Spiritual untuk mengatur lokasi atau mencatat ibadah."
+    },
+    "finance_snapshot": {
+      "title": "Ringkasan keuangan",
+      "description": "Pemasukan, pengeluaran, dan anggaran pribadi",
+      "empty": "Modul Keuangan aktif dan privat untuk akun Anda. Buka Keuangan untuk mencatat transaksi atau anggaran."
+    },
+    "family_snapshot": {
+      "title": "Grup keluarga",
+      "description": "Kalender rumah tangga bersama dan profil anak",
+      "empty": "Modul Keluarga aktif. Buka Keluarga untuk membuat grup keluarga atau Mode Anak."
+    }
+  },
+  "settings": {
+    "title": "Pengaturan",
+    "subtitle": "Sesuaikan peran, modul, bahasa, tampilan, dan privasi Anda kapan saja.",
+    "tabs": {
+      "profile": "Profil & Peran",
+      "modules": "Modul & Tata Letak",
+      "localization": "Bahasa & Wilayah",
+      "appearance": "Tampilan",
+      "privacy": "Privasi & Data",
+      "demo": "Data Demo"
+    },
+    "profile": {
+      "sectionTitle": "Profil & peran aktif",
+      "sectionDesc": "Mengubah peran akan menyesuaikan modul yang disarankan tanpa menghapus data Anda yang ada.",
+      "applyRecommendations": "Terapkan modul yang disarankan untuk peran terbaru"
+    },
+    "modules": {
+      "sectionTitle": "Modul aktif",
+      "sectionDesc": "Modul inti tetap menyala. Aktifkan atau nonaktifkan modul opsional; data modul yang disembunyikan selalu tersimpan aman.",
+      "coreBadge": "Inti (selalu aktif)",
+      "wageModeLabel": "Antarmuka sederhana tombol besar (ramah pekerja harian)",
+      "elderlyModeLabel": "Tata letak sederhana ramah lansia",
+      "widgetVisibility": "Widget dasbor",
+      "widgetVisibilityDesc": "Pilih widget mana yang tampil di pusat kendali Hari Ini Anda."
+    },
+    "appearance": {
+      "themeLabel": "Tema warna",
+      "themeLight": "Terang",
+      "themeDark": "Gelap",
+      "themeSystem": "Ikuti sistem",
+      "textSizeLabel": "Ukuran teks",
+      "textNormal": "Bawaan",
+      "textLarge": "Besar",
+      "textExtraLarge": "Ekstra besar",
+      "celebrationsLabel": "Perayaan pencapaian tujuan",
+      "reducedMotionLabel": "Kurangi gerakan dan animasi"
+    },
+    "privacy": {
+      "title": "Privasi & Tata Kelola Data",
+      "storedTitle": "Apa yang disimpan LIFEOS",
+      "storedDesc": "Profil, pengaturan bahasa-wilayah, peran, modul aktif, serta tugas, tujuan, kebiasaan, atau catatan kerja yang Anda buat disimpan di catatan pengguna pribadi Anda di Cloud Firestore.",
+      "isolationTitle": "Isolasi akun ketat",
+      "isolationDesc": "Aturan keamanan Firestore memastikan hanya akun terautentikasi Anda yang dapat membaca atau menulis catatan pribadi Anda. Data keuangan dan spiritual tidak pernah dibagikan otomatis.",
+      "noBankNotice": "LIFEOS tidak pernah meminta atau menyimpan nomor rekening bank, nomor kartu pembayaran, atau nomor identitas resmi.",
+      "spiritualTitle": "Status modul spiritual",
+      "spiritualDisable": "Nonaktifkan fitur spiritual",
+      "exportComingSoon": "Ekspor arsip JSON lengkap dari data Anda atau hapus akun Anda secara permanen kapan saja.",
+      "exportJsonBtn": "Ekspor cadangan lengkap (JSON)",
+      "exportSuccess": "Cadangan lengkap akun telah diunduh.",
+      "deleteAccountBtn": "Hapus akun secara permanen",
+      "confirmDeleteBtn": "Hapus permanen",
+      "deleteWarning": "Tindakan ini menghapus profil, pengaturan, dan data LIFEOS pribadi Anda. Ketik DELETE di bawah untuk mengonfirmasi.",
+      "typeDeleteLabel": "Ketik DELETE untuk konfirmasi",
+      "aiPrivacyTitle": "Asisten AI & Izin Data",
+      "aiPrivacyDesc": "Pilih kategori mana yang boleh dibagikan ke asisten di server saat Anda meminta rencana. Data keuangan, spiritual, dan jurnal tetap dikecualikan kecuali Anda mengizinkannya.",
+      "aiEnableToggle": "Aktifkan Asisten AI"
+    },
+    "demo": {
+      "title": "Data Demo Evaluasi",
+      "desc": "Muat contoh tugas, tujuan, kebiasaan, dan catatan kerja harian berlabel jelas untuk menjelajahi LIFEOS. Anda dapat menghapus semua catatan demo dalam satu klik tanpa memengaruhi catatan asli Anda."
+    }
+  },
+  "pages": {
+    "modulePlaceholderTitle": "Ruang kerja {{module}}",
+    "modulePlaceholderDesc": "Modul ini aktif di profil Anda dan terhubung ke navigasi. Alur kerja lengkap untuk {{module}} dijadwalkan pada fase implementasi berikutnya.",
+    "backToDashboard": "Kembali ke Hari Ini",
+    "notFoundTitle": "Halaman tidak ditemukan",
+    "notFoundDesc": "Halaman yang Anda minta tidak ada atau telah dipindahkan.",
+    "errorTitle": "Terjadi kesalahan",
+    "errorDesc": "Terjadi kesalahan tak terduga. Data Anda yang tersimpan di Firestore tetap aman.",
+    "reloadPage": "Muat ulang aplikasi"
+  },
+  "countries": {
+    "US": "Amerika Serikat",
+    "GB": "Britania Raya",
+    "CA": "Kanada",
+    "AU": "Australia",
+    "PK": "Pakistan",
+    "IN": "India",
+    "AE": "Uni Emirat Arab",
+    "SA": "Arab Saudi",
+    "DE": "Jerman",
+    "FR": "Prancis",
+    "MY": "Malaysia",
+    "TR": "Turki",
+    "EG": "Mesir",
+    "BD": "Bangladesh",
+    "CN": "Tiongkok",
+    "JP": "Jepang",
+    "KR": "Korea Selatan",
+    "ID": "Indonesia",
+    "ES": "Spanyol",
+    "IT": "Italia",
+    "BR": "Brasil",
+    "RU": "Rusia"
+  },
+  "pwa": {
+    "installApp": "Pasang aplikasi",
+    "updateAvailable": "Versi baru LIFEOS sudah siap.",
+    "updateRefresh": "Muat ulang",
+    "dismiss": "Nanti"
+  },
+  "assistant": {
+    "drawerTitle": "Rencana & Bantuan",
+    "commandPlaceholder": "Cari halaman atau ketik tugas untuk ditambahkan...",
+    "disabledInPrivacy": "Bantuan AI saat ini dijeda di pengaturan Privasi & Data Anda.",
+    "actionLabel": "Tindakan",
+    "actions": {
+      "plan_day": "Rencanakan hari saya",
+      "break_down_task": "Pecah sebuah tugas",
+      "prioritize_tasks": "Prioritaskan tugas terbuka",
+      "weekly_review": "Ringkas minggu ini"
+    },
+    "selectTaskLabel": "Tugas untuk dipecah",
+    "chooseTask": "Pilih tugas terbuka",
+    "promptLabel": "Konteks tambahan (opsional)",
+    "promptPlaceholder": "mis., Fokus persiapan ujian setelah jam 4 sore",
+    "scopeNotice": "Kategori dibagikan: {{categories}}",
+    "generateBtn": "Buat usulan",
+    "generating": "Menyusun...",
+    "undoLastBatch": "Urungkan kumpulan terakhir yang diterapkan",
+    "previewTitle": "Pratinjau perubahan (belum disimpan)",
+    "proposedBlocks": "Saran blok jadwal",
+    "proposedTasks": "Saran tugas",
+    "shiftedNonOverlap": "Digeser agar tidak tumpang tindih",
+    "discardBtn": "Buang",
+    "applySelectedBtn": "Terapkan pilihan",
+    "appliedToast": "Item terpilih diterapkan ke ruang kerja Anda.",
+    "undoneToast": "Kumpulan asisten terakhir diurungkan."
+  },
+  "tasksPage": {
+    "subtitle": "Rencanakan menurut daftar, papan Kanban, atau matriks Eisenhower.",
+    "quickHintPlaceholder": "Tambah cepat (mis., Kumpulkan laporan !urgent today)",
+    "viewList": "Daftar",
+    "viewBoard": "Papan",
+    "viewMatrix": "Matriks",
+    "emptyDesc": "Catat tugas pertama Anda di atas untuk menata hari Anda.",
+    "overdue": "Terlambat",
+    "selectedCount": "{{count}} dipilih",
+    "bulkComplete": "Selesaikan pilihan",
+    "scheduleAction": "Jadwalkan blok",
+    "scheduledToast": "Dijadwalkan pada kalender hari ini.",
+    "editTask": "Ubah tugas",
+    "titleLabel": "Judul",
+    "statusLabel": "Status",
+    "priorityLabel": "Prioritas",
+    "dueDateLabel": "Tenggat waktu",
+    "categoryLabel": "Kategori",
+    "quadrantLabel": "Kuadran",
+    "notesLabel": "Catatan",
+    "subtasksLabel": "Subtugas",
+    "quadrantEmpty": "Tidak ada tugas di kuadran ini.",
+    "filters": {
+      "all": "Semua",
+      "today": "Jatuh tempo hari ini",
+      "upcoming": "Mendatang",
+      "overdue": "Terlambat",
+      "completed": "Selesai"
+    },
+    "statuses": {
+      "todo": "Akan dikerjakan",
+      "in_progress": "Sedang berjalan",
+      "done": "Selesai",
+      "cancelled": "Dibatalkan"
+    },
+    "quadrants": {
+      "do_first": "Kerjakan Dulu (Mendesak & Penting)",
+      "schedule": "Jadwalkan (Penting)",
+      "delegate": "Delegasikan (Mendesak)",
+      "eliminate": "Singkirkan / Nanti"
+    }
+  },
+  "calendarPage": {
+    "todayBtnc": "Hari Ini",
+    "todayBtn": "Hari Ini",
+    "addCalendar": "Tambah kalender",
+    "newEvent": "Acara baru",
+    "editEvent": "Ubah acara",
+    "calendarNameLabel": "Nama kalender",
+    "titleLabel": "Judul acara",
+    "calendarLabel": "Kalender",
+    "dateLabel": "Tanggal",
+    "startTimeLabel": "Mulai",
+    "endTimeLabel": "Selesai",
+    "allDayLabel": "Sepanjang hari",
+    "allDay": "Sepanjang hari",
+    "locationLabel": "Lokasi",
+    "repeatLabel": "Ulangi",
+    "repeatNone": "Tidak berulang",
+    "repeatDaily": "Harian",
+    "repeatWeekly": "Mingguan",
+    "repeatMonthly": "Bulanan",
+    "repeatYearly": "Tahunan",
+    "intervalLabel": "Setiap N",
+    "untilLabel": "Hingga",
+    "conflictWarning": "Catatan: bertumpukan dengan blok jadwal lain pada hari ini.",
+    "emptyTitle": "Tidak ada jadwal pada rentang ini",
+    "emptyDesc": "Tambahkan acara atau jadwalkan tugas yang belum memiliki waktu.",
+    "noEventsDay": "Kosong",
+    "timeBlockPanelTitle": "Blok waktu untuk tugas",
+    "timeBlockPanelDesc": "Ubah tugas terbuka menjadi blok kalender hari ini.",
+    "noUnscheduledTasks": "Tidak ada tugas terbuka tanpa jadwal.",
+    "blockBtn": "Blok 1j",
+    "views": {
+      "day": "Hari",
+      "week": "Minggu",
+      "month": "Bulan",
+      "agenda": "Agenda",
+      "year": "Tahun"
+    }
+  },
+  "notificationsPage": {
+    "subtitle": "Pengingat terjadwal dan jam tenang.",
+    "markAllRead": "Konfirmasi semua",
+    "addReminder": "Tambah pengingat",
+    "reminderTitle": "Judul pengingat",
+    "whenLabel": "Kapan",
+    "kindLabel": "Kategori",
+    "acknowledge": "Tandai terbaca",
+    "emptyTitle": "Belum ada pengingat",
+    "emptyDesc": "Buat pengingat untuk komitmen penting.",
+    "deliveryInfoTitle": "Cara kerja pengingat",
+    "deliveryInfoDesc": "Pengingat dalam aplikasi selalu muncul di LIFEOS di luar jam tenang. Peringatan latar belakang saat tab ditutup bergantung pada izin browser dan dukungan perangkat."
+  },
+  "notesPage": {
+    "subtitle": "Catatan ruang kerja pribadi dan refleksi harian.",
+    "newNote": "Catatan baru",
+    "newJournal": "Entri jurnal baru",
+    "journalLockBtn": "PIN Jurnal",
+    "pinConvenienceNote": "Mengatur kunci kenyamanan tambahan untuk melihat entri jurnal pada akun ini.",
+    "newPinLabel": "PIN baru (4+ digit)",
+    "leaveBlankRemovePin": "Kosongkan untuk menghapus PIN",
+    "pinSaved": "PIN disimpan.",
+    "pinRemoved": "PIN dihapus.",
+    "removePin": "Hapus PIN",
+    "journalLockedTitle": "Jurnal terkunci",
+    "journalLockedDesc": "Masukkan PIN Anda untuk melihat entri jurnal pribadi.",
+    "enterPin": "Masukkan PIN",
+    "enterPinPlaceholder": "Masukkan PIN...",
+    "unlock": "Buka kunci",
+    "unlockBtn": "Buka kunci jurnal",
+    "wrongPin": "PIN salah.",
+    "emptyTitle": "Belum ada catatan atau entri jurnal",
+    "emptyDesc": "Catat sebuah ide atau mulai refleksi harian yang tenang.",
+    "typeLabel": "Jenis",
+    "moodLabel": "Suasana hati",
+    "tagsLabel": "Tag (pisahkan dengan koma)",
+    "contentLabel": "Isi",
+    "pinToggle": "Sematkan di atas",
+    "tabs": {
+      "all": "Semua",
+      "note": "Catatan",
+      "journal": "Jurnal"
+    }
+  },
+  "goalsPage": {
+    "subtitle": "Ukur pencapaian bermakna tanpa tekanan.",
+    "newGoal": "Tujuan baru",
+    "emptyDesc": "Tambahkan tujuan jangka pendek, menengah, atau panjang beserta tonggak opsional.",
+    "horizonLabel": "Jangka waktu",
+    "targetValueLabel": "Nilai target",
+    "unitLabel": "Satuan",
+    "progressLabel": "Progres",
+    "milestonesLabel": "Tonggak pencapaian",
+    "addMilestonePlaceholder": "Tambah tonggak...",
+    "achievedToast": "Tujuan tercapai: {{title}}!"
+  },
+  "habitsPage": {
+    "subtitle": "Konsistensi ramah dengan hari tenggang dan hari istirahat.",
+    "newHabit": "Kebiasaan baru",
+    "emptyDesc": "Buat kebiasaan harian atau mingguan dengan jadwal hari istirahat opsional.",
+    "frequencyLabel": "Frekuensi",
+    "graceDaysLabel": "Hari tenggang / minggu",
+    "graceDaysBadge": "{{count}} tenggang/mgg",
+    "restDaysLabel": "Hari istirahat",
+    "consistencyLabel": "Konsistensi 30 hari",
+    "streakLabel": "Rentetan saat ini",
+    "logRestDay": "Hari istirahat"
+  },
+  "habits": {
+    "supportiveKeepGoing": "Langkah kecil yang konsisten berarti.",
+    "supportiveGraceProtected": "Hari tenggang menjaga momentum Anda tetap aman.",
+    "supportiveRestDay": "Hari istirahat terjadwal.",
+    "supportiveDoneToday": "Selesai untuk hari ini."
+  },
+  "studyPage": {
+    "subtitle": "Semester, mata kuliah, jadwal, ujian, nilai, dan sesi fokus.",
+    "tabs": {
+      "subjects": "Mata Pelajaran",
+      "timetable": "Jadwal Kuliah",
+      "assignments": "Tugas",
+      "exams": "Ujian",
+      "attendance": "Kehadiran",
+      "grades": "Nilai & IPK",
+      "research": "Riset",
+      "timer": "Timer Fokus"
+    },
+    "addSemester": "Tambah semester",
+    "semesterName": "Nama semester",
+    "gpaScaleLabel": "Skala IPK",
+    "addSubject": "Tambah mata kuliah",
+    "semesterLabel": "Semester",
+    "subjectCode": "Kode",
+    "subjectName": "Nama mata kuliah",
+    "creditsLabel": "SKS",
+    "targetAttLabel": "Target kehadiran %",
+    "emptySubjects": "Belum ada mata pelajaran ditambahkan",
+    "emptySubjectsDesc": "Tambahkan kursus atau mata pelajaran pertama Anda di atas.",
+    "dayLabel": "Hari",
+    "roomLabel": "Ruang",
+    "emptyAssignments": "Belum ada tugas.",
+    "addExam": "Tambah ujian",
+    "topicsLabel": "Topik silabus (pisahkan dengan koma)",
+    "logAttendance": "Catat kehadiran kelas",
+    "belowThresholdWarning": "Di bawah target ({{pct}}% < {{target}}%)",
+    "cumulativeGpa": "IPK Kumulatif",
+    "scorePctLabel": "Nilai %",
+    "gpaTrendTitle": "Distribusi nilai",
+    "supervisorLabel": "Pembimbing",
+    "stageLabel": "Tahap",
+    "startTimer": "Mulai fokus",
+    "pauseTimer": "Jeda",
+    "sessionLogged": "Sesi fokus tersimpan."
+  },
+  "workPage": {
+    "subtitle": "Proyek, hasil klien, rapat, dan jam pengembangan keterampilan.",
+    "projectsTitle": "Proyek",
+    "clientTeamLabel": "Klien / Tim",
+    "meetingsTitle": "Rapat",
+    "agendaLabel": "Agenda",
+    "skillsTitle": "Keterampilan & perkembangan",
+    "skillNameLabel": "Nama keterampilan",
+    "targetLevelLabel": "Tingkat target"
+  },
+  "homePage": {
+    "choresTab": "Pekerjaan rumah",
+    "groceriesTab": "Belanja",
+    "mealsTab": "Rencana makan",
+    "billsTab": "Tagihan rumah",
+    "chorePlaceholder": "Pekerjaan rumah tangga...",
+    "assigneePlaceholder": "Ditugaskan kepada",
+    "noChores": "Belum ada pekerjaan rumah berulang yang ditambahkan.",
+    "nextDue": "Berikutnya",
+    "markDone": "Selesai",
+    "choreCompletedNext": "Selesai! Jatuh tempo berikutnya pada {{date}}.",
+    "groceryPlaceholder": "Barang yang dibeli...",
+    "quantityPlaceholder": "Jml",
+    "categoryPlaceholder": "Kategori",
+    "clearChecked": "Hapus item tercentang",
+    "noGroceries": "Daftar belanja kosong.",
+    "mealDate": "Tanggal",
+    "mealType": "Waktu makan",
+    "mealTitle": "Hidangan atau menu",
+    "mealIngredients": "Bahan (pisahkan dengan koma)",
+    "noMeals": "Belum ada makanan direncanakan.",
+    "addIngredientsToGrocery": "Tambahkan bahan ke daftar belanja",
+    "ingredientsAlreadyListed": "Semua bahan yang tercantum sudah ada di daftar belanja Anda.",
+    "ingredientsAddedCount": "Menambahkan {{count}} bahan ke daftar belanja.",
+    "noLinkedBills": "Tidak ada tagihan rumah yang terhubung.",
+    "billsHint": "Tagihan yang ditandai 'Hubungkan ke Rumah' di Keuangan muncul di sini secara otomatis.",
+    "billPaid": "Lunas",
+    "markBillPaid": "Tandai lunas",
+    "freq": {
+      "daily": "Harian",
+      "weekly": "Mingguan",
+      "biweekly": "Dua mingguan",
+      "monthly": "Bulanan"
+    },
+    "meals": {
+      "breakfast": "Sarapan",
+      "lunch": "Makan siang",
+      "dinner": "Makan malam",
+      "snack": "Camilan"
+    }
+  },
+  "wagePage": {
+    "dateLabel": "Tanggal",
+    "workedDaysCount": "Hari bekerja",
+    "filterAll": "Semua catatan",
+    "filterPending": "Upah tertunda",
+    "paidBadge": "Dibayar"
+  },
+  "reportsPage": {
+    "chartView": "Tampilan grafik",
+    "tableView": "Tampilan tabel",
+    "exportCsv": "Ekspor CSV",
+    "print": "Cetak",
+    "summarizeWeek": "Ringkas minggu",
+    "range7d": "7 hari",
+    "range30d": "30 hari",
+    "range90d": "90 hari",
+    "rangeAll": "Semua waktu",
+    "tasksCompleted": "Tugas selesai",
+    "completionRate": "Tingkat penyelesaian",
+    "habitConsistency": "Konsistensi kebiasaan",
+    "studyFocusMinutes": "Fokus belajar (mnt)",
+    "tasksByCategory": "Tugas menurut kategori",
+    "completedCol": "Selesai",
+    "openCol": "Terbuka",
+    "financeSummary": "Ringkasan keuangan",
+    "insightsTitle": "Ringkasan bahasa sederhana",
+    "insightTasks": "Anda menyelesaikan {{done}} dari {{total}} tugas aktif ({{pct}}%).",
+    "insightHabits": "Rata-rata konsistensi kebiasaan 30 hari Anda adalah {{pct}}%.",
+    "insightStudy": "Anda mencatat {{minutes}} menit belajar terfokus.",
+    "insightAttendance": "Kehadiran kelas tercatat sebesar {{pct}}%."
+  },
+  "spiritualPage": {
+    "enableMuslim": "Aktifkan mode Muslim",
+    "enableOther": "Aktifkan praktik khusus",
+    "settingsBtn": "Pengaturan salat & lokasi",
+    "hideModule": "Sembunyikan modul",
+    "deleteAllData": "Hapus data spiritual",
+    "deleteConfirmTitle": "Hapus catatan spiritual secara permanen?",
+    "deleteConfirmBody": "Ini menghapus semua log salat, progres Al-Qur'an, dan praktik khusus Anda dari Firestore. Menyembunyikan akan tetap menjaga data.",
+    "hiddenToast": "Modul spiritual disembunyikan (catatan tersimpan tetap aman).",
+    "deletedToast": "Menghapus {{count}} catatan spiritual.",
+    "locationMethodTitle": "Lokasi & metode perhitungan",
+    "detectLocation": "Gunakan lokasi saat ini",
+    "geoUnsupported": "Geolokasi tidak tersedia di browser ini.",
+    "geoDenied": "Akses lokasi ditolak. Gunakan pilihan kota atau koordinat.",
+    "cityPreset": "Pilihan kota",
+    "choosePreset": "Pilih kota",
+    "calcMethod": "Metode perhitungan",
+    "ramadanModeSetting": "Mode Ramadan",
+    "ramadanAuto": "Otomatis (kalender Hijriah)",
+    "ramadanForceOn": "Selalu tampilkan panel Ramadan",
+    "ramadanForceOff": "Nonaktif",
+    "todayPrayers": "Salat hari ini",
+    "localMosqueDisclaimer": "Dihitung secara lokal dengan adhan — jadwal masjid setempat mungkin sedikit berbeda.",
+    "nextPrayerBanner": "Berikutnya: {{prayer}} dalam {{inTime}}",
+    "needLocationTitle": "Atur kota atau koordinat",
+    "needLocationDesc": "Pilih preset kota atau masukkan koordinat untuk menghitung waktu salat lokal.",
+    "tahajjudOpt": "Melaksanakan Tahajud hari ini",
+    "ramadanTitle": "Mode Ramadan",
+    "suhoorEnd": "Akhir Sahur (Subuh)",
+    "iftarTime": "Berbuka (Magrib)",
+    "fastingLabel": "Status puasa",
+    "taraweehOpt": "Salat Tarawih dikerjakan",
+    "sadaqahToday": "Sedekah hari ini",
+    "quranTracker": "Pelacak bacaan Al-Qur'an",
+    "currentPage": "Halaman saat ini",
+    "totalPages": "Total halaman",
+    "pagesPerDay": "Halaman / hari",
+    "quranProjection": "{{pct}}% terbaca · Perkiraan {{days}} hari lagi dengan kecepatan saat ini.",
+    "prayerConsistencyTitle": "Check-in salat terbaru (harian)",
+    "noLogsYet": "Centang salat Anda di atas untuk melacak konsistensi.",
+    "practicesMuslim": "Penghitung Doa & Zikir",
+    "practicesOther": "Praktik kesadaran & refleksi",
+    "practiceTitlePlaceholder": "Judul praktik...",
+    "practiceNotePlaceholder": "Teks opsional atau catatan refleksi...",
+    "targetCount": "Jumlah target",
+    "noPractices": "Belum ada praktik khusus ditambahkan.",
+    "prayerNames": {
+      "fajr": "Subuh",
+      "sunrise": "Terbit",
+      "dhuhr": "Zuhur",
+      "asr": "Asar",
+      "maghrib": "Magrib",
+      "isha": "Isya",
+      "none": "Tidak ada"
+    },
+    "status": {
+      "none": "Belum dicatat",
+      "on_time": "Tepat waktu",
+      "late": "Terlambat",
+      "missed": "Terlewat",
+      "exempt": "Udzur / bebas"
+    },
+    "fasting": {
+      "none": "Belum dicatat",
+      "fasted": "Berpuasa",
+      "exempt": "Udzur / bebas",
+      "missed": "Tidak puasa"
+    }
+  },
+  "financePage": {
+    "privacyNotice": "Privat untuk akun Anda · Tidak pernah menyimpan nomor rekening bank atau kartu.",
+    "pinLockedTitle": "PIN Keuangan aktif",
+    "setPin": "Atur PIN keuangan",
+    "income": "Pemasukan",
+    "expense": "Pengeluaran",
+    "transfer": "Transfer",
+    "net": "Bersih",
+    "txType": "Jenis",
+    "amount": "Jumlah",
+    "wallet": "Dompet / Label akun",
+    "notePlaceholder": "Catatan opsional...",
+    "expenseBreakdown": "Pengeluaran per kategori",
+    "noTransactions": "Belum ada transaksi tercatat.",
+    "monthLabel": "Bulan",
+    "monthlyLimit": "Anggaran bulanan",
+    "noBudgets": "Belum ada anggaran bulanan diatur.",
+    "savingPlaceholder": "Tujuan (mis., Dana darurat)",
+    "targetAmount": "Jumlah target",
+    "noSavings": "Belum ada target tabungan.",
+    "billTitlePlaceholder": "Tagihan (mis., Listrik)",
+    "linkBillHome": "Tampilkan di modul Rumah & Rumah Tangga",
+    "noBills": "Belum ada tagihan berulang.",
+    "netWorthLabel": "Kekayaan bersih",
+    "assetKind": "Aset",
+    "liabilityKind": "Kewajiban",
+    "assetPlaceholder": "Judul (mis., Tabungan, Pinjaman)",
+    "tabs": {
+      "ledger": "Buku Kas",
+      "budgets": "Anggaran",
+      "savings": "Tabungan",
+      "bills": "Tagihan",
+      "networth": "Kekayaan"
+    }
+  },
+  "familyPage": {
+    "createFamilyTitle": "Buat grup keluarga",
+    "familyNamePlaceholder": "Nama grup keluarga",
+    "joinFamilyTitle": "Gabung dengan kode undangan",
+    "familyIdPlaceholder": "ID Keluarga",
+    "inviteCodePlaceholder": "Kode undangan",
+    "joinBtn": "Gabung",
+    "joinedToast": "Bergabung ke grup keluarga!",
+    "noFamilyYet": "Buat grup keluarga atau masukkan kode undangan di atas.",
+    "membersTitle": "Anggota",
+    "inviteTitle": "Undang anggota",
+    "generateInvite": "Buat undangan sekali pakai",
+    "inviteReadyToast": "Kode undangan dibuat (berlaku 72 jam).",
+    "sharedBoardTitle": "Pekerjaan, belanja, menu makan & acara bersama",
+    "childrenTitle": "Profil Anak Terawasi",
+    "childPrivacyNote": "Tampilan sesuai usia hanya dengan nama depan/panggilan & kelompok usia. Asisten AI dinonaktifkan.",
+    "addChildProfile": "Tambah profil anak",
+    "noChildren": "Belum ada profil anak yang diatur.",
+    "ageBandLabel": "Kelompok usia",
+    "manageChild": "Kelola rutinitas",
+    "launchChildMode": "Mode Anak",
+    "childFirstName": "Nama depan atau panggilan",
+    "childExitPinLabel": "PIN keluar wali (opsional)",
+    "screenTimeLabel": "Catatan jadwal waktu layar",
+    "guardianConsentCheckbox": "Sebagai orang tua/wali, saya menyetujui pembuatan profil anak terawasi ini.",
+    "addRoutineTask": "Tambah tugas rutinitas harian",
+    "addRewardItem": "Tambah hadiah bintang",
+    "childHello": "Hai, {{name}}!",
+    "childSafeBadge": "Mode Anak Terawasi",
+    "starsLabel": "bintang",
+    "exitChildMode": "Keluar dari Mode Anak",
+    "childRoutinesTitle": "Rutinitas hari ini",
+    "noChildTasks": "Minta orang tua/wali untuk menambahkan rutinitas harian yang seru.",
+    "earnedStars": "Kerja bagus! Mendapat +{{stars}} bintang.",
+    "readingLogTitle": "Catatan membaca",
+    "bookPlaceholder": "Judul buku...",
+    "rewardsTitle": "Hadiah bintang",
+    "noRewards": "Belum ada hadiah yang diatur.",
+    "requestReward": "Minta",
+    "guardianPinPrompt": "Masukkan PIN wali untuk keluar"
+  },
+  "languageSelector": {
+    "label": "Bahasa",
+    "searchPlaceholder": "Cari bahasa...",
+    "browserSuggested": "Bahasa browser",
+    "suggestedNote": "Preferensi browser terdeteksi: {{language}}",
+    "useSuggested": "Gunakan saran",
+    "rtlBadge": "RTL"
+  },
+  "extraUi": {
+    "primaryNavLabel": "Navigasi utama",
+    "mobileNavLabel": "Navigasi seluler",
+    "shortcutSearchHint": "Ctrl/Cmd + K",
+    "personalLabel": "Pribadi",
+    "internalLabel": "Internal",
+    "independentLabel": "Independen",
+    "selectTaskLabel": "Pilih {{title}}",
+    "studySubjectMeta": "{{credits}} SKS · Min. {{target}}% kehadiran",
+    "readinessPct": "{{pct}}% siap",
+    "attendanceSessionsMeta": "{{attended}} / {{total}} sesi (Target {{target}}%)",
+    "recordedAssessmentsCount": "{{count}} penilaian tercatat",
+    "gradeEntryMeta": "{{score}}% ({{letter}}) · {{points}} poin · {{credits}} SKS",
+    "spiritualModes": {
+      "none": "Nonaktif",
+      "muslim": "Ibadah Muslim",
+      "other": "Praktik pribadi"
+    },
+    "aiCategories": {
+      "tasks": "Tugas",
+      "calendar": "Kalender",
+      "goals": "Tujuan",
+      "habits": "Kebiasaan",
+      "study": "Belajar",
+      "spiritual": "Spiritual",
+      "finance": "Keuangan",
+      "journal": "Jurnal"
+    },
+    "priorities": {
+      "urgent": "Mendesak",
+      "high": "Tinggi",
+      "normal": "Normal",
+      "low": "Rendah"
+    },
+    "horizons": {
+      "short": "Jangka pendek",
+      "medium": "Jangka menengah",
+      "long": "Jangka panjang"
+    },
+    "habitTypes": {
+      "yes_no": "Ya / Tidak",
+      "count": "Hitungan",
+      "duration": "Durasi"
+    },
+    "billFreq": {
+      "once": "Sekali",
+      "monthly": "Bulanan",
+      "yearly": "Tahunan"
+    },
+    "spiritualPracticeKinds": {
+      "dhikr": "Zikir",
+      "dua": "Doa",
+      "reflection": "Refleksi"
+    },
+    "familyRoles": {
+      "owner": "Pemilik",
+      "guardian": "Wali",
+      "adult": "Anggota dewasa",
+      "teen": "Anggota remaja"
+    },
+    "sharedKinds": {
+      "chore": "Pekerjaan rumah",
+      "grocery": "Belanja",
+      "meal": "Makanan",
+      "event": "Acara"
+    },
+    "assignmentStatuses": {
+      "todo": "Akan dikerjakan",
+      "in_progress": "Sedang berjalan",
+      "submitted": "Dikumpulkan",
+      "graded": "Dinilai"
+    },
+    "attendanceStatuses": {
+      "present": "Hadir",
+      "absent": "Tidak hadir",
+      "late": "Terlambat",
+      "cancelled": "Dibatalkan"
+    },
+    "researchStages": {
+      "proposal": "Proposal",
+      "literature": "Tinjauan pustaka",
+      "methodology": "Metodologi",
+      "writing": "Penulisan",
+      "defense": "Sidang",
+      "published": "Dipublikasikan"
+    },
+    "workStatuses": {
+      "active": "Aktif",
+      "on_hold": "Ditunda",
+      "completed": "Selesai"
+    },
+    "placeholders": {
+      "mood": "Tenang, fokus",
+      "tags": "refleksi, belajar",
+      "goalUnit": "buku, km",
+      "habitUnit": "halaman, menit",
+      "semesterName": "Ganjil 2026",
+      "subjectCode": "IF-201",
+      "room": "B-12",
+      "examTitle": "Ujian Tengah Semester",
+      "examTopics": "Pohon, Graf, Pemrograman Dinamis",
+      "gradeTitle": "Nilai Akhir",
+      "mealTitle": "mis., Sayur sop & nasi hangat",
+      "mealIngredients": "Wortel, kentang, bawang putih, kaldu",
+      "pinDigits": "4+ digit",
+      "screenTime": "mis., 16:00 - 17:00 setelah PR",
+      "childTask": "mis., Gosok gigi & rapikan meja",
+      "childReward": "mis., Pilih film keluarga akhir pekan"
+    }
+  },
+  "seo": {
+    "homeTitle": "LIFEOS – Hidup Anda, Terorganisir | Platform Manajemen Kehidupan Pribadi",
+    "homeDescription": "Temukan LIFEOS, platform manajemen kehidupan pribadi yang cerdas karya Muqtasid Khan. Kelola tugas harian, studi, tujuan, dan rutinitas dalam satu ruang multibahasa.",
+    "privacyTitle": "Privasi & Tata Kelola Data | LIFEOS",
+    "privacyDescription": "Pelajari bagaimana LIFEOS melindungi tugas, jadwal, dan catatan pribadi Anda melalui isolasi akun dan standar privasi yang ketat.",
+    "appTitle": "Ruang Kerja | LIFEOS"
+  },
+  "lio": {
+    "name": "LIO",
+    "fullName": "Operator Cerdas LifeOS",
+    "openButton": "Buka asisten LIO",
+    "welcomeSignedIn": "Halo! Saya LIO, Operator Cerdas LifeOS Anda.",
+    "welcomeGuest": "Halo! Saya LIO, pendamping LifeOS Anda.",
+    "welcomeHint": "Tanyakan apa saja tentang fitur, alur kerja, atau pengaturan LifeOS.",
+    "signInCta": "Masuk untuk mengobrol dengan LIO",
+    "signInRequiredReply": "Silakan masuk ke akun LIFEOS Anda untuk memulai obrolan suara atau AI langsung bersama saya.",
+    "contextLabel": "Melihat: {{page}}",
+    "openRoute": "Buka {{route}}",
+    "inputPlaceholder": "Tanya LIO apa saja tentang LifeOS...",
+    "status": {
+      "online": "Online",
+      "listening": "Mendengarkan",
+      "thinking": "Berpikir",
+      "speaking": "Berbicara",
+      "offline": "Offline"
+    },
+    "controls": {
+      "voiceMode": "Suara",
+      "textMode": "Teks",
+      "switchToText": "Pindah ke mode teks",
+      "switchToVoice": "Pindah ke mode suara",
+      "mute": "Bisukan suara",
+      "unmute": "Aktifkan suara",
+      "newChat": "Obrolan baru",
+      "close": "Tutup LIO",
+      "voiceLanguage": "Bahasa suara",
+      "stopSpeaking": "Hentikan",
+      "startListening": "Bicara lewat mikrofon",
+      "stopListening": "Berhenti mendengarkan",
+      "stopResponse": "Hentikan respons",
+      "send": "Kirim pesan"
+    },
+    "voiceLang": {
+      "auto": "Otomatis",
+      "en": "EN",
+      "ur": "UR"
+    },
+    "prompts": {
+      "thisPage": "Apa yang bisa saya lakukan di halaman ini?",
+      "organizeDay": "Bagaimana mengatur tugas dan kebiasaan?",
+      "settings": "Di mana saya ubah bahasa atau tema?",
+      "whatIsLifeos": "Apa saja yang bisa diatur LIFEOS?",
+      "howToStart": "Bagaimana cara memulai LIFEOS?"
+    },
+    "routes": {
+      "home": "Beranda",
+      "privacy": "Privasi & Data",
+      "signIn": "Masuk",
+      "register": "Buat akun",
+      "onboarding": "Pengaturan awal"
+    },
+    "errors": {
+      "offline": "Anda tampaknya sedang offline. Sambungkan internet untuk berbicara dengan LIO.",
+      "unavailable": "Layanan AI LIO belum dikonfigurasi di server ini.",
+      "rateLimited": "Terlalu banyak pesan dalam waktu singkat. Tunggu sebentar sebelum bertanya lagi.",
+      "failed": "Tidak dapat menyelesaikan respons saat ini. Silakan coba lagi."
+    },
+    "micErrors": {
+      "unsupported": "Input suara tidak didukung di browser ini. Anda tetap dapat mengetik di bawah.",
+      "permission_denied": "Akses mikrofon ditolak. Izinkan di pengaturan browser atau ketik di bawah.",
+      "no_microphone": "Mikrofon tidak terdeteksi di perangkat ini. Anda dapat mengetik di bawah.",
+      "no_speech": "Tidak ada suara terdengar. Ketuk mikrofon untuk mencoba lagi atau ketik di bawah.",
+      "network": "Terjadi masalah jaringan saat mengenali suara. Coba lagi atau ketik di bawah.",
+      "failed": "Mikrofon tidak dapat dijalankan. Silakan ketik pesan Anda di bawah."
+    }
+  }
+}

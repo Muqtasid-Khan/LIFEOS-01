@@ -1,0 +1,6 @@
+{
+  "name": "LIFEOS",
+  "description": "Your Life, Organized. An intelligent, adaptive and multilingual personal life-management platform designed and developed by Muqtasid Khan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

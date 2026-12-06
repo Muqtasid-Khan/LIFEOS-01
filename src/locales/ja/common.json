@@ -1,0 +1,1264 @@
+{
+  "brand": {
+    "name": "LIFEOS",
+    "tagline": "あなたの毎日を、穏やかに整える。"
+  },
+  "common": {
+    "loading": "読み込み中...",
+    "save": "保存",
+    "saving": "保存中...",
+    "saved": "変更を保存しました",
+    "cancel": "キャンセル",
+    "close": "閉じる",
+    "back": "戻る",
+    "next": "次へ",
+    "skip": "今はスキップ",
+    "finish": "設定を完了",
+    "edit": "編集",
+    "delete": "削除",
+    "undo": "元に戻す",
+    "add": "追加",
+    "search": "検索",
+    "retry": "再試行",
+    "signOut": "ログアウト",
+    "learnMore": "詳しく見る",
+    "comingSoon": "今後のフェーズ",
+    "demoBadge": "デモデータ",
+    "offlineBanner": "オフラインです。再接続すると変更が同期されます。",
+    "syncing": "同期中...",
+    "online": "同期済み",
+    "moveUp": "上へ移動",
+    "moveDown": "下へ移動",
+    "hide": "非表示",
+    "show": "表示",
+    "reset": "リセット",
+    "enabled": "有効",
+    "disabled": "無効",
+    "optional": "任意",
+    "required": "必須"
+  },
+  "nav": {
+    "overview": "今日",
+    "tasks": "タスク",
+    "calendar": "カレンダー",
+    "goals": "目標",
+    "habits": "習慣",
+    "notes": "ノート",
+    "reports": "レポート",
+    "study": "学習",
+    "work": "仕事",
+    "home": "家庭",
+    "wage": "日払い作業",
+    "spiritual": "スピリチュアル",
+    "finance": "家計・収支",
+    "family": "家族",
+    "settings": "設定",
+    "privacy": "プライバシー",
+    "more": "その他",
+    "openMenu": "ナビゲーションメニューを開く",
+    "collapseSidebar": "サイドバーを切り替え",
+    "skipToContent": "メインコンテンツへスキップ"
+  },
+  "landing": {
+    "topFeatures": "機能",
+    "topRoles": "対象ユーザー",
+    "topPrivacy": "プライバシー",
+    "topSignIn": "ログイン",
+    "heroHeadline": "毎日の暮らしのための、落ち着いたコマンドセンター。",
+    "heroSubheadline": "LIFEOSは、学習、仕事、家事、日払い作業、家族のケアなど、あなたの実際の役割に合わせて煩雑さやプレッシャーなく適応します。",
+    "heroPrimaryCta": "はじめる",
+    "heroSecondaryCta": "プライバシー方針を見る",
+    "pillarsTitle": "窮屈なテンプレートではなく、実際の暮らしに寄り添う設計",
+    "pillar1Title": "01. 役割に応じた適応",
+    "pillar1Desc": "学生の時間割、仕事プロジェクト、家事ルーティン、シンプルな日払い記録を1つのワークスペースにまとめ、データを失うことなくいつでも切り替えられます。",
+    "pillar2Title": "02. 誠実でやさしい設計",
+    "pillar2Desc": "すべての数値はあなたの実際の記録から算出されます。休息日や猶予日により、罪悪感なく継続を守れます。",
+    "pillar3Title": "03. 設計段階からのプライバシー",
+    "pillar3Desc": "あなたの記録は厳格なデータベースルールによりアカウント単位で分離されます。信仰・家計モジュールは有効にするまで完全にオフです。",
+    "rolesSectionTitle": "人生のあらゆるステージに対応",
+    "rolesSectionSubtitle": "初期設定で「大学生 + フリーランス + 保護者」のように複数の役割を選ぶと、LIFEOSが必要なツールを自動で組み合わせます。",
+    "privacyCalloutTitle": "初日から明確な境界線",
+    "privacyCalloutBody": "広告なし、第三者トラッカーなし、銀行口座番号の保存なし。いつでもデータのエクスポートや削除ができます。",
+    "footerCopy": "LIFEOS — ユニバーサル・パーソナル・オペレーティングシステム。",
+    "topAbout": "LIFEOS について",
+    "heroImgAlt": "フォレストグリーンとウォームアイボリーの落ち着いたデザインの LIFEOS ワークスペース",
+    "pillarsImgAlt": "LIFEOS における静かな集中と日々の計画を象徴する建築的な光",
+    "rolesImgAlt": "{{role}} に合わせて調整された LIFEOS デイリープランナーのプレビュー",
+    "calloutImgAlt": "多言語で世界中に開かれた LIFEOS のパーソナル管理体験",
+    "aboutEyebrow": "LIFEOS について",
+    "aboutTitle": "日々の暮らしをシンプルに整える、インテリジェントなライフ管理プラットフォーム。",
+    "aboutLead": "LIFEOS は、学生、社会人、起業家、主婦・主夫、働く人々など、あらゆる立場の人々のために設計されたインテリジェントで多言語対応のパーソナルライフ管理プラットフォームです。",
+    "aboutVisionTitle": "ビジョンと使命",
+    "aboutVisionBody": "誰もが使いやすいひとつのデジタルプラットフォームを通じて、日々の責任を整理し、時間を管理し、意義ある習慣を育み、目標を達成できるよう支援します。",
+    "aboutGlobalTitle": "グローバルなアクセシビリティと日々の規律",
+    "aboutGlobalBody": "デイリープランナー、学習管理ツール、習慣・目標トラッキング、AIによる日次計画支援、さらにウルドゥー語・アラビア語のRTLを含む16言語に標準対応しています。",
+    "founderLabel": "創設者・開発者",
+    "founderTitle": "Muqtasid Khan — LIFEOS 創設者・開発者。",
+    "founderBody": "異なる文化や言語を超えて、穏やかで信頼できる日常の整理体験を届けるために Muqtasid Khan が設計・開発しました。",
+    "footerCopyright": "LIFEOS © 2026. All Rights Reserved.",
+    "footerAttribution": "Designed & Developed by Muqtasid Khan."
+  },
+  "auth": {
+    "signInTitle": "LIFEOS にログイン",
+    "signInSubtitle": "どのデバイスからでも自分のワークスペースにアクセスできます。",
+    "registerTitle": "LIFEOS アカウントを作成",
+    "registerSubtitle": "日々のルーティンに合わせた、プライベートで適応型のワークスペースを始めましょう。",
+    "resetTitle": "パスワードを再設定",
+    "resetSubtitle": "登録済みのメールアドレスを入力すると再設定リンクを送信します。",
+    "continueWithGoogle": "Google で続行",
+    "orDivider": "またはメールで続行",
+    "emailLabel": "メールアドレス",
+    "emailPlaceholder": "you@example.com",
+    "passwordLabel": "パスワード",
+    "passwordPlaceholder": "8文字以上",
+    "nameLabel": "表示名",
+    "namePlaceholder": "LIFEOSでのお呼び方は？",
+    "signInButton": "ログイン",
+    "registerButton": "アカウント作成",
+    "sendResetButton": "再設定リンクを送信",
+    "forgotPassword": "パスワードをお忘れですか？",
+    "noAccount": "LIFEOS は初めてですか？",
+    "haveAccount": "すでにアカウントをお持ちですか？",
+    "createAccountLink": "アカウント作成",
+    "signInLink": "ログイン",
+    "backToSignIn": "ログイン画面に戻る",
+    "resetSent": "パスワード再設定メールを送信しました。受信トレイと迷惑メールフォルダをご確認ください。",
+    "verifyBannerTitle": "メールアドレスを確認してください",
+    "verifyBannerDesc": "{{email}} 宛に確認リンクを送信しました。アカウント復旧を安全にするため確認を完了してください。",
+    "resendVerification": "確認メールを再送信",
+    "verificationSent": "確認メールを送信しました。",
+    "refreshStatus": "確認済みです",
+    "errors": {
+      "invalidEmail": "有効なメールアドレスを入力してください。",
+      "passwordMin": "パスワードは8文字以上で入力してください。",
+      "nameRequired": "お名前を入力してください。",
+      "wrongCredentials": "メールアドレスまたはパスワードが正しくありません。",
+      "emailInUse": "このメールアドレスは既に登録されています。ログインをお試しください。",
+      "differentProvider": "このメールアドレスは別のログイン方法（Googleなど）に紐づいています。そちらの方法をご利用ください。",
+      "popupBlocked": "ログインポップアップがブラウザにブロックされました。リダイレクトしています...",
+      "popupClosed": "完了前にログインウィンドウが閉じられました。",
+      "unauthorizedDomain": "このプレビュードメインは Firebase Authentication > Settings > Authorized domains で許可されていません。",
+      "emailNotEnabled": "このFirebaseプロジェクトではメール/パスワード認証がまだ有効になっていません。Googleログインを使うか、Firebaseコンソールで有効にしてください。",
+      "network": "ネットワークエラーが発生しました。接続をご確認のうえ再試行してください。",
+      "generic": "認証に失敗しました。もう一度お試しください。"
+    }
+  },
+  "onboarding": {
+    "title": "LIFEOS の初期設定",
+    "stepCounter": "ステップ {{current}} / {{total}}",
+    "savedProgress": "進行状況は自動保存されます",
+    "steps": {
+      "language": {
+        "title": "言語を選択",
+        "subtitle": "対応しているすべての言語にいつでも切り替えられます。文字方向も即座に更新されます。",
+        "englishDesc": "左から右へのインターフェース",
+        "urduDesc": "右から左へのインターフェース"
+      },
+      "basics": {
+        "title": "地域と表示の基本設定",
+        "subtitle": "タイムゾーン、日付形式、時刻表示、通貨を設定します。勝手に推測されることはありません。",
+        "displayName": "呼び名",
+        "country": "国 / 地域",
+        "timeZone": "タイムゾーン",
+        "dateFormat": "日付形式",
+        "weekStart": "週の開始曜日",
+        "clock": "時刻形式",
+        "currency": "主な通貨",
+        "units": "単位系",
+        "numeralSystem": "数字表記",
+        "sunday": "日曜日",
+        "monday": "月曜日",
+        "saturday": "土曜日",
+        "clock12": "12時間制 (AM/PM)",
+        "clock24": "24時間制",
+        "metric": "メートル法 (km, kg, °C)",
+        "imperial": "ヤード・ポンド法 (mi, lb, °F)",
+        "numeralLatn": "標準数字 (0–9)",
+        "numeralArab": "東アラビア数字 (۰–۹)"
+      },
+      "roles": {
+        "title": "日々の生活に当てはまる役割は？",
+        "subtitle": "当てはまるものをいくつでも選択できます。保存済みデータを失わずに後から変更できます。",
+        "educationGroup": "学習・教育",
+        "careerGroup": "仕事・生計",
+        "lifeGroup": "家庭・日常",
+        "childNotice": "年少のお子さまについて：13歳未満のお子さまには、独立したアカウントではなく、設定完了後に家族設定から管理対象の子どもプロフィールを作成することをおすすめします。",
+        "responsibilitiesLabel": "その他の役割（任意）",
+        "responsibilitiesHint": "「サークルの代表」「親の介護」などのカスタムタグを追加できます。",
+        "responsibilityPlaceholder": "役割を入力して追加を押してください"
+      },
+      "focus": {
+        "title": "現在の注力分野",
+        "subtitle": "LIFEOSで最初に重視したい分野を選んでください。"
+      },
+      "modules": {
+        "title": "おすすめモジュール",
+        "subtitle": "基本モジュールは常に有効です。オプションモジュールは選択した役割に応じて事前選択されており、自由にオン・オフできます。",
+        "coreLabel": "基本",
+        "recommendedLabel": "おすすめ",
+        "wageBanner": "日払い簡易モードが有効になり、大きなボタンと素早い出勤・収入入力が使えます。"
+      },
+      "spiritual": {
+        "title": "信仰・内省の生活（任意）",
+        "subtitle": "LIFEOSが信仰を仮定することはありません。ご自身に合うものを選ぶか、完全にオフにしてください。",
+        "noneTitle": "なし / スピリチュアル機能を非表示",
+        "noneDesc": "関連ウィジェット、スケジュール、AI参照をすべて完全にオフにします。",
+        "muslimTitle": "イスラム教の実践",
+        "muslimDesc": "計算された礼拝時刻（adhan-js使用）、クルアーン記録、任意のラマダンモード。",
+        "otherTitle": "その他の個人的な内省習慣",
+        "otherDesc": "独自のスピリチュアル・マインドフルネス習慣や日々の感謝の振り返り。",
+        "cityLabel": "都市または手動の緯度・経度",
+        "cityPlaceholder": "例：東京、大阪、ロンドン",
+        "latLabel": "緯度",
+        "lngLabel": "経度",
+        "asrLabel": "アスルの計算法",
+        "asrStandard": "標準（シャフィイー / マーリク / ハンバル）",
+        "asrHanafi": "ハナフィー学派"
+      },
+      "notifications": {
+        "title": "リマインダーと権限",
+        "subtitle": "通知疲れなく優しくお知らせします。タブを閉じた状態での通知は端末とブラウザに依存します。",
+        "inAppLabel": "アプリ内通知センター",
+        "inAppDesc": "予定されたタスクやスケジュールをLIFEOS内で常に確認できます。",
+        "browserLabel": "デスクトップ / モバイルブラウザ通知",
+        "browserDesc": "ブラウザの明示的な許可が必要です。ブラウザ/Service Workerが許可している間のみ通知されます。",
+        "requestPermission": "ブラウザ通知を有効にする",
+        "permissionGranted": "ブラウザ通知が許可されています",
+        "permissionDenied": "ブラウザ設定で通知がブロックされています",
+        "quietHours": "おやすみ時間（通知停止）",
+        "quietStart": "開始",
+        "quietEnd": "終了",
+        "locationNote": "位置情報は礼拝時刻で自動座標を選んだ場合のみ要求されます。都市の手動選択は権限不要です。"
+      },
+      "finish": {
+        "title": "コマンドセンターの準備が整いました",
+        "subtitle": "適応設定の概要です。架空の数値は一切入っておらず、クリーンな状態から始められます。",
+        "selectedRoles": "有効な役割",
+        "activeModules": "有効なモジュール",
+        "localeSummary": "言語・タイムゾーン",
+        "spiritualSummary": "スピリチュアルモジュール",
+        "enterDashboard": "ダッシュボードを開く"
+      }
+    }
+  },
+  "roles": {
+    "nursery_preschool": {
+      "label": "幼稚園 / 保育園",
+      "desc": "初期の生活習慣と視覚的チェックリスト"
+    },
+    "primary_student": {
+      "label": "小学生",
+      "desc": "宿題、読書、毎日のルーティン"
+    },
+    "middle_student": {
+      "label": "中学生",
+      "desc": "教科、課題、テスト"
+    },
+    "high_school_student": {
+      "label": "高校生",
+      "desc": "受験対策、時間割、復習"
+    },
+    "college_student": {
+      "label": "専門学校・短大生",
+      "desc": "履修科目、成績、提出期限"
+    },
+    "university_student": {
+      "label": "大学生 / 大学院生",
+      "desc": "学期、GPA、講義、サークル活動"
+    },
+    "researcher": {
+      "label": "研究者 / 博士課程",
+      "desc": "論文マイルストーン、文献リスト、締切"
+    },
+    "teacher": {
+      "label": "教員 / 講師",
+      "desc": "授業、教材準備、スケジュール"
+    },
+    "job_holder": {
+      "label": "会社員 / 勤務者",
+      "desc": "業務タスク、会議、キャリア目標"
+    },
+    "freelancer": {
+      "label": "フリーランス / 個人事業",
+      "desc": "クライアント締切、成果物、収入"
+    },
+    "business_owner": {
+      "label": "経営者 / 自営業",
+      "desc": "業務運営、目標、財務管理"
+    },
+    "wage_worker": {
+      "label": "現場作業 / 日払い労働者",
+      "desc": "大きなボタンでの作業記録、出勤、給与管理"
+    },
+    "homemaker": {
+      "label": "主婦・主夫 / 家事担当",
+      "desc": "家事、食事、買い物、光熱費"
+    },
+    "parent": {
+      "label": "保護者 / 介護者",
+      "desc": "家族カレンダー、習慣、共有タスク"
+    },
+    "retired": {
+      "label": "退職者 / シニア",
+      "desc": "大きめの文字、穏やかな日課、家族行事"
+    },
+    "general": {
+      "label": "一般ユーザー",
+      "desc": "穏やかで整った毎日を送りたい"
+    }
+  },
+  "focusAreas": {
+    "study": "学習・試験",
+    "work": "仕事・キャリア",
+    "home": "家庭・家事",
+    "health": "健康・習慣",
+    "faith": "信仰・内省",
+    "finances": "個人の家計",
+    "family": "家族・ケア",
+    "learning": "読書・スキル",
+    "creativity": "創作プロジェクト"
+  },
+  "modules": {
+    "today": {
+      "name": "今日の概要",
+      "description": "今日の全体像と優先事項"
+    },
+    "schedule": {
+      "name": "今日のスケジュール",
+      "description": "時間ブロックによる本日の予定"
+    },
+    "tasks": {
+      "name": "タスク管理",
+      "description": "タスク、優先度、締切"
+    },
+    "calendar": {
+      "name": "カレンダー",
+      "description": "日・週・月表示と繰り返し予定"
+    },
+    "goals": {
+      "name": "目標・マイルストーン",
+      "description": "短期・長期の測定可能な目標"
+    },
+    "habits": {
+      "name": "習慣・ルーティン",
+      "description": "休息日と猶予日を備えたやさしい継続記録"
+    },
+    "reminders": {
+      "name": "リマインダー",
+      "description": "予定通知とおやすみ時間"
+    },
+    "notes": {
+      "name": "ノート・日記",
+      "description": "プライベートなメモと日々の振り返り"
+    },
+    "reports": {
+      "name": "レポート・分析",
+      "description": "実績に基づく進捗サマリーと傾向"
+    },
+    "notifications": {
+      "name": "通知センター",
+      "description": "リマインダー用のアプリ内受信箱"
+    },
+    "study_core": {
+      "name": "学習・履修科目",
+      "description": "科目、時間割、課題、試験"
+    },
+    "study_higher": {
+      "name": "高等教育・研究",
+      "description": "学期、GPA管理、論文マイルストーン"
+    },
+    "work": {
+      "name": "仕事・プロジェクト",
+      "description": "プロジェクト、会議、キャリア目標、スキル"
+    },
+    "home": {
+      "name": "家庭・暮らし",
+      "description": "家事、買い物リスト、献立、請求書"
+    },
+    "wage": {
+      "name": "日々の作業・日給",
+      "description": "大きなボタンでの出勤・支払い記録"
+    },
+    "spiritual": {
+      "name": "スピリチュアル",
+      "description": "任意の礼拝、クルアーン記録、個人的な内省"
+    },
+    "finance": {
+      "name": "家計・資産",
+      "description": "プライベートな収支、予算、貯蓄"
+    },
+    "family": {
+      "name": "家族グループ",
+      "description": "家族の共有事項と管理対象の子どもモード"
+    }
+  },
+  "dashboard": {
+    "greetingMorning": "おはようございます、{{name}}さん",
+    "greetingAfternoon": "こんにちは、{{name}}さん",
+    "greetingEvening": "こんばんは、{{name}}さん",
+    "customizeLayout": "ウィジェットを編集",
+    "doneCustomizing": "完了",
+    "quickAddTask": "タスクをすばやく追加",
+    "quickTaskPlaceholder": "今やるべきことは何ですか？",
+    "quickTaskAdded": "タスクを追加しました",
+    "emptyChecklistTitle": "本当の優先事項から始めましょう",
+    "emptyChecklistSubtitle": "ワークスペースはクリーンです。架空のグラフやダミー項目はありません。最初の実データを追加するか、必要に応じて「デモデータ」ラベル付きのサンプルを読み込んでお試しください。",
+    "checkAddTask": "最初のタスクを追加",
+    "checkReviewModules": "有効モジュールを確認",
+    "checkLoadDemo": "デモデータを読み込む",
+    "removeDemo": "デモデータをすべて削除",
+    "demoLoaded": "デモデータを読み込みました。「デモデータ」ラベルを目印にご覧ください。",
+    "demoRemoved": "{{count}}件のデモデータを削除しました。ご自身のデータはそのまま残っています。",
+    "hiddenWidgetsTitle": "非表示のウィジェット",
+    "restoreWidget": "復元",
+    "dragHandle": "ドラッグしてウィジェットを並べ替え",
+    "wageSimpleModeBanner": "簡易・日払い作業ビューが有効です"
+  },
+  "widgets": {
+    "today_glance": {
+      "title": "今日のハイライト",
+      "description": "日付、有効な役割、実際の件数",
+      "openTasks": "未完了タスク",
+      "completedTasks": "完了",
+      "activeHabits": "習慣",
+      "activeGoals": "進行中の目標"
+    },
+    "today_schedule": {
+      "title": "今日のスケジュール",
+      "description": "時間ブロックと予定された項目",
+      "empty": "まだ予定された時間ブロックがありません。カレンダーから予定を追加してください。",
+      "noEvents": "今日の予定ブロックはありません。"
+    },
+    "priority_tasks": {
+      "title": "優先タスク",
+      "description": "優先度の高い未完了タスク",
+      "empty": "まだタスクがありません。上から追加して始めましょう。",
+      "markDone": "完了",
+      "reopen": "再開"
+    },
+    "upcoming_deadlines": {
+      "title": "近づいている締切",
+      "description": "今後7日以内の期限タスク",
+      "empty": "直近の締切はありません。"
+    },
+    "habit_checkins": {
+      "title": "習慣チェックイン",
+      "description": "やさしい継続記録と30日間の一貫性",
+      "empty": "まだ習慣が登録されていません。",
+      "consistency": "30日間で {{pct}}%",
+      "checkIn": "記録する",
+      "checkedIn": "今日は完了"
+    },
+    "goal_progress": {
+      "title": "目標の進捗",
+      "description": "進行中の目標における達成度",
+      "empty": "進行中の目標はまだありません。"
+    },
+    "weekly_progress": {
+      "title": "週間進捗",
+      "description": "実際の完了記録から算出",
+      "empty": "まだデータが十分ではありません。いくつかタスクを完了すると週間の傾向が表示されます。",
+      "summary": "{{total}}件中 {{done}}件のタスクを完了"
+    },
+    "ai_plan_day": {
+      "title": "1日の計画を立てる",
+      "description": "構造化スケジュールアシスタント",
+      "availableNote": "すべての提案を事前に確認・承認できます。許可なく変更されることはありません。",
+      "notConfiguredNote": "このサーバーではアシスタントが未設定です。他のLIFEOSツールはすべて通常どおり使えます。",
+      "actionLabel": "AIプライバシーを設定",
+      "availableLiveNote": "重複しない1日の予定、タスク分解、週間レビューをプレビューし、いつでも元に戻せます。",
+      "openAssistant": "アシスタントを開く"
+    },
+    "study_focus": {
+      "title": "学習・科目",
+      "description": "科目、課題、試験",
+      "empty": "学習モジュールが有効です。学習ページを開いて科目・時間割・試験・GPAを管理できます。",
+      "noItems": "未提出の課題や予定された試験はありません。"
+    },
+    "work_focus": {
+      "title": "仕事・プロジェクト",
+      "description": "プロジェクト、会議、キャリア目標",
+      "empty": "仕事モジュールが有効です。仕事ページを開いてプロジェクト・会議・スキルを管理できます。",
+      "noItems": "進行中のプロジェクトや予定された会議はありません。"
+    },
+    "home_snapshot": {
+      "title": "家庭・暮らし",
+      "description": "家事、買い物、献立管理",
+      "empty": "家庭モジュールが有効です。家庭ページを開いて家事・買い物・食事を管理できます。",
+      "noItems": "家事と買い物はすべて完了しています。"
+    },
+    "wage_quick_panel": {
+      "title": "日々の作業・収入",
+      "description": "大きなボタンでの出勤と支払い記録",
+      "workedBtn": "今日働いた",
+      "restBtn": "休日",
+      "clientPlaceholder": "仕事内容または依頼主（例：現場塗装）",
+      "agreedPlaceholder": "取り決め金額",
+      "logJob": "作業記録を保存",
+      "totalEarned": "受取済み",
+      "totalPending": "未払い / 予定",
+      "markPaid": "支払済みにする",
+      "empty": "まだ作業記録がありません。「今日働いた」を押すか下から追加してください。"
+    },
+    "prayer_times": {
+      "title": "スピリチュアル予定",
+      "description": "礼拝時刻と振り返り",
+      "empty": "スピリチュアルモジュール（{{mode}}）が有効です。スピリチュアルページで地域設定や記録を行えます。"
+    },
+    "finance_snapshot": {
+      "title": "収支スナップショット",
+      "description": "プライベートな収入・支出・予算",
+      "empty": "家計モジュールが有効で、あなたのアカウント限定で保護されています。家計ページから記録や予算を追加できます。"
+    },
+    "family_snapshot": {
+      "title": "家族グループ",
+      "description": "共有カレンダーと子どもプロフィール",
+      "empty": "家族モジュールが有効です。家族ページを開いてグループ作成や子どもモードを設定できます。"
+    }
+  },
+  "settings": {
+    "title": "設定",
+    "subtitle": "役割、モジュール、地域設定、外観、プライバシーをいつでも調整できます。",
+    "tabs": {
+      "profile": "プロフィールと役割",
+      "modules": "モジュールとレイアウト",
+      "localization": "言語と地域",
+      "appearance": "外観",
+      "privacy": "プライバシーとデータ",
+      "demo": "デモデータ"
+    },
+    "profile": {
+      "sectionTitle": "プロフィールと有効な役割",
+      "sectionDesc": "役割を変更しても既存データを削除せずに推奨モジュールが調整されます。",
+      "applyRecommendations": "更新した役割に合う推奨モジュールを適用"
+    },
+    "modules": {
+      "sectionTitle": "有効なモジュール",
+      "sectionDesc": "基本モジュールは常にオンです。オプションモジュールを切り替えても、非表示モジュールのデータは常に保持されます。",
+      "coreBadge": "基本（常時オン）",
+      "wageModeLabel": "大きなボタンの簡易インターフェース（日払い作業向け）",
+      "elderlyModeLabel": "シニア向けのシンプルなレイアウト",
+      "widgetVisibility": "ダッシュボードのウィジェット",
+      "widgetVisibilityDesc": "「今日」画面に表示するウィジェットを選択します。"
+    },
+    "appearance": {
+      "themeLabel": "カラーテーマ",
+      "themeLight": "ライト",
+      "themeDark": "ダーク",
+      "themeSystem": "システムに合わせる",
+      "textSizeLabel": "文字サイズ",
+      "textNormal": "標準",
+      "textLarge": "大",
+      "textExtraLarge": "特大",
+      "celebrationsLabel": "目標達成時のお祝い演出",
+      "reducedMotionLabel": "アニメーションと動きを減らす"
+    },
+    "privacy": {
+      "title": "プライバシーとデータ管理",
+      "storedTitle": "LIFEOS が保存する情報",
+      "storedDesc": "プロフィール、地域設定、役割、有効モジュール、作成したタスク・目標・習慣・作業記録は Cloud Firestore 内のプライベート領域に保存されます。",
+      "isolationTitle": "厳格なアカウント分離",
+      "isolationDesc": "Firestore セキュリティルールにより、認証されたご本人のアカウントのみが個人記録を読み書きできます。家計や信仰記録が自動共有されることはありません。",
+      "noBankNotice": "LIFEOS が銀行口座番号、クレジットカード番号、公的身分証明書番号を尋ねたり保存したりすることは一切ありません。",
+      "spiritualTitle": "スピリチュアルモジュールの状態",
+      "spiritualDisable": "スピリチュアル機能を無効にする",
+      "exportComingSoon": "いつでも全データの JSON バックアップを書き出したり、アカウントを完全に削除したりできます。",
+      "exportJsonBtn": "完全バックアップを書き出す (JSON)",
+      "exportSuccess": "アカウント全体のバックアップをダウンロードしました。",
+      "deleteAccountBtn": "アカウントを完全に削除",
+      "confirmDeleteBtn": "完全に削除する",
+      "deleteWarning": "プロフィール、設定、および個人のLIFEOSデータがすべて削除されます。確認のため下に DELETE と入力してください。",
+      "typeDeleteLabel": "確認のため DELETE と入力",
+      "aiPrivacyTitle": "AI アシスタントとデータ許可",
+      "aiPrivacyDesc": "計画作成を依頼するときにサーバー側アシスタントへ共有するカテゴリを選択します。家計・信仰・日記データは許可しない限り除外されます。",
+      "aiEnableToggle": "AI アシスタントを有効にする"
+    },
+    "demo": {
+      "title": "評価用デモデータ",
+      "desc": "明確にラベル付けされたサンプルのタスク、目標、習慣、日払い作業記録を読み込んでLIFEOSを試せます。ワンクリックで実際のデータに影響せず削除できます。"
+    }
+  },
+  "pages": {
+    "modulePlaceholderTitle": "{{module}} ワークスペース",
+    "modulePlaceholderDesc": "このモジュールはプロフィールで有効化され、ナビゲーションに接続されています。{{module}} の詳細ワークフローは今後のフェーズで実装予定です。",
+    "backToDashboard": "今日に戻る",
+    "notFoundTitle": "ページが見つかりません",
+    "notFoundDesc": "お探しのページは存在しないか、移動しました。",
+    "errorTitle": "問題が発生しました",
+    "errorDesc": "予期しないエラーが発生しました。Firestore に保存されたデータは安全です。",
+    "reloadPage": "アプリを再読み込み"
+  },
+  "countries": {
+    "US": "アメリカ合衆国",
+    "GB": "イギリス",
+    "CA": "カナダ",
+    "AU": "オーストラリア",
+    "PK": "パキスタン",
+    "IN": "インド",
+    "AE": "アラブ首長国連邦",
+    "SA": "サウジアラビア",
+    "DE": "ドイツ",
+    "FR": "フランス",
+    "MY": "マレーシア",
+    "TR": "トルコ",
+    "EG": "エジプト",
+    "BD": "バングラデシュ",
+    "CN": "中国",
+    "JP": "日本",
+    "KR": "韓国",
+    "ID": "インドネシア",
+    "ES": "スペイン",
+    "IT": "イタリア",
+    "BR": "ブラジル",
+    "RU": "ロシア"
+  },
+  "pwa": {
+    "installApp": "アプリをインストール",
+    "updateAvailable": "LIFEOS の新しいバージョンが利用可能です。",
+    "updateRefresh": "更新",
+    "dismiss": "後で"
+  },
+  "assistant": {
+    "drawerTitle": "計画とサポート",
+    "commandPlaceholder": "ページを検索、または追加するタスクを入力...",
+    "disabledInPrivacy": "AI アシスタントは現在「プライバシーとデータ」設定で停止されています。",
+    "actionLabel": "アクション",
+    "actions": {
+      "plan_day": "1日の計画を立てる",
+      "break_down_task": "タスクを細かく分ける",
+      "prioritize_tasks": "未完了タスクを優先順位付け",
+      "weekly_review": "今週のまとめを作成"
+    },
+    "selectTaskLabel": "分解するタスク",
+    "chooseTask": "未完了タスクを選択",
+    "promptLabel": "補足コンテキスト（任意）",
+    "promptPlaceholder": "例：16時以降は試験対策に集中したい",
+    "scopeNotice": "共有カテゴリ: {{categories}}",
+    "generateBtn": "提案を作成",
+    "generating": "作成中...",
+    "undoLastBatch": "直前の適用を元に戻す",
+    "previewTitle": "変更のプレビュー（まだ保存されていません）",
+    "proposedBlocks": "提案された予定ブロック",
+    "proposedTasks": "提案されたタスク",
+    "shiftedNonOverlap": "重複を避けるため時間を調整しました",
+    "discardBtn": "破棄",
+    "applySelectedBtn": "選択項目を適用",
+    "appliedToast": "選択した項目をワークスペースに適用しました。",
+    "undoneToast": "直前のアシスタント適用を取り消しました。"
+  },
+  "tasksPage": {
+    "subtitle": "リスト、カンバンボード、アイゼンハワーマトリクスで計画。",
+    "quickHintPlaceholder": "クイック追加（例：実験レポート提出 !urgent today）",
+    "viewList": "リスト",
+    "viewBoard": "ボード",
+    "viewMatrix": "マトリクス",
+    "emptyDesc": "上から最初のタスクを登録して1日を整理しましょう。",
+    "overdue": "期限切れ",
+    "selectedCount": "{{count}}件選択中",
+    "bulkComplete": "選択項目を完了",
+    "scheduleAction": "予定に組み込む",
+    "scheduledToast": "今日のカレンダーに組み込みました。",
+    "editTask": "タスクを編集",
+    "titleLabel": "タイトル",
+    "statusLabel": "ステータス",
+    "priorityLabel": "優先度",
+    "dueDateLabel": "期限日",
+    "categoryLabel": "カテゴリ",
+    "quadrantLabel": "象限",
+    "notesLabel": "メモ",
+    "subtasksLabel": "サブタスク",
+    "quadrantEmpty": "この象限にタスクはありません。",
+    "filters": {
+      "all": "すべて",
+      "today": "今日期限",
+      "upcoming": "予定",
+      "overdue": "期限切れ",
+      "completed": "完了済み"
+    },
+    "statuses": {
+      "todo": "未着手",
+      "in_progress": "進行中",
+      "done": "完了",
+      "cancelled": "キャンセル"
+    },
+    "quadrants": {
+      "do_first": "最優先（緊急かつ重要）",
+      "schedule": "計画して実行（重要）",
+      "delegate": "委任（緊急）",
+      "eliminate": "削減 / 後回し"
+    }
+  },
+  "calendarPage": {
+    "todayBtnc": "今日",
+    "todayBtn": "今日",
+    "addCalendar": "カレンダーを追加",
+    "newEvent": "新しい予定",
+    "editEvent": "予定を編集",
+    "calendarNameLabel": "カレンダー名",
+    "titleLabel": "予定タイトル",
+    "calendarLabel": "カレンダー",
+    "dateLabel": "日付",
+    "startTimeLabel": "開始",
+    "endTimeLabel": "終了",
+    "allDayLabel": "終日",
+    "allDay": "終日",
+    "locationLabel": "場所",
+    "repeatLabel": "繰り返し",
+    "repeatNone": "繰り返さない",
+    "repeatDaily": "毎日",
+    "repeatWeekly": "毎週",
+    "repeatMonthly": "毎月",
+    "repeatYearly": "毎年",
+    "intervalLabel": "間隔（N回ごと）",
+    "untilLabel": "終了日",
+    "conflictWarning": "注意：この日の別の予定ブロックと重なっています。",
+    "emptyTitle": "この期間に予定はありません",
+    "emptyDesc": "予定を追加するか、未定のタスクを時間ブロックとして配置してください。",
+    "noEventsDay": "予定なし",
+    "timeBlockPanelTitle": "タスクを時間ブロック化",
+    "timeBlockPanelDesc": "未完了タスクを今日のカレンダーブロックに配置します。",
+    "noUnscheduledTasks": "未配置の未完了タスクはありません。",
+    "blockBtn": "1時間確保",
+    "views": {
+      "day": "日",
+      "week": "週",
+      "month": "月",
+      "agenda": "予定リスト",
+      "year": "年"
+    }
+  },
+  "notificationsPage": {
+    "subtitle": "予定リマインダーとおやすみ時間。",
+    "markAllRead": "すべて確認済みにする",
+    "addReminder": "リマインダーを追加",
+    "reminderTitle": "リマインダー内容",
+    "whenLabel": "日時",
+    "kindLabel": "カテゴリ",
+    "acknowledge": "確認",
+    "emptyTitle": "リマインダーはまだありません",
+    "emptyDesc": "大切な予定のためのリマインダーを作成しましょう。",
+    "deliveryInfoTitle": "リマインダーの仕組み",
+    "deliveryInfoDesc": "おやすみ時間外であれば、アプリ内リマインダーは常にLIFEOS内に表示されます。タブを閉じた状態での通知はブラウザ許可と端末対応に依存します。"
+  },
+  "notesPage": {
+    "subtitle": "プライベートな作業メモと日々の振り返り。",
+    "newNote": "新しいノート",
+    "newJournal": "新しい日記",
+    "journalLockBtn": "日記 PIN",
+    "pinConvenienceNote": "このアカウントで日記を閲覧する際の簡易ロックを設定します。",
+    "newPinLabel": "新しいPIN（4桁以上）",
+    "leaveBlankRemovePin": "PINを削除する場合は空欄のままにしてください",
+    "pinSaved": "PINを保存しました。",
+    "pinRemoved": "PINを削除しました。",
+    "removePin": "PINを削除",
+    "journalLockedTitle": "日記はロックされています",
+    "journalLockedDesc": "プライベートな日記を見るにはPINを入力してください。",
+    "enterPin": "PINを入力",
+    "enterPinPlaceholder": "PINを入力...",
+    "unlock": "ロック解除",
+    "unlockBtn": "日記のロックを解除",
+    "wrongPin": "PINが正しくありません。",
+    "emptyTitle": "ノートや日記はまだありません",
+    "emptyDesc": "メモを残すか、穏やかな毎日の振り返りを始めましょう。",
+    "typeLabel": "種類",
+    "moodLabel": "気分",
+    "tagsLabel": "タグ（カンマ区切り）",
+    "contentLabel": "本文",
+    "pinToggle": "先頭に固定",
+    "tabs": {
+      "all": "すべて",
+      "note": "ノート",
+      "journal": "日記"
+    }
+  },
+  "goalsPage": {
+    "subtitle": "プレッシャーなく意味のある節目を計測します。",
+    "newGoal": "新しい目標",
+    "emptyDesc": "任意のマイルストーン付きで短期・中期・長期の目標を追加しましょう。",
+    "horizonLabel": "期間",
+    "targetValueLabel": "目標値",
+    "unitLabel": "単位",
+    "progressLabel": "進捗",
+    "milestonesLabel": "マイルストーン",
+    "addMilestonePlaceholder": "マイルストーンを追加...",
+    "achievedToast": "目標達成: {{title}}！"
+  },
+  "habitsPage": {
+    "subtitle": "猶予日と休息日を取り入れた無理のない習慣づくり。",
+    "newHabit": "新しい習慣",
+    "emptyDesc": "任意の予定休息日を設定して毎日または毎週の習慣を作成します。",
+    "frequencyLabel": "頻度",
+    "graceDaysLabel": "猶予日 / 週",
+    "graceDaysBadge": "猶予 {{count}}日/週",
+    "restDaysLabel": "休息日",
+    "consistencyLabel": "30日間の継続率",
+    "streakLabel": "現在の連続記録",
+    "logRestDay": "休息日にする"
+  },
+  "habits": {
+    "supportiveKeepGoing": "着実な一歩が力になります。",
+    "supportiveGraceProtected": "猶予日により継続記録が守られました。",
+    "supportiveRestDay": "予定された休息日です。",
+    "supportiveDoneToday": "本日の分は完了です。"
+  },
+  "studyPage": {
+    "subtitle": "学期、履修科目、時間割、試験、成績、集中タイマー。",
+    "tabs": {
+      "subjects": "科目",
+      "timetable": "時間割",
+      "assignments": "課題",
+      "exams": "試験",
+      "attendance": "出席",
+      "grades": "成績・GPA",
+      "research": "研究",
+      "timer": "集中タイマー"
+    },
+    "addSemester": "学期を追加",
+    "semesterName": "学期名",
+    "gpaScaleLabel": "GPA スケール",
+    "addSubject": "科目を追加",
+    "semesterLabel": "学期",
+    "subjectCode": "科目コード",
+    "subjectName": "科目名",
+    "creditsLabel": "単位数",
+    "targetAttLabel": "目標出席率 %",
+    "emptySubjects": "まだ科目が登録されていません",
+    "emptySubjectsDesc": "上から最初のコースや科目を追加してください。",
+    "dayLabel": "曜日",
+    "roomLabel": "教室",
+    "emptyAssignments": "課題はまだありません。",
+    "addExam": "試験を追加",
+    "topicsLabel": "試験範囲のトピック（カンマ区切り）",
+    "logAttendance": "授業の出席を記録",
+    "belowThresholdWarning": "目標未達 ({{pct}}% < {{target}}%)",
+    "cumulativeGpa": "累積 GPA",
+    "scorePctLabel": "得点率 %",
+    "gpaTrendTitle": "成績分布",
+    "supervisorLabel": "指導教員",
+    "stageLabel": "進捗段階",
+    "startTimer": "集中開始",
+    "pauseTimer": "一時停止",
+    "sessionLogged": "集中セッションを保存しました。"
+  },
+  "workPage": {
+    "subtitle": "プロジェクト、クライアント成果物、会議、スキル習得時間。",
+    "projectsTitle": "プロジェクト",
+    "clientTeamLabel": "クライアント / チーム",
+    "meetingsTitle": "会議",
+    "agendaLabel": "アジェンダ",
+    "skillsTitle": "スキルと成長",
+    "skillNameLabel": "スキル名",
+    "targetLevelLabel": "目標レベル"
+  },
+  "homePage": {
+    "choresTab": "家事",
+    "groceriesTab": "買い物",
+    "mealsTab": "献立計画",
+    "billsTab": "家庭の請求書",
+    "chorePlaceholder": "家事の内容...",
+    "assigneePlaceholder": "担当者",
+    "noChores": "繰り返しの家事はまだ登録されていません。",
+    "nextDue": "次回",
+    "markDone": "完了",
+    "choreCompletedNext": "完了しました！次回予定日は {{date}} です。",
+    "groceryPlaceholder": "買うもの...",
+    "quantityPlaceholder": "数量",
+    "categoryPlaceholder": "カテゴリ",
+    "clearChecked": "チェック済みを消去",
+    "noGroceries": "買い物リストは空です。",
+    "mealDate": "日付",
+    "mealType": "食事区分",
+    "mealTitle": "料理またはメニュー",
+    "mealIngredients": "材料（カンマ区切り）",
+    "noMeals": "まだ献立が登録されていません。",
+    "addIngredientsToGrocery": "材料を買い物リストに追加",
+    "ingredientsAlreadyListed": "記載された材料はすべて買い物リストに含まれています。",
+    "ingredientsAddedCount": "{{count}}件の材料を買い物リストに追加しました。",
+    "noLinkedBills": "連携された家庭の請求書はありません。",
+    "billsHint": "家計ページで「家庭に連携」を設定した請求書がここに自動表示されます。",
+    "billPaid": "支払済み",
+    "markBillPaid": "支払済みにする",
+    "freq": {
+      "daily": "毎日",
+      "weekly": "毎週",
+      "biweekly": "隔週",
+      "monthly": "毎月"
+    },
+    "meals": {
+      "breakfast": "朝食",
+      "lunch": "昼食",
+      "dinner": "夕食",
+      "snack": "間食"
+    }
+  },
+  "wagePage": {
+    "dateLabel": "日付",
+    "workedDaysCount": "稼働日数",
+    "filterAll": "すべて表示",
+    "filterPending": "未入金のみ",
+    "paidBadge": "支払済み"
+  },
+  "reportsPage": {
+    "chartView": "グラフ表示",
+    "tableView": "表表示",
+    "exportCsv": "CSV を書き出す",
+    "print": "印刷",
+    "summarizeWeek": "今週をまとめる",
+    "range7d": "7日間",
+    "range30d": "30日間",
+    "range90d": "90日間",
+    "rangeAll": "全期間",
+    "tasksCompleted": "完了タスク",
+    "completionRate": "完了率",
+    "habitConsistency": "習慣の継続率",
+    "studyFocusMinutes": "学習集中時間（分）",
+    "tasksByCategory": "カテゴリ別タスク",
+    "completedCol": "完了",
+    "openCol": "未完了",
+    "financeSummary": "収支の概要",
+    "insightsTitle": "わかりやすいサマリー",
+    "insightTasks": "アクティブなタスク {{total}}件中 {{done}}件を完了しました（{{pct}}%）。",
+    "insightHabits": "30日間の習慣継続率の平均は {{pct}}% です。",
+    "insightStudy": "{{minutes}}分の集中学習を記録しました。",
+    "insightAttendance": "記録された授業出席率は {{pct}}% です。"
+  },
+  "spiritualPage": {
+    "enableMuslim": "イスラム教モードを有効にする",
+    "enableOther": "独自の実践を有効にする",
+    "settingsBtn": "礼拝・地域設定",
+    "hideModule": "モジュールを非表示",
+    "deleteAllData": "スピリチュアルデータを削除",
+    "deleteConfirmTitle": "スピリチュアル記録を完全に削除しますか？",
+    "deleteConfirmBody": "保存されたすべての礼拝記録、クルアーン進捗、独自の実践が Firestore から削除されます。データを残したい場合は「非表示」をお使いください。",
+    "hiddenToast": "スピリチュアルモジュールを非表示にしました（保存データは保持されます）。",
+    "deletedToast": "{{count}}件のスピリチュアル記録を削除しました。",
+    "locationMethodTitle": "位置情報と計算法",
+    "detectLocation": "現在地を使用",
+    "geoUnsupported": "このブラウザでは位置情報を利用できません。",
+    "geoDenied": "位置情報へのアクセスが拒否されました。都市プリセットまたは座標をご利用ください。",
+    "cityPreset": "都市プリセット",
+    "choosePreset": "都市を選択",
+    "calcMethod": "計算方式",
+    "ramadanModeSetting": "ラマダンモード",
+    "ramadanAuto": "自動（ヒジュラ暦）",
+    "ramadanForceOn": "ラマダンパネルを常に表示",
+    "ramadanForceOff": "オフ",
+    "todayPrayers": "本日の礼拝",
+    "localMosqueDisclaimer": "adhan を用いてローカル計算しています。地域のモスクの時刻とは異なる場合があります。",
+    "nextPrayerBanner": "次の礼拝: {{prayer}}（{{inTime}}後）",
+    "needLocationTitle": "都市または座標を設定",
+    "needLocationDesc": "地域の礼拝時刻を計算するため、都市プリセットを選ぶか座標を入力してください。",
+    "tahajjudOpt": "今日タハッジュドを礼拝した",
+    "ramadanTitle": "ラマダンモード",
+    "suhoorEnd": "スフール終了（ファジュル）",
+    "iftarTime": "イフタール（マグリブ）",
+    "fastingLabel": "断食の状況",
+    "taraweehOpt": "タラーウィーフを礼拝した",
+    "sadaqahToday": "今日のサダカ",
+    "quranTracker": "クルアーン読誦トラッカー",
+    "currentPage": "現在のページ",
+    "totalPages": "総ページ数",
+    "pagesPerDay": "ページ / 日",
+    "quranProjection": "{{pct}}% 読了 · 現在のペースで残り約 {{days}} 日。",
+    "prayerConsistencyTitle": "最近の礼拝チェックイン（日次）",
+    "noLogsYet": "上の礼拝をチェックして継続状況を記録しましょう。",
+    "practicesMuslim": "ドゥアー・ズィクル カウンター",
+    "practicesOther": "マインドフルネス・内省の実践",
+    "practiceTitlePlaceholder": "実践のタイトル...",
+    "practiceNotePlaceholder": "任意の本文や振り返りメモ...",
+    "targetCount": "目標回数",
+    "noPractices": "まだ独自の実践が追加されていません。",
+    "prayerNames": {
+      "fajr": "ファジュル",
+      "sunrise": "日の出",
+      "dhuhr": "ズフル",
+      "asr": "アスル",
+      "maghrib": "マグリブ",
+      "isha": "イシャー",
+      "none": "なし"
+    },
+    "status": {
+      "none": "未記録",
+      "on_time": "定刻",
+      "late": "遅延",
+      "missed": "未実施",
+      "exempt": "免除"
+    },
+    "fasting": {
+      "none": "未記録",
+      "fasted": "断食済み",
+      "exempt": "免除",
+      "missed": "未実施"
+    }
+  },
+  "financePage": {
+    "privacyNotice": "アカウント専用のプライベート管理 · 銀行口座番号やカード番号は一切保存しません。",
+    "pinLockedTitle": "家計 PIN が有効です",
+    "setPin": "家計 PIN を設定",
+    "income": "収入",
+    "expense": "支出",
+    "transfer": "振替",
+    "net": "収支差額",
+    "txType": "種別",
+    "amount": "金額",
+    "wallet": "財布 / 口座ラベル",
+    "notePlaceholder": "任意のメモ...",
+    "expenseBreakdown": "カテゴリ別支出",
+    "noTransactions": "取引はまだ記録されていません。",
+    "monthLabel": "月",
+    "monthlyLimit": "月間予算",
+    "noBudgets": "月間予算はまだ設定されていません。",
+    "savingPlaceholder": "目標（例：緊急予備資金）",
+    "targetAmount": "目標金額",
+    "noSavings": "貯蓄目標はまだありません。",
+    "billTitlePlaceholder": "請求書（例：電気代）",
+    "linkBillHome": "「家庭・暮らし」モジュールに表示する",
+    "noBills": "定期請求書はまだありません。",
+    "netWorthLabel": "純資産",
+    "assetKind": "資産",
+    "liabilityKind": "負債",
+    "assetPlaceholder": "項目名（例：預金、ローン）",
+    "tabs": {
+      "ledger": "収支台帳",
+      "budgets": "予算",
+      "savings": "貯蓄",
+      "bills": "請求書",
+      "networth": "純資産"
+    }
+  },
+  "familyPage": {
+    "createFamilyTitle": "家族グループを作成",
+    "familyNamePlaceholder": "家族グループ名",
+    "joinFamilyTitle": "招待コードで参加",
+    "familyIdPlaceholder": "家族 ID",
+    "inviteCodePlaceholder": "招待コード",
+    "joinBtn": "参加",
+    "joinedToast": "家族グループに参加しました！",
+    "noFamilyYet": "家族グループを作成するか、上から招待コードを入力してください。",
+    "membersTitle": "メンバー",
+    "inviteTitle": "メンバーを招待",
+    "generateInvite": "1回限りの招待を発行",
+    "inviteReadyToast": "招待コードを発行しました（有効期限72時間）。",
+    "sharedBoardTitle": "共有の家事、買い物、献立、予定",
+    "childrenTitle": "管理対象の子どもプロフィール",
+    "childPrivacyNote": "下の名前・ニックネームと年齢帯のみを使う年齢相応の表示です。AIアシスタントは無効です。",
+    "addChildProfile": "子どもプロフィールを追加",
+    "noChildren": "子どもプロフィールはまだ設定されていません。",
+    "ageBandLabel": "年齢帯",
+    "manageChild": "ルーティンを管理",
+    "launchChildMode": "子どもモード",
+    "childFirstName": "名前またはニックネーム",
+    "childExitPinLabel": "保護者解除 PIN（任意）",
+    "screenTimeLabel": "スクリーンタイムの目安メモ",
+    "guardianConsentCheckbox": "保護者として、この管理対象子どもプロフィールの作成に同意します。",
+    "addRoutineTask": "毎日のルーティン課題を追加",
+    "addRewardItem": "スターご褒美を追加",
+    "childHello": "こんにちは、{{name}}さん！",
+    "childSafeBadge": "管理対象の子どもモード",
+    "starsLabel": "スター",
+    "exitChildMode": "子どもモードを終了",
+    "childRoutinesTitle": "今日のルーティン",
+    "noChildTasks": "保護者に楽しい毎日のルーティンを追加してもらおう。",
+    "earnedStars": "よくできました！ +{{stars}} スター獲得。",
+    "readingLogTitle": "読書記録",
+    "bookPlaceholder": "本のタイトル...",
+    "rewardsTitle": "スターのご褒美",
+    "noRewards": "ご褒美はまだ設定されていません。",
+    "requestReward": "リクエスト",
+    "guardianPinPrompt": "終了するには保護者PINを入力してください"
+  },
+  "languageSelector": {
+    "label": "言語",
+    "searchPlaceholder": "言語を検索...",
+    "browserSuggested": "ブラウザの言語",
+    "suggestedNote": "検出されたブラウザ設定: {{language}}",
+    "useSuggested": "提案を使用",
+    "rtlBadge": "RTL"
+  },
+  "extraUi": {
+    "primaryNavLabel": "メインナビゲーション",
+    "mobileNavLabel": "モバイルナビゲーション",
+    "shortcutSearchHint": "Ctrl/Cmd + K",
+    "personalLabel": "個人",
+    "internalLabel": "内部",
+    "independentLabel": "個人・自営業",
+    "selectTaskLabel": "{{title}} を選択",
+    "studySubjectMeta": "{{credits}} 単位 · 最低出席率 {{target}}%",
+    "readinessPct": "準備率 {{pct}}%",
+    "attendanceSessionsMeta": "{{attended}} / {{total}} 回（目標 {{target}}%）",
+    "recordedAssessmentsCount": "記録済み評価 {{count}}件",
+    "gradeEntryMeta": "{{score}}% ({{letter}}) · {{points}} 点 · {{credits}} 単位",
+    "spiritualModes": {
+      "none": "無効",
+      "muslim": "イスラム教の実践",
+      "other": "個人的な実践"
+    },
+    "aiCategories": {
+      "tasks": "タスク",
+      "calendar": "カレンダー",
+      "goals": "目標",
+      "habits": "習慣",
+      "study": "学習",
+      "spiritual": "スピリチュアル",
+      "finance": "家計",
+      "journal": "日記"
+    },
+    "priorities": {
+      "urgent": "緊急",
+      "high": "高",
+      "normal": "通常",
+      "low": "低"
+    },
+    "horizons": {
+      "short": "短期",
+      "medium": "中期",
+      "long": "長期"
+    },
+    "habitTypes": {
+      "yes_no": "はい / いいえ",
+      "count": "回数",
+      "duration": "時間"
+    },
+    "billFreq": {
+      "once": "1回のみ",
+      "monthly": "毎月",
+      "yearly": "毎年"
+    },
+    "spiritualPracticeKinds": {
+      "dhikr": "ズィクル",
+      "dua": "ドゥアー",
+      "reflection": "内省"
+    },
+    "familyRoles": {
+      "owner": "オーナー",
+      "guardian": "保護者",
+      "adult": "成人メンバー",
+      "teen": "10代メンバー"
+    },
+    "sharedKinds": {
+      "chore": "家事",
+      "grocery": "買い物",
+      "meal": "食事",
+      "event": "予定"
+    },
+    "assignmentStatuses": {
+      "todo": "未着手",
+      "in_progress": "進行中",
+      "submitted": "提出済み",
+      "graded": "採点済み"
+    },
+    "attendanceStatuses": {
+      "present": "出席",
+      "absent": "欠席",
+      "late": "遅刻",
+      "cancelled": "休講"
+    },
+    "researchStages": {
+      "proposal": "研究計画",
+      "literature": "文献調査",
+      "methodology": "研究手法",
+      "writing": "執筆",
+      "defense": "口頭試問",
+      "published": "公開済み"
+    },
+    "workStatuses": {
+      "active": "進行中",
+      "on_hold": "保留",
+      "completed": "完了"
+    },
+    "placeholders": {
+      "mood": "穏やか、集中",
+      "tags": "振り返り, 学習",
+      "goalUnit": "冊, km",
+      "habitUnit": "ページ, 分",
+      "semesterName": "2026年 秋学期",
+      "subjectCode": "CS-201",
+      "room": "B-12",
+      "examTitle": "中間試験",
+      "examTopics": "木構造, グラフ, 動的計画法",
+      "gradeTitle": "最終成績",
+      "mealTitle": "例：味噌汁と焼き魚",
+      "mealIngredients": "味噌, 豆腐, わかめ, 鮭",
+      "pinDigits": "4桁以上",
+      "screenTime": "例：宿題の後の16:00〜17:00",
+      "childTask": "例：歯みがきと机の片付け",
+      "childReward": "例：週末の家族映画を選ぶ"
+    }
+  },
+  "seo": {
+    "homeTitle": "LIFEOS – Your Life, Organized | パーソナルライフ管理プラットフォーム",
+    "homeDescription": "Muqtasid Khan が開発したインテリジェントなライフ管理プラットフォーム LIFEOS。日々のタスク、学習、目標、習慣を多言語対応の空間で穏やかに整理します。",
+    "privacyTitle": "プライバシーとデータ保護 | LIFEOS",
+    "privacyDescription": "LIFEOS がアカウント単位の厳格なデータ分離とプライバシー方針によって、日々の記録をどのように守るかをご紹介します。",
+    "appTitle": "ワークスペース | LIFEOS"
+  },
+  "lio": {
+    "name": "LIO",
+    "fullName": "LifeOS インテリジェント・オペレーター",
+    "openButton": "LIO アシスタントを開く",
+    "welcomeSignedIn": "こんにちは！LifeOS インテリジェント・オペレーターの LIO です。",
+    "welcomeGuest": "こんにちは！LifeOS のパートナー LIO です。",
+    "welcomeHint": "LifeOS の機能、使い方、設定について何でもお聞きください。",
+    "signInCta": "サインインして LIO と話す",
+    "signInRequiredReply": "音声や AI チャットを始めるには LIFEOS アカウントにサインインしてください。下のリンクから概要やプライバシー情報も確認できます。",
+    "contextLabel": "表示中: {{page}}",
+    "openRoute": "{{route}} を開く",
+    "inputPlaceholder": "LifeOS について LIO に質問...",
+    "status": {
+      "online": "オンライン",
+      "listening": "聞き取り中",
+      "thinking": "考え中",
+      "speaking": "発話中",
+      "offline": "オフライン"
+    },
+    "controls": {
+      "voiceMode": "音声",
+      "textMode": "テキスト",
+      "switchToText": "テキストモードに切替",
+      "switchToVoice": "音声モードに切替",
+      "mute": "音声をミュート",
+      "unmute": "ミュート解除",
+      "newChat": "新しいチャット",
+      "close": "LIO を閉じる",
+      "voiceLanguage": "音声言語",
+      "stopSpeaking": "停止",
+      "startListening": "マイクで話す",
+      "stopListening": "聞き取りを停止",
+      "stopResponse": "応答を停止",
+      "send": "送信"
+    },
+    "voiceLang": {
+      "auto": "自動",
+      "en": "EN",
+      "ur": "UR"
+    },
+    "prompts": {
+      "thisPage": "このページで何ができますか？",
+      "organizeDay": "タスクや習慣はどう整理しますか？",
+      "settings": "言語やテーマはどこで変更しますか？",
+      "whatIsLifeos": "LIFEOS で何が整理できますか？",
+      "howToStart": "LIFEOS の始め方を教えてください"
+    },
+    "routes": {
+      "home": "ホーム",
+      "privacy": "プライバシーとデータ",
+      "signIn": "サインイン",
+      "register": "アカウント作成",
+      "onboarding": "初期設定"
+    },
+    "errors": {
+      "offline": "現在オフラインのようです。再接続してから LIO とお話しください。",
+      "unavailable": "このサーバーでは LIO の AI サービスが設定されていません。",
+      "rateLimited": "短時間に多くのメッセージが送信されました。少し待ってから再度お試しください。",
+      "failed": "現在応答を完了できませんでした。もう一度お試しください。"
+    },
+    "micErrors": {
+      "unsupported": "このブラウザは音声入力に対応していません。下の入力欄をご利用ください。",
+      "permission_denied": "マイクの権限が拒否されました。ブラウザ設定で許可するか下に入力してください。",
+      "no_microphone": "マイクが検出されませんでした。下にメッセージを入力してください。",
+      "no_speech": "音声が聞き取れませんでした。もう一度マイクを押すか下に入力してください。",
+      "network": "音声認識でネットワークエラーが発生しました。再試行するか下に入力してください。",
+      "failed": "マイクを開始できませんでした。下にメッセージを入力してください。"
+    }
+  }
+}

@@ -1,0 +1,1027 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global safety net: deny everything by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // -------------------------------------------------------------------------
+    // Primitive Helpers
+    // -------------------------------------------------------------------------
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_-]+$');
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function isStringWithin(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isNullableStringWithin(val, maxLen) {
+      return val == null || (val is string && val.size() <= maxLen);
+    }
+
+    function isValidStringList(listVal, maxItems) {
+      return listVal is list &&
+        listVal.size() <= maxItems &&
+        (listVal.size() == 0 || listVal[0] is string);
+    }
+
+    function isIsoDate(val) {
+      return isStringWithin(val, 10, 10) && val.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$');
+    }
+
+    function isCurrency(val) {
+      return isStringWithin(val, 3, 3) && val.matches('^[A-Z]{3}$');
+    }
+
+    function isHexColor(val) {
+      return isStringWithin(val, 7, 7) && val.matches('^#[0-9A-Fa-f]{6}$');
+    }
+
+    function hasValidTimestampsOnCreate(data) {
+      return data.createdAt == request.time && data.updatedAt == request.time;
+    }
+
+    function hasValidTimestampsOnUpdate(data) {
+      return data.createdAt == existing().createdAt && data.updatedAt == request.time;
+    }
+
+    // Standard ownership pattern for user-scoped subcollections
+    function validUserOwnedCreate(uid, requiredKeys, allowedKeys) {
+      return isValidId(uid) &&
+        isOwner(uid) &&
+        incoming().uid == uid &&
+        incoming().schemaVersion == 1 &&
+        incoming().keys().hasAll(requiredKeys) &&
+        incoming().keys().hasOnly(allowedKeys) &&
+        hasValidTimestampsOnCreate(incoming());
+    }
+
+    function validUserOwnedUpdate(uid, allowedKeys, immutableRemoved) {
+      return isValidId(uid) &&
+        isOwner(uid) &&
+        incoming().uid == existing().uid &&
+        incoming().uid == uid &&
+        incoming().schemaVersion == 1 &&
+        incoming().keys().hasOnly(allowedKeys) &&
+        !incoming().diff(existing()).affectedKeys().hasAny(immutableRemoved) &&
+        hasValidTimestampsOnUpdate(incoming());
+    }
+
+    // Family RBAC Helpers
+    function getFamilyDoc(familyId) {
+      return get(/databases/$(database)/documents/families/$(familyId)).data;
+    }
+
+    function getFamilyMemberDoc(familyId, uid) {
+      return get(/databases/$(database)/documents/families/$(familyId)/members/$(uid)).data;
+    }
+
+    function isFamilyMember(familyId) {
+      return isSignedIn() &&
+        isValidId(familyId) &&
+        (request.auth.uid in getFamilyDoc(familyId).memberIds || getFamilyDoc(familyId).ownerUid == request.auth.uid);
+    }
+
+    function isFamilyGuardianOrOwner(familyId) {
+      return isSignedIn() &&
+        isValidId(familyId) &&
+        (
+          getFamilyDoc(familyId).ownerUid == request.auth.uid ||
+          (
+            exists(/databases/$(database)/documents/families/$(familyId)/members/$(request.auth.uid)) &&
+            getFamilyMemberDoc(familyId, request.auth.uid).role in ['owner', 'guardian']
+          )
+        );
+    }
+
+    // -------------------------------------------------------------------------
+    // Entity Validation Blueprints
+    // -------------------------------------------------------------------------
+    function isValidUserProfile(data, uid) {
+      return data.uid == uid &&
+        isStringWithin(data.displayName, 1, 100) &&
+        isStringWithin(data.email, 3, 254) &&
+        data.locale in ['en', 'ur', 'zh', 'ar', 'es', 'fr', 'de', 'ja', 'ko', 'hi', 'pt', 'ru', 'bn', 'id', 'tr', 'it'] &&
+        isStringWithin(data.country, 2, 10) &&
+        isStringWithin(data.timeZone, 1, 100) &&
+        data.dateFormat in ['yyyy-MM-dd', 'dd/MM/yyyy', 'MM/dd/yyyy', 'dd MMM yyyy'] &&
+        data.weekStart in [0, 1, 6] &&
+        data.clock in ['12h', '24h'] &&
+        isCurrency(data.currency) &&
+        data.units in ['metric', 'imperial'] &&
+        data.numeralSystem in ['latn', 'arab'] &&
+        isValidStringList(data.roles, 16) &&
+        isValidStringList(data.responsibilities, 20) &&
+        isValidStringList(data.focusAreas, 9) &&
+        data.onboardingCompleted is bool &&
+        data.onboardingStep is int &&
+        data.onboardingStep >= 0 &&
+        data.onboardingStep <= 8 &&
+        data.schemaVersion == 1;
+    }
+
+    function isValidTask(data, uid) {
+      return data.uid == uid &&
+        isStringWithin(data.title, 1, 200) &&
+        isStringWithin(data.notes, 0, 4000) &&
+        data.status in ['todo', 'in_progress', 'done', 'cancelled'] &&
+        data.priority in ['urgent', 'high', 'normal', 'low'] &&
+        isNullableStringWithin(data.dueDate, 40) &&
+        isStringWithin(data.category, 1, 60) &&
+        data.isDemo is bool &&
+        data.schemaVersion == 1;
+    }
+
+    function isValidGoal(data, uid) {
+      return data.uid == uid &&
+        isStringWithin(data.title, 1, 200) &&
+        isStringWithin(data.category, 1, 60) &&
+        data.progress is int && data.progress >= 0 && data.progress <= 100 &&
+        isNullableStringWithin(data.targetDate, 40) &&
+        data.status in ['active', 'paused', 'achieved', 'archived'] &&
+        data.isDemo is bool &&
+        data.schemaVersion == 1;
+    }
+
+    function isValidHabit(data, uid) {
+      return data.uid == uid &&
+        isStringWithin(data.title, 1, 160) &&
+        data.frequency in ['daily', 'weekly', 'monthly'] &&
+        data.graceDays is int && data.graceDays >= 0 && data.graceDays <= 3 &&
+        data.currentStreak is int && data.currentStreak >= 0 && data.currentStreak <= 10000 &&
+        data.consistency30d is int && data.consistency30d >= 0 && data.consistency30d <= 100 &&
+        isNullableStringWithin(data.lastCompletedDate, 20) &&
+        data.isDemo is bool &&
+        data.schemaVersion == 1;
+    }
+
+    function isValidWageJob(data, uid) {
+      return data.uid == uid &&
+        isIsoDate(data.date) &&
+        isStringWithin(data.clientOrNote, 1, 160) &&
+        data.attendanceStatus in ['worked', 'missed', 'rest'] &&
+        data.amountAgreedMinor is int && data.amountAgreedMinor >= 0 && data.amountAgreedMinor <= 1000000000 &&
+        data.amountReceivedMinor is int && data.amountReceivedMinor >= 0 && data.amountReceivedMinor <= 1000000000 &&
+        isCurrency(data.currency) &&
+        data.paymentStatus in ['paid', 'pending', 'partial'] &&
+        data.isDemo is bool &&
+        data.schemaVersion == 1;
+    }
+
+    // -------------------------------------------------------------------------
+    // User-Scoped Collections (Strictly Private to Owner)
+    // -------------------------------------------------------------------------
+    match /users/{uid} {
+      allow get: if isValidId(uid) && isOwner(uid);
+      allow list: if false;
+      allow create: if isValidId(uid) && isOwner(uid) &&
+        incoming().keys().hasAll([
+          'uid', 'displayName', 'email', 'locale', 'country', 'timeZone',
+          'dateFormat', 'weekStart', 'clock', 'currency', 'units', 'numeralSystem',
+          'roles', 'responsibilities', 'focusAreas', 'onboardingCompleted',
+          'onboardingStep', 'schemaVersion', 'createdAt', 'updatedAt'
+        ]) &&
+        incoming().keys().hasOnly([
+          'uid', 'displayName', 'email', 'locale', 'country', 'timeZone',
+          'dateFormat', 'weekStart', 'clock', 'currency', 'units', 'numeralSystem',
+          'roles', 'responsibilities', 'focusAreas', 'onboardingCompleted',
+          'onboardingStep', 'schemaVersion', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidUserProfile(incoming(), uid) &&
+        hasValidTimestampsOnCreate(incoming());
+
+      allow update: if isValidId(uid) && isOwner(uid) &&
+        isValidUserProfile(incoming(), uid) &&
+        hasValidTimestampsOnUpdate(incoming()) &&
+        incoming().uid == existing().uid &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'displayName', 'locale', 'country', 'timeZone', 'dateFormat',
+          'weekStart', 'clock', 'currency', 'units', 'numeralSystem',
+          'roles', 'responsibilities', 'focusAreas', 'onboardingCompleted',
+          'onboardingStep', 'updatedAt'
+        ]);
+
+      allow delete: if isValidId(uid) && isOwner(uid);
+
+      // Settings Docs (Explicitly enumerated)
+      match /settings/modules {
+        allow get: if isValidId(uid) && isOwner(uid);
+        allow list: if false;
+        allow create: if validUserOwnedCreate(uid,
+          ['uid', 'enabledModules', 'moduleOrder', 'simplifiedWageMode', 'elderlyLargeMode', 'schemaVersion', 'createdAt', 'updatedAt'],
+          ['uid', 'enabledModules', 'moduleOrder', 'simplifiedWageMode', 'elderlyLargeMode', 'schemaVersion', 'createdAt', 'updatedAt']
+        ) && isValidStringList(incoming().enabledModules, 30) && isValidStringList(incoming().moduleOrder, 30) &&
+          incoming().simplifiedWageMode is bool && incoming().elderlyLargeMode is bool;
+        allow update: if validUserOwnedUpdate(uid,
+          ['uid', 'enabledModules', 'moduleOrder', 'simplifiedWageMode', 'elderlyLargeMode', 'schemaVersion', 'createdAt', 'updatedAt'],
+          ['uid', 'createdAt', 'schemaVersion']
+        ) && isValidStringList(incoming().enabledModules, 30) && isValidStringList(incoming().moduleOrder, 30) &&
+          incoming().simplifiedWageMode is bool && incoming().elderlyLargeMode is bool;
+        allow delete: if isValidId(uid) && isOwner(uid);
+      }
+
+      match /settings/dashboardLayout {
+        allow get: if isValidId(uid) && isOwner(uid);
+        allow list: if false;
+        allow create: if validUserOwnedCreate(uid,
+          ['uid', 'widgetOrder', 'hiddenWidgets', 'schemaVersion', 'createdAt', 'updatedAt'],
+          ['uid', 'widgetOrder', 'hiddenWidgets', 'schemaVersion', 'createdAt', 'updatedAt']
+        ) && isValidStringList(incoming().widgetOrder, 30) && isValidStringList(incoming().hiddenWidgets, 30);
+        allow update: if validUserOwnedUpdate(uid,
+          ['uid', 'widgetOrder', 'hiddenWidgets', 'schemaVersion', 'createdAt', 'updatedAt'],
+          ['uid', 'createdAt', 'schemaVersion']
+        ) && isValidStringList(incoming().widgetOrder, 30) && isValidStringList(incoming().hiddenWidgets, 30);
+        allow delete: if isValidId(uid) && isOwner(uid);
+      }
+
+      match /settings/appearance {
+        allow get: if isValidId(uid) && isOwner(uid);
+        allow list: if false;
+        allow create: if validUserOwnedCreate(uid,
+          ['uid', 'theme', 'textSize', 'celebrationsEnabled', 'reducedMotion', 'schemaVersion', 'createdAt', 'updatedAt'],
+          ['uid', 'theme', 'textSize', 'celebrationsEnabled', 'reducedMotion', 'schemaVersion', 'createdAt', 'updatedAt']
+        ) && incoming().theme in ['light', 'dark', 'system'] &&
+          incoming().textSize in ['normal', 'large', 'extra_large'] &&
+          incoming().celebrationsEnabled is bool && incoming().reducedMotion is bool;
+        allow update: if validUserOwnedUpdate(uid,
+          ['uid', 'theme', 'textSize', 'celebrationsEnabled', 'reducedMotion', 'schemaVersion', 'createdAt', 'updatedAt'],
+          ['uid', 'createdAt', 'schemaVersion']
+        ) && incoming().theme in ['light', 'dark', 'system'] &&
+          incoming().textSize in ['normal', 'large', 'extra_large'] &&
+          incoming().celebrationsEnabled is bool && incoming().reducedMotion is bool;
+        allow delete: if isValidId(uid) && isOwner(uid);
+      }
+
+      match /settings/notifications {
+        allow get: if isValidId(uid) && isOwner(uid);
+        allow list: if false;
+        allow create: if validUserOwnedCreate(uid,
+          ['uid', 'inAppEnabled', 'browserNotificationsEnabled', 'quietHoursStart', 'quietHoursEnd', 'schemaVersion', 'createdAt', 'updatedAt'],
+          ['uid', 'inAppEnabled', 'browserNotificationsEnabled', 'quietHoursStart', 'quietHoursEnd', 'schemaVersion', 'createdAt', 'updatedAt']
+        ) && incoming().inAppEnabled is bool && incoming().browserNotificationsEnabled is bool &&
+          isStringWithin(incoming().quietHoursStart, 5, 5) && isStringWithin(incoming().quietHoursEnd, 5, 5);
+        allow update: if validUserOwnedUpdate(uid,
+          ['uid', 'inAppEnabled', 'browserNotificationsEnabled', 'quietHoursStart', 'quietHoursEnd', 'schemaVersion', 'createdAt', 'updatedAt'],
+          ['uid', 'createdAt', 'schemaVersion']
+        ) && incoming().inAppEnabled is bool && incoming().browserNotificationsEnabled is bool &&
+          isStringWithin(incoming().quietHoursStart, 5, 5) && isStringWithin(incoming().quietHoursEnd, 5, 5);
+        allow delete: if isValidId(uid) && isOwner(uid);
+      }
+
+      match /settings/spiritual {
+        allow get: if isValidId(uid) && isOwner(uid);
+        allow list: if false;
+        allow create: if validUserOwnedCreate(uid,
+          ['uid', 'mode', 'cityName', 'latitude', 'longitude', 'locationMethod', 'calculationMethod', 'asrMethod', 'schemaVersion', 'createdAt', 'updatedAt'],
+          ['uid', 'mode', 'cityName', 'latitude', 'longitude', 'locationMethod', 'calculationMethod', 'asrMethod', 'adjustmentsJson', 'ramadanOverride', 'quranTotalPages', 'quranCurrentPage', 'quranPagesPerDay', 'schemaVersion', 'createdAt', 'updatedAt']
+        ) && incoming().mode in ['none', 'muslim', 'other'] &&
+          isStringWithin(incoming().cityName, 0, 120) &&
+          (incoming().latitude == null || (incoming().latitude is number && incoming().latitude >= -90 && incoming().latitude <= 90)) &&
+          (incoming().longitude == null || (incoming().longitude is number && incoming().longitude >= -180 && incoming().longitude <= 180)) &&
+          incoming().locationMethod in ['none', 'manual', 'geolocation'] &&
+          isStringWithin(incoming().calculationMethod, 1, 40) &&
+          incoming().asrMethod in ['standard', 'hanafi'];
+        allow update: if validUserOwnedUpdate(uid,
+          ['uid', 'mode', 'cityName', 'latitude', 'longitude', 'locationMethod', 'calculationMethod', 'asrMethod', 'adjustmentsJson', 'ramadanOverride', 'quranTotalPages', 'quranCurrentPage', 'quranPagesPerDay', 'schemaVersion', 'createdAt', 'updatedAt'],
+          ['uid', 'createdAt', 'schemaVersion']
+        ) && incoming().mode in ['none', 'muslim', 'other'] &&
+          isStringWithin(incoming().cityName, 0, 120) &&
+          (incoming().latitude == null || (incoming().latitude is number && incoming().latitude >= -90 && incoming().latitude <= 90)) &&
+          (incoming().longitude == null || (incoming().longitude is number && incoming().longitude >= -180 && incoming().longitude <= 180)) &&
+          incoming().locationMethod in ['none', 'manual', 'geolocation'] &&
+          isStringWithin(incoming().calculationMethod, 1, 40) &&
+          incoming().asrMethod in ['standard', 'hanafi'];
+        allow delete: if isValidId(uid) && isOwner(uid);
+      }
+
+      match /settings/ai {
+        allow get: if isValidId(uid) && isOwner(uid);
+        allow list: if false;
+        allow create: if validUserOwnedCreate(uid,
+          ['uid', 'enabled', 'allowedCategories', 'schemaVersion', 'createdAt', 'updatedAt'],
+          ['uid', 'enabled', 'allowedCategories', 'schemaVersion', 'createdAt', 'updatedAt']
+        ) && incoming().enabled is bool && isValidStringList(incoming().allowedCategories, 8);
+        allow update: if validUserOwnedUpdate(uid,
+          ['uid', 'enabled', 'allowedCategories', 'schemaVersion', 'createdAt', 'updatedAt'],
+          ['uid', 'createdAt', 'schemaVersion']
+        ) && incoming().enabled is bool && isValidStringList(incoming().allowedCategories, 8);
+        allow delete: if isValidId(uid) && isOwner(uid);
+      }
+
+      match /settings/security {
+        allow get: if isValidId(uid) && isOwner(uid);
+        allow list: if false;
+        allow create: if validUserOwnedCreate(uid,
+          ['uid', 'pinSalt', 'journalPinHash', 'financePinHash', 'schemaVersion', 'createdAt', 'updatedAt'],
+          ['uid', 'pinSalt', 'journalPinHash', 'financePinHash', 'schemaVersion', 'createdAt', 'updatedAt']
+        ) && isStringWithin(incoming().pinSalt, 0, 128) &&
+          isNullableStringWithin(incoming().journalPinHash, 128) &&
+          isNullableStringWithin(incoming().financePinHash, 128);
+        allow update: if validUserOwnedUpdate(uid,
+          ['uid', 'pinSalt', 'journalPinHash', 'financePinHash', 'schemaVersion', 'createdAt', 'updatedAt'],
+          ['uid', 'createdAt', 'schemaVersion']
+        ) && isStringWithin(incoming().pinSalt, 0, 128) &&
+          isNullableStringWithin(incoming().journalPinHash, 128) &&
+          isNullableStringWithin(incoming().financePinHash, 128);
+        allow delete: if isValidId(uid) && isOwner(uid);
+      }
+
+      // Tasks (Phase 2 + Phase 3 extended fields)
+      match /tasks/{taskId} {
+        allow get: if isValidId(uid) && isValidId(taskId) && isOwner(uid);
+        allow list: if isOwner(uid) && resource.data.uid == request.auth.uid;
+        allow create: if validUserOwnedCreate(uid,
+          ['uid', 'title', 'notes', 'status', 'priority', 'dueDate', 'category', 'isDemo', 'schemaVersion', 'createdAt', 'updatedAt'],
+          ['uid', 'title', 'notes', 'status', 'priority', 'dueDate', 'category', 'subtasks', 'tags', 'quadrant', 'estimatedMinutes', 'scheduledStart', 'scheduledEnd', 'linkedGoalId', 'linkedSubjectId', 'reminderMinutes', 'rrule', 'isDemo', 'schemaVersion', 'createdAt', 'updatedAt']
+        ) && isValidId(taskId) && isValidTask(incoming(), uid);
+        allow update: if validUserOwnedUpdate(uid,
+          ['uid', 'title', 'notes', 'status', 'priority', 'dueDate', 'category', 'subtasks', 'tags', 'quadrant', 'estimatedMinutes', 'scheduledStart', 'scheduledEnd', 'linkedGoalId', 'linkedSubjectId', 'reminderMinutes', 'rrule', 'isDemo', 'schemaVersion', 'createdAt', 'updatedAt'],
+          ['uid', 'createdAt', 'isDemo', 'schemaVersion']
+        ) && isValidId(taskId) && isValidTask(incoming(), uid);
+        allow delete: if isValidId(uid) && isValidId(taskId) && isOwner(uid);
+      }
+
+      // Calendars & Events
+      match /calendars/{calId} {
+        allow get: if isValidId(uid) && isValidId(calId) && isOwner(uid);
+        allow list: if isOwner(uid) && resource.data.uid == request.auth.uid;
+        allow create: if validUserOwnedCreate(uid,
+          ['uid', 'name', 'color', 'visible', 'isDefault', 'schemaVersion', 'createdAt', 'updatedAt'],
+          ['uid', 'name', 'color', 'visible', 'isDefault', 'schemaVersion', 'createdAt', 'updatedAt']
+        ) && isValidId(calId) && isStringWithin(incoming().name, 1, 80) && isHexColor(incoming().color) &&
+          incoming().visible is bool && incoming().isDefault is bool;
+        allow update: if validUserOwnedUpdate(uid,
+          ['uid', 'name', 'color', 'visible', 'isDefault', 'schemaVersion', 'createdAt', 'updatedAt'],
+          ['uid', 'createdAt', 'schemaVersion']
+        ) && isValidId(calId) && isStringWithin(incoming().name, 1, 80) && isHexColor(incoming().color) &&
+          incoming().visible is bool && incoming().isDefault is bool;
+        allow delete: if isValidId(uid) && isValidId(calId) && isOwner(uid);
+      }
+
+      match /events/{eventId} {
+        allow get: if isValidId(uid) && isValidId(eventId) && isOwner(uid);
+        allow list: if isOwner(uid) && resource.data.uid == request.auth.uid;
+        allow create: if validUserOwnedCreate(uid,
+          ['uid', 'calendarId', 'title', 'description', 'startIso', 'endIso', 'allDay', 'timeZone', 'rrule', 'exdates', 'overridesJson', 'location', 'reminderMinutes', 'linkedTaskId', 'isDemo', 'schemaVersion', 'createdAt', 'updatedAt'],
+          ['uid', 'calendarId', 'title', 'description', 'startIso', 'endIso', 'allDay', 'timeZone', 'rrule', 'exdates', 'overridesJson', 'location', 'reminderMinutes', 'linkedTaskId', 'isDemo', 'schemaVersion', 'createdAt', 'updatedAt']
+        ) && isValidId(eventId) && isStringWithin(incoming().title, 1, 200) &&
+          isStringWithin(incoming().startIso, 10, 40) && isStringWithin(incoming().endIso, 10, 40) &&
+          incoming().allDay is bool && isStringWithin(incoming().timeZone, 1, 100) &&
+          isValidStringList(incoming().exdates, 100) && isStringWithin(incoming().overridesJson, 0, 4000) &&
+          incoming().isDemo is bool;
+        allow update: if validUserOwnedUpdate(uid,
+          ['uid', 'calendarId', 'title', 'description', 'startIso', 'endIso', 'allDay', 'timeZone', 'rrule', 'exdates', 'overridesJson', 'location', 'reminderMinutes', 'linkedTaskId', 'isDemo', 'schemaVersion', 'createdAt', 'updatedAt'],
+          ['uid', 'createdAt', 'isDemo', 'schemaVersion']
+        ) && isValidId(eventId) && isStringWithin(incoming().title, 1, 200) &&
+          isStringWithin(incoming().startIso, 10, 40) && isStringWithin(incoming().endIso, 10, 40) &&
+          incoming().allDay is bool && isStringWithin(incoming().timeZone, 1, 100) &&
+          isValidStringList(incoming().exdates, 100) && isStringWithin(incoming().overridesJson, 0, 4000);
+        allow delete: if isValidId(uid) && isValidId(eventId) && isOwner(uid);
+      }
+
+      // Goals
+      match /goals/{goalId} {
+        allow get: if isValidId(uid) && isValidId(goalId) && isOwner(uid);
+        allow list: if isOwner(uid) && resource.data.uid == request.auth.uid;
+        allow create: if validUserOwnedCreate(uid,
+          ['uid', 'title', 'category', 'progress', 'targetDate', 'status', 'isDemo', 'schemaVersion', 'createdAt', 'updatedAt'],
+          ['uid', 'title', 'category', 'progress', 'targetDate', 'status', 'horizon', 'targetValue', 'currentValue', 'unit', 'milestones', 'isDemo', 'schemaVersion', 'createdAt', 'updatedAt']
+        ) && isValidId(goalId) && isValidGoal(incoming(), uid);
+        allow update: if validUserOwnedUpdate(uid,
+          ['uid', 'title', 'category', 'progress', 'targetDate', 'status', 'horizon', 'targetValue', 'currentValue', 'unit', 'milestones', 'isDemo', 'schemaVersion', 'createdAt', 'updatedAt'],
+          ['uid', 'createdAt', 'isDemo', 'schemaVersion']
+        ) && isValidId(goalId) && isValidGoal(incoming(), uid);
+        allow delete: if isValidId(uid) && isValidId(goalId) && isOwner(uid);
+      }
+
+      // Habits & Habit Logs
+      match /habits/{habitId} {
+        allow get: if isValidId(uid) && isValidId(habitId) && isOwner(uid);
+        allow list: if isOwner(uid) && resource.data.uid == request.auth.uid;
+        allow create: if validUserOwnedCreate(uid,
+          ['uid', 'title', 'frequency', 'graceDays', 'currentStreak', 'consistency30d', 'lastCompletedDate', 'isDemo', 'schemaVersion', 'createdAt', 'updatedAt'],
+          ['uid', 'title', 'frequency', 'graceDays', 'currentStreak', 'consistency30d', 'lastCompletedDate', 'habitType', 'targetValue', 'unit', 'restDays', 'isDemo', 'schemaVersion', 'createdAt', 'updatedAt']
+        ) && isValidId(habitId) && isValidHabit(incoming(), uid);
+        allow update: if validUserOwnedUpdate(uid,
+          ['uid', 'title', 'frequency', 'graceDays', 'currentStreak', 'consistency30d', 'lastCompletedDate', 'habitType', 'targetValue', 'unit', 'restDays', 'isDemo', 'schemaVersion', 'createdAt', 'updatedAt'],
+          ['uid', 'createdAt', 'isDemo', 'schemaVersion']
+        ) && isValidId(habitId) && isValidHabit(incoming(), uid);
+        allow delete: if isValidId(uid) && isValidId(habitId) && isOwner(uid);
+      }
+
+      match /habitLogs/{logId} {
+        allow get: if isValidId(uid) && isValidId(logId) && isOwner(uid);
+        allow list: if isOwner(uid) && resource.data.uid == request.auth.uid;
+        allow create: if validUserOwnedCreate(uid,
+          ['uid', 'habitId', 'date', 'status', 'value', 'note', 'schemaVersion', 'createdAt', 'updatedAt'],
+          ['uid', 'habitId', 'date', 'status', 'value', 'note', 'schemaVersion', 'createdAt', 'updatedAt']
+        ) && isValidId(logId) && isIsoDate(incoming().date) &&
+          incoming().status in ['done', 'rest', 'missed', 'grace'] &&
+          incoming().value is number && incoming().value >= 0 && incoming().value <= 10000;
+        allow update: if validUserOwnedUpdate(uid,
+          ['uid', 'habitId', 'date', 'status', 'value', 'note', 'schemaVersion', 'createdAt', 'updatedAt'],
+          ['uid', 'habitId', 'date', 'createdAt', 'schemaVersion']
+        ) && isValidId(logId) && incoming().status in ['done', 'rest', 'missed', 'grace'] &&
+          incoming().value is number && incoming().value >= 0 && incoming().value <= 10000;
+        allow delete: if isValidId(uid) && isValidId(logId) && isOwner(uid);
+      }
+
+      // Notes & Journal
+      match /notes/{noteId} {
+        allow get: if isValidId(uid) && isValidId(noteId) && isOwner(uid);
+        allow list: if isOwner(uid) && resource.data.uid == request.auth.uid;
+        allow create: if validUserOwnedCreate(uid,
+          ['uid', 'title', 'contentHtml', 'entryType', 'mood', 'tags', 'dateIso', 'pinned', 'isDemo', 'schemaVersion', 'createdAt', 'updatedAt'],
+          ['uid', 'title', 'contentHtml', 'entryType', 'mood', 'tags', 'dateIso', 'pinned', 'isDemo', 'schemaVersion', 'createdAt', 'updatedAt']
+        ) && isValidId(noteId) && isStringWithin(incoming().title, 1, 200) &&
+          isStringWithin(incoming().contentHtml, 0, 30000) && incoming().entryType in ['note', 'journal'] &&
+          isIsoDate(incoming().dateIso) && isValidStringList(incoming().tags, 15) &&
+          incoming().pinned is bool && incoming().isDemo is bool;
+        allow update: if validUserOwnedUpdate(uid,
+          ['uid', 'title', 'contentHtml', 'entryType', 'mood', 'tags', 'dateIso', 'pinned', 'isDemo', 'schemaVersion', 'createdAt', 'updatedAt'],
+          ['uid', 'createdAt', 'isDemo', 'schemaVersion']
+        ) && isValidId(noteId) && isStringWithin(incoming().title, 1, 200) &&
+          isStringWithin(incoming().contentHtml, 0, 30000) && incoming().entryType in ['note', 'journal'] &&
+          isIsoDate(incoming().dateIso) && isValidStringList(incoming().tags, 15) &&
+          incoming().pinned is bool;
+        allow delete: if isValidId(uid) && isValidId(noteId) && isOwner(uid);
+      }
+
+      // Notifications
+      match /notifications/{notifId} {
+        allow get: if isValidId(uid) && isValidId(notifId) && isOwner(uid);
+        allow list: if isOwner(uid) && resource.data.uid == request.auth.uid;
+        allow create: if validUserOwnedCreate(uid,
+          ['uid', 'title', 'body', 'scheduledAtIso', 'delivered', 'acknowledged', 'kind', 'linkRoute', 'schemaVersion', 'createdAt', 'updatedAt'],
+          ['uid', 'title', 'body', 'scheduledAtIso', 'delivered', 'acknowledged', 'kind', 'linkRoute', 'schemaVersion', 'createdAt', 'updatedAt']
+        ) && isValidId(notifId) && isStringWithin(incoming().title, 1, 160) &&
+          incoming().kind in ['task', 'event', 'habit', 'prayer', 'bill', 'exam', 'system'] &&
+          incoming().delivered is bool && incoming().acknowledged is bool;
+        allow update: if validUserOwnedUpdate(uid,
+          ['uid', 'title', 'body', 'scheduledAtIso', 'delivered', 'acknowledged', 'kind', 'linkRoute', 'schemaVersion', 'createdAt', 'updatedAt'],
+          ['uid', 'createdAt', 'schemaVersion']
+        ) && isValidId(notifId) && incoming().delivered is bool && incoming().acknowledged is bool;
+        allow delete: if isValidId(uid) && isValidId(notifId) && isOwner(uid);
+      }
+
+      // Wage Jobs
+      match /wageJobs/{entryId} {
+        allow get: if isValidId(uid) && isValidId(entryId) && isOwner(uid);
+        allow list: if isOwner(uid) && resource.data.uid == request.auth.uid;
+        allow create: if validUserOwnedCreate(uid,
+          ['uid', 'date', 'clientOrNote', 'attendanceStatus', 'amountAgreedMinor', 'amountReceivedMinor', 'currency', 'paymentStatus', 'isDemo', 'schemaVersion', 'createdAt', 'updatedAt'],
+          ['uid', 'date', 'clientOrNote', 'attendanceStatus', 'amountAgreedMinor', 'amountReceivedMinor', 'currency', 'paymentStatus', 'isDemo', 'schemaVersion', 'createdAt', 'updatedAt']
+        ) && isValidId(entryId) && isValidWageJob(incoming(), uid);
+        allow update: if validUserOwnedUpdate(uid,
+          ['uid', 'date', 'clientOrNote', 'attendanceStatus', 'amountAgreedMinor', 'amountReceivedMinor', 'currency', 'paymentStatus', 'isDemo', 'schemaVersion', 'createdAt', 'updatedAt'],
+          ['uid', 'createdAt', 'isDemo', 'schemaVersion']
+        ) && isValidId(entryId) && isValidWageJob(incoming(), uid);
+        allow delete: if isValidId(uid) && isValidId(entryId) && isOwner(uid);
+      }
+
+      // Study Module Collections
+      match /semesters/{docId} {
+        allow get: if isValidId(uid) && isValidId(docId) && isOwner(uid);
+        allow list: if isOwner(uid) && resource.data.uid == request.auth.uid;
+        allow create: if validUserOwnedCreate(uid,
+          ['uid', 'name', 'startDate', 'endDate', 'status', 'gpaScale', 'schemaVersion', 'createdAt', 'updatedAt'],
+          ['uid', 'name', 'startDate', 'endDate', 'status', 'gpaScale', 'schemaVersion', 'createdAt', 'updatedAt']
+        ) && isValidId(docId) && isStringWithin(incoming().name, 1, 100) &&
+          incoming().status in ['active', 'completed', 'planned'] &&
+          incoming().gpaScale is number && incoming().gpaScale >= 1 && incoming().gpaScale <= 10;
+        allow update: if validUserOwnedUpdate(uid,
+          ['uid', 'name', 'startDate', 'endDate', 'status', 'gpaScale', 'schemaVersion', 'createdAt', 'updatedAt'],
+          ['uid', 'createdAt', 'schemaVersion']
+        ) && isValidId(docId) && incoming().status in ['active', 'completed', 'planned'];
+        allow delete: if isValidId(uid) && isValidId(docId) && isOwner(uid);
+      }
+
+      match /subjects/{docId} {
+        allow get: if isValidId(uid) && isValidId(docId) && isOwner(uid);
+        allow list: if isOwner(uid) && resource.data.uid == request.auth.uid;
+        allow create: if validUserOwnedCreate(uid,
+          ['uid', 'semesterId', 'code', 'name', 'instructor', 'credits', 'color', 'targetAttendancePct', 'schemaVersion', 'createdAt', 'updatedAt'],
+          ['uid', 'semesterId', 'code', 'name', 'instructor', 'credits', 'color', 'targetAttendancePct', 'schemaVersion', 'createdAt', 'updatedAt']
+        ) && isValidId(docId) && isStringWithin(incoming().name, 1, 140) && isHexColor(incoming().color) &&
+          incoming().credits is number && incoming().credits >= 0 && incoming().credits <= 30;
+        allow update: if validUserOwnedUpdate(uid,
+          ['uid', 'semesterId', 'code', 'name', 'instructor', 'credits', 'color', 'targetAttendancePct', 'schemaVersion', 'createdAt', 'updatedAt'],
+          ['uid', 'createdAt', 'schemaVersion']
+        ) && isValidId(docId) && isStringWithin(incoming().name, 1, 140) && isHexColor(incoming().color);
+        allow delete: if isValidId(uid) && isValidId(docId) && isOwner(uid);
+      }
+
+      match /timetableSlots/{docId} {
+        allow get: if isValidId(uid) && isValidId(docId) && isOwner(uid);
+        allow list: if isOwner(uid) && resource.data.uid == request.auth.uid;
+        allow create: if validUserOwnedCreate(uid,
+          ['uid', 'subjectId', 'dayOfWeek', 'startTime', 'endTime', 'room', 'slotType', 'schemaVersion', 'createdAt', 'updatedAt'],
+          ['uid', 'subjectId', 'dayOfWeek', 'startTime', 'endTime', 'room', 'slotType', 'schemaVersion', 'createdAt', 'updatedAt']
+        ) && isValidId(docId) && incoming().dayOfWeek is int && incoming().dayOfWeek >= 0 && incoming().dayOfWeek <= 6 &&
+          incoming().slotType in ['lecture', 'lab', 'tutorial', 'study'];
+        allow update: if validUserOwnedUpdate(uid,
+          ['uid', 'subjectId', 'dayOfWeek', 'startTime', 'endTime', 'room', 'slotType', 'schemaVersion', 'createdAt', 'updatedAt'],
+          ['uid', 'createdAt', 'schemaVersion']
+        ) && isValidId(docId) && incoming().slotType in ['lecture', 'lab', 'tutorial', 'study'];
+        allow delete: if isValidId(uid) && isValidId(docId) && isOwner(uid);
+      }
+
+      match /assignments/{docId} {
+        allow get: if isValidId(uid) && isValidId(docId) && isOwner(uid);
+        allow list: if isOwner(uid) && resource.data.uid == request.auth.uid;
+        allow create: if validUserOwnedCreate(uid,
+          ['uid', 'subjectId', 'title', 'dueDate', 'status', 'weightPct', 'scorePct', 'notes', 'schemaVersion', 'createdAt', 'updatedAt'],
+          ['uid', 'subjectId', 'title', 'dueDate', 'status', 'weightPct', 'scorePct', 'notes', 'schemaVersion', 'createdAt', 'updatedAt']
+        ) && isValidId(docId) && isStringWithin(incoming().title, 1, 180) &&
+          incoming().status in ['todo', 'in_progress', 'submitted', 'graded'];
+        allow update: if validUserOwnedUpdate(uid,
+          ['uid', 'subjectId', 'title', 'dueDate', 'status', 'weightPct', 'scorePct', 'notes', 'schemaVersion', 'createdAt', 'updatedAt'],
+          ['uid', 'createdAt', 'schemaVersion']
+        ) && isValidId(docId) && incoming().status in ['todo', 'in_progress', 'submitted', 'graded'];
+        allow delete: if isValidId(uid) && isValidId(docId) && isOwner(uid);
+      }
+
+      match /exams/{docId} {
+        allow get: if isValidId(uid) && isValidId(docId) && isOwner(uid);
+        allow list: if isOwner(uid) && resource.data.uid == request.auth.uid;
+        allow create: if validUserOwnedCreate(uid,
+          ['uid', 'subjectId', 'title', 'examDate', 'examTime', 'location', 'syllabusTopics', 'revisionPlanJson', 'readinessPct', 'schemaVersion', 'createdAt', 'updatedAt'],
+          ['uid', 'subjectId', 'title', 'examDate', 'examTime', 'location', 'syllabusTopics', 'revisionPlanJson', 'readinessPct', 'schemaVersion', 'createdAt', 'updatedAt']
+        ) && isValidId(docId) && isStringWithin(incoming().title, 1, 180) &&
+          isIsoDate(incoming().examDate) && isValidStringList(incoming().syllabusTopics, 50) &&
+          incoming().readinessPct is int && incoming().readinessPct >= 0 && incoming().readinessPct <= 100;
+        allow update: if validUserOwnedUpdate(uid,
+          ['uid', 'subjectId', 'title', 'examDate', 'examTime', 'location', 'syllabusTopics', 'revisionPlanJson', 'readinessPct', 'schemaVersion', 'createdAt', 'updatedAt'],
+          ['uid', 'createdAt', 'schemaVersion']
+        ) && isValidId(docId) && incoming().readinessPct is int && incoming().readinessPct >= 0 && incoming().readinessPct <= 100;
+        allow delete: if isValidId(uid) && isValidId(docId) && isOwner(uid);
+      }
+
+      match /attendanceLogs/{docId} {
+        allow get: if isValidId(uid) && isValidId(docId) && isOwner(uid);
+        allow list: if isOwner(uid) && resource.data.uid == request.auth.uid;
+        allow create: if validUserOwnedCreate(uid,
+          ['uid', 'subjectId', 'date', 'status', 'note', 'schemaVersion', 'createdAt', 'updatedAt'],
+          ['uid', 'subjectId', 'date', 'status', 'note', 'schemaVersion', 'createdAt', 'updatedAt']
+        ) && isValidId(docId) && isIsoDate(incoming().date) &&
+          incoming().status in ['present', 'absent', 'late', 'cancelled'];
+        allow update: if validUserOwnedUpdate(uid,
+          ['uid', 'subjectId', 'date', 'status', 'note', 'schemaVersion', 'createdAt', 'updatedAt'],
+          ['uid', 'createdAt', 'schemaVersion']
+        ) && isValidId(docId) && incoming().status in ['present', 'absent', 'late', 'cancelled'];
+        allow delete: if isValidId(uid) && isValidId(docId) && isOwner(uid);
+      }
+
+      match /grades/{docId} {
+        allow get: if isValidId(uid) && isValidId(docId) && isOwner(uid);
+        allow list: if isOwner(uid) && resource.data.uid == request.auth.uid;
+        allow create: if validUserOwnedCreate(uid,
+          ['uid', 'semesterId', 'subjectId', 'title', 'credits', 'scorePct', 'letterGrade', 'gradePoints', 'schemaVersion', 'createdAt', 'updatedAt'],
+          ['uid', 'semesterId', 'subjectId', 'title', 'credits', 'scorePct', 'letterGrade', 'gradePoints', 'schemaVersion', 'createdAt', 'updatedAt']
+        ) && isValidId(docId) && incoming().scorePct is number && incoming().scorePct >= 0 && incoming().scorePct <= 100 &&
+          incoming().gradePoints is number && incoming().gradePoints >= 0 && incoming().gradePoints <= 10;
+        allow update: if validUserOwnedUpdate(uid,
+          ['uid', 'semesterId', 'subjectId', 'title', 'credits', 'scorePct', 'letterGrade', 'gradePoints', 'schemaVersion', 'createdAt', 'updatedAt'],
+          ['uid', 'createdAt', 'schemaVersion']
+        ) && isValidId(docId) && incoming().scorePct is number && incoming().scorePct >= 0 && incoming().scorePct <= 100;
+        allow delete: if isValidId(uid) && isValidId(docId) && isOwner(uid);
+      }
+
+      match /researchProjects/{docId} {
+        allow get: if isValidId(uid) && isValidId(docId) && isOwner(uid);
+        allow list: if isOwner(uid) && resource.data.uid == request.auth.uid;
+        allow create: if validUserOwnedCreate(uid,
+          ['uid', 'title', 'supervisor', 'stage', 'targetDate', 'milestonesJson', 'readingListJson', 'notes', 'schemaVersion', 'createdAt', 'updatedAt'],
+          ['uid', 'title', 'supervisor', 'stage', 'targetDate', 'milestonesJson', 'readingListJson', 'notes', 'schemaVersion', 'createdAt', 'updatedAt']
+        ) && isValidId(docId) && incoming().stage in ['proposal', 'literature', 'methodology', 'writing', 'defense', 'published'];
+        allow update: if validUserOwnedUpdate(uid,
+          ['uid', 'title', 'supervisor', 'stage', 'targetDate', 'milestonesJson', 'readingListJson', 'notes', 'schemaVersion', 'createdAt', 'updatedAt'],
+          ['uid', 'createdAt', 'schemaVersion']
+        ) && isValidId(docId) && incoming().stage in ['proposal', 'literature', 'methodology', 'writing', 'defense', 'published'];
+        allow delete: if isValidId(uid) && isValidId(docId) && isOwner(uid);
+      }
+
+      match /studySessions/{docId} {
+        allow get: if isValidId(uid) && isValidId(docId) && isOwner(uid);
+        allow list: if isOwner(uid) && resource.data.uid == request.auth.uid;
+        allow create: if validUserOwnedCreate(uid,
+          ['uid', 'subjectId', 'durationMinutes', 'dateIso', 'mode', 'notes', 'schemaVersion', 'createdAt', 'updatedAt'],
+          ['uid', 'subjectId', 'durationMinutes', 'dateIso', 'mode', 'notes', 'schemaVersion', 'createdAt', 'updatedAt']
+        ) && isValidId(docId) && incoming().durationMinutes is int && incoming().durationMinutes >= 1 && incoming().durationMinutes <= 600 &&
+          incoming().mode in ['pomodoro', 'deep_work'];
+        allow update: if validUserOwnedUpdate(uid,
+          ['uid', 'subjectId', 'durationMinutes', 'dateIso', 'mode', 'notes', 'schemaVersion', 'createdAt', 'updatedAt'],
+          ['uid', 'createdAt', 'schemaVersion']
+        ) && isValidId(docId);
+        allow delete: if isValidId(uid) && isValidId(docId) && isOwner(uid);
+      }
+
+      // Work & Home Collections
+      match /workProjects/{docId} {
+        allow get: if isValidId(uid) && isValidId(docId) && isOwner(uid);
+        allow list: if isOwner(uid) && resource.data.uid == request.auth.uid;
+        allow create: if validUserOwnedCreate(uid,
+          ['uid', 'title', 'clientOrTeam', 'status', 'deadline', 'progress', 'notes', 'schemaVersion', 'createdAt', 'updatedAt'],
+          ['uid', 'title', 'clientOrTeam', 'status', 'deadline', 'progress', 'notes', 'schemaVersion', 'createdAt', 'updatedAt']
+        ) && isValidId(docId) && incoming().status in ['active', 'on_hold', 'completed'] &&
+          incoming().progress is int && incoming().progress >= 0 && incoming().progress <= 100;
+        allow update: if validUserOwnedUpdate(uid,
+          ['uid', 'title', 'clientOrTeam', 'status', 'deadline', 'progress', 'notes', 'schemaVersion', 'createdAt', 'updatedAt'],
+          ['uid', 'createdAt', 'schemaVersion']
+        ) && isValidId(docId) && incoming().status in ['active', 'on_hold', 'completed'];
+        allow delete: if isValidId(uid) && isValidId(docId) && isOwner(uid);
+      }
+
+      match /meetings/{docId} {
+        allow get: if isValidId(uid) && isValidId(docId) && isOwner(uid);
+        allow list: if isOwner(uid) && resource.data.uid == request.auth.uid;
+        allow create: if validUserOwnedCreate(uid,
+          ['uid', 'projectId', 'title', 'dateIso', 'timeStr', 'attendees', 'agenda', 'notes', 'schemaVersion', 'createdAt', 'updatedAt'],
+          ['uid', 'projectId', 'title', 'dateIso', 'timeStr', 'attendees', 'agenda', 'notes', 'schemaVersion', 'createdAt', 'updatedAt']
+        ) && isValidId(docId) && isIsoDate(incoming().dateIso) && isValidStringList(incoming().attendees, 20);
+        allow update: if validUserOwnedUpdate(uid,
+          ['uid', 'projectId', 'title', 'dateIso', 'timeStr', 'attendees', 'agenda', 'notes', 'schemaVersion', 'createdAt', 'updatedAt'],
+          ['uid', 'createdAt', 'schemaVersion']
+        ) && isValidId(docId) && isValidStringList(incoming().attendees, 20);
+        allow delete: if isValidId(uid) && isValidId(docId) && isOwner(uid);
+      }
+
+      match /skills/{docId} {
+        allow get: if isValidId(uid) && isValidId(docId) && isOwner(uid);
+        allow list: if isOwner(uid) && resource.data.uid == request.auth.uid;
+        allow create: if validUserOwnedCreate(uid,
+          ['uid', 'name', 'currentLevel', 'targetLevel', 'hoursLogged', 'nextStep', 'schemaVersion', 'createdAt', 'updatedAt'],
+          ['uid', 'name', 'currentLevel', 'targetLevel', 'hoursLogged', 'nextStep', 'schemaVersion', 'createdAt', 'updatedAt']
+        ) && isValidId(docId) && incoming().hoursLogged is number && incoming().hoursLogged >= 0;
+        allow update: if validUserOwnedUpdate(uid,
+          ['uid', 'name', 'currentLevel', 'targetLevel', 'hoursLogged', 'nextStep', 'schemaVersion', 'createdAt', 'updatedAt'],
+          ['uid', 'createdAt', 'schemaVersion']
+        ) && isValidId(docId);
+        allow delete: if isValidId(uid) && isValidId(docId) && isOwner(uid);
+      }
+
+      match /chores/{docId} {
+        allow get: if isValidId(uid) && isValidId(docId) && isOwner(uid);
+        allow list: if isOwner(uid) && resource.data.uid == request.auth.uid;
+        allow create: if validUserOwnedCreate(uid,
+          ['uid', 'title', 'frequency', 'assignee', 'lastDoneDate', 'nextDueDate', 'completed', 'schemaVersion', 'createdAt', 'updatedAt'],
+          ['uid', 'title', 'frequency', 'assignee', 'lastDoneDate', 'nextDueDate', 'completed', 'schemaVersion', 'createdAt', 'updatedAt']
+        ) && isValidId(docId) && incoming().frequency in ['daily', 'weekly', 'biweekly', 'monthly'] && incoming().completed is bool;
+        allow update: if validUserOwnedUpdate(uid,
+          ['uid', 'title', 'frequency', 'assignee', 'lastDoneDate', 'nextDueDate', 'completed', 'schemaVersion', 'createdAt', 'updatedAt'],
+          ['uid', 'createdAt', 'schemaVersion']
+        ) && isValidId(docId) && incoming().completed is bool;
+        allow delete: if isValidId(uid) && isValidId(docId) && isOwner(uid);
+      }
+
+      match /groceryItems/{docId} {
+        allow get: if isValidId(uid) && isValidId(docId) && isOwner(uid);
+        allow list: if isOwner(uid) && resource.data.uid == request.auth.uid;
+        allow create: if validUserOwnedCreate(uid,
+          ['uid', 'name', 'quantity', 'category', 'checked', 'fromMealPlanId', 'schemaVersion', 'createdAt', 'updatedAt'],
+          ['uid', 'name', 'quantity', 'category', 'checked', 'fromMealPlanId', 'schemaVersion', 'createdAt', 'updatedAt']
+        ) && isValidId(docId) && incoming().checked is bool;
+        allow update: if validUserOwnedUpdate(uid,
+          ['uid', 'name', 'quantity', 'category', 'checked', 'fromMealPlanId', 'schemaVersion', 'createdAt', 'updatedAt'],
+          ['uid', 'createdAt', 'schemaVersion']
+        ) && isValidId(docId) && incoming().checked is bool;
+        allow delete: if isValidId(uid) && isValidId(docId) && isOwner(uid);
+      }
+
+      match /mealPlans/{docId} {
+        allow get: if isValidId(uid) && isValidId(docId) && isOwner(uid);
+        allow list: if isOwner(uid) && resource.data.uid == request.auth.uid;
+        allow create: if validUserOwnedCreate(uid,
+          ['uid', 'dateIso', 'mealType', 'title', 'ingredients', 'notes', 'schemaVersion', 'createdAt', 'updatedAt'],
+          ['uid', 'dateIso', 'mealType', 'title', 'ingredients', 'notes', 'schemaVersion', 'createdAt', 'updatedAt']
+        ) && isValidId(docId) && incoming().mealType in ['breakfast', 'lunch', 'dinner', 'snack'] &&
+          isValidStringList(incoming().ingredients, 30);
+        allow update: if validUserOwnedUpdate(uid,
+          ['uid', 'dateIso', 'mealType', 'title', 'ingredients', 'notes', 'schemaVersion', 'createdAt', 'updatedAt'],
+          ['uid', 'createdAt', 'schemaVersion']
+        ) && isValidId(docId);
+        allow delete: if isValidId(uid) && isValidId(docId) && isOwner(uid);
+      }
+
+      // Spiritual Collections (Owner Only)
+      match /spiritualPrayerLogs/{dateStr} {
+        allow get: if isValidId(uid) && isIsoDate(dateStr) && isOwner(uid);
+        allow list: if isOwner(uid) && resource.data.uid == request.auth.uid;
+        allow create: if validUserOwnedCreate(uid,
+          ['uid', 'date', 'fajr', 'dhuhr', 'asr', 'maghrib', 'isha', 'tahajjud', 'taraweeh', 'fastingStatus', 'sadaqahMinor', 'sadaqahCurrency', 'notes', 'schemaVersion', 'createdAt', 'updatedAt'],
+          ['uid', 'date', 'fajr', 'dhuhr', 'asr', 'maghrib', 'isha', 'tahajjud', 'taraweeh', 'fastingStatus', 'sadaqahMinor', 'sadaqahCurrency', 'notes', 'schemaVersion', 'createdAt', 'updatedAt']
+        ) && isIsoDate(dateStr) && incoming().date == dateStr &&
+          incoming().fajr in ['none', 'on_time', 'late', 'missed', 'exempt'] &&
+          incoming().dhuhr in ['none', 'on_time', 'late', 'missed', 'exempt'] &&
+          incoming().asr in ['none', 'on_time', 'late', 'missed', 'exempt'] &&
+          incoming().maghrib in ['none', 'on_time', 'late', 'missed', 'exempt'] &&
+          incoming().isha in ['none', 'on_time', 'late', 'missed', 'exempt'] &&
+          incoming().fastingStatus in ['none', 'fasted', 'exempt', 'missed'] &&
+          incoming().sadaqahMinor is int && incoming().sadaqahMinor >= 0 &&
+          isCurrency(incoming().sadaqahCurrency);
+        allow update: if validUserOwnedUpdate(uid,
+          ['uid', 'date', 'fajr', 'dhuhr', 'asr', 'maghrib', 'isha', 'tahajjud', 'taraweeh', 'fastingStatus', 'sadaqahMinor', 'sadaqahCurrency', 'notes', 'schemaVersion', 'createdAt', 'updatedAt'],
+          ['uid', 'date', 'createdAt', 'schemaVersion']
+        ) && isIsoDate(dateStr) && incoming().sadaqahMinor is int && incoming().sadaqahMinor >= 0;
+        allow delete: if isValidId(uid) && isOwner(uid);
+      }
+
+      match /spiritualPractices/{docId} {
+        allow get: if isValidId(uid) && isValidId(docId) && isOwner(uid);
+        allow list: if isOwner(uid) && resource.data.uid == request.auth.uid;
+        allow create: if validUserOwnedCreate(uid,
+          ['uid', 'title', 'kind', 'textBody', 'targetCount', 'completedTodayCount', 'lastDate', 'schemaVersion', 'createdAt', 'updatedAt'],
+          ['uid', 'title', 'kind', 'textBody', 'targetCount', 'completedTodayCount', 'lastDate', 'schemaVersion', 'createdAt', 'updatedAt']
+        ) && isValidId(docId) && incoming().kind in ['dua', 'dhikr', 'reflection', 'custom'] &&
+          incoming().targetCount is int && incoming().targetCount >= 1 &&
+          incoming().completedTodayCount is int && incoming().completedTodayCount >= 0;
+        allow update: if validUserOwnedUpdate(uid,
+          ['uid', 'title', 'kind', 'textBody', 'targetCount', 'completedTodayCount', 'lastDate', 'schemaVersion', 'createdAt', 'updatedAt'],
+          ['uid', 'createdAt', 'schemaVersion']
+        ) && isValidId(docId) && incoming().completedTodayCount is int && incoming().completedTodayCount >= 0;
+        allow delete: if isValidId(uid) && isValidId(docId) && isOwner(uid);
+      }
+
+      // Personal Finance Collections (Strictly Private to Owner, Minor Units)
+      match /financeTransactions/{docId} {
+        allow get: if isValidId(uid) && isValidId(docId) && isOwner(uid);
+        allow list: if isOwner(uid) && resource.data.uid == request.auth.uid;
+        allow create: if validUserOwnedCreate(uid,
+          ['uid', 'txType', 'amountMinor', 'currency', 'exchangeRateToPrimary', 'category', 'walletLabel', 'dateIso', 'note', 'isDemo', 'schemaVersion', 'createdAt', 'updatedAt'],
+          ['uid', 'txType', 'amountMinor', 'currency', 'exchangeRateToPrimary', 'category', 'walletLabel', 'dateIso', 'note', 'isDemo', 'schemaVersion', 'createdAt', 'updatedAt']
+        ) && isValidId(docId) && incoming().txType in ['income', 'expense', 'transfer'] &&
+          incoming().amountMinor is int && incoming().amountMinor >= 0 && incoming().amountMinor <= 10000000000 &&
+          isCurrency(incoming().currency) && isIsoDate(incoming().dateIso) && incoming().isDemo is bool;
+        allow update: if validUserOwnedUpdate(uid,
+          ['uid', 'txType', 'amountMinor', 'currency', 'exchangeRateToPrimary', 'category', 'walletLabel', 'dateIso', 'note', 'isDemo', 'schemaVersion', 'createdAt', 'updatedAt'],
+          ['uid', 'createdAt', 'isDemo', 'schemaVersion']
+        ) && isValidId(docId) && incoming().amountMinor is int && incoming().amountMinor >= 0 && isCurrency(incoming().currency);
+        allow delete: if isValidId(uid) && isValidId(docId) && isOwner(uid);
+      }
+
+      match /financeBudgets/{docId} {
+        allow get: if isValidId(uid) && isValidId(docId) && isOwner(uid);
+        allow list: if isOwner(uid) && resource.data.uid == request.auth.uid;
+        allow create: if validUserOwnedCreate(uid,
+          ['uid', 'category', 'monthKey', 'limitMinor', 'currency', 'schemaVersion', 'createdAt', 'updatedAt'],
+          ['uid', 'category', 'monthKey', 'limitMinor', 'currency', 'schemaVersion', 'createdAt', 'updatedAt']
+        ) && isValidId(docId) && incoming().limitMinor is int && incoming().limitMinor >= 0 && isCurrency(incoming().currency);
+        allow update: if validUserOwnedUpdate(uid,
+          ['uid', 'category', 'monthKey', 'limitMinor', 'currency', 'schemaVersion', 'createdAt', 'updatedAt'],
+          ['uid', 'createdAt', 'schemaVersion']
+        ) && isValidId(docId) && incoming().limitMinor is int && incoming().limitMinor >= 0;
+        allow delete: if isValidId(uid) && isValidId(docId) && isOwner(uid);
+      }
+
+      match /financeSavings/{docId} {
+        allow get: if isValidId(uid) && isValidId(docId) && isOwner(uid);
+        allow list: if isOwner(uid) && resource.data.uid == request.auth.uid;
+        allow create: if validUserOwnedCreate(uid,
+          ['uid', 'title', 'targetMinor', 'currentMinor', 'currency', 'targetDate', 'notes', 'schemaVersion', 'createdAt', 'updatedAt'],
+          ['uid', 'title', 'targetMinor', 'currentMinor', 'currency', 'targetDate', 'notes', 'schemaVersion', 'createdAt', 'updatedAt']
+        ) && isValidId(docId) && incoming().targetMinor is int && incoming().targetMinor >= 0 &&
+          incoming().currentMinor is int && incoming().currentMinor >= 0 && isCurrency(incoming().currency);
+        allow update: if validUserOwnedUpdate(uid,
+          ['uid', 'title', 'targetMinor', 'currentMinor', 'currency', 'targetDate', 'notes', 'schemaVersion', 'createdAt', 'updatedAt'],
+          ['uid', 'createdAt', 'schemaVersion']
+        ) && isValidId(docId) && incoming().targetMinor is int && incoming().currentMinor is int && incoming().currentMinor >= 0;
+        allow delete: if isValidId(uid) && isValidId(docId) && isOwner(uid);
+      }
+
+      match /financeBills/{docId} {
+        allow get: if isValidId(uid) && isValidId(docId) && isOwner(uid);
+        allow list: if isOwner(uid) && resource.data.uid == request.auth.uid;
+        allow create: if validUserOwnedCreate(uid,
+          ['uid', 'title', 'amountMinor', 'currency', 'dueDate', 'frequency', 'paidForCurrentCycle', 'linkToHome', 'schemaVersion', 'createdAt', 'updatedAt'],
+          ['uid', 'title', 'amountMinor', 'currency', 'dueDate', 'frequency', 'paidForCurrentCycle', 'linkToHome', 'schemaVersion', 'createdAt', 'updatedAt']
+        ) && isValidId(docId) && incoming().amountMinor is int && incoming().amountMinor >= 0 &&
+          isCurrency(incoming().currency) && incoming().frequency in ['once', 'monthly', 'yearly'] &&
+          incoming().paidForCurrentCycle is bool && incoming().linkToHome is bool;
+        allow update: if validUserOwnedUpdate(uid,
+          ['uid', 'title', 'amountMinor', 'currency', 'dueDate', 'frequency', 'paidForCurrentCycle', 'linkToHome', 'schemaVersion', 'createdAt', 'updatedAt'],
+          ['uid', 'createdAt', 'schemaVersion']
+        ) && isValidId(docId) && incoming().amountMinor is int && incoming().amountMinor >= 0;
+        allow delete: if isValidId(uid) && isValidId(docId) && isOwner(uid);
+      }
+
+      match /financeAssets/{docId} {
+        allow get: if isValidId(uid) && isValidId(docId) && isOwner(uid);
+        allow list: if isOwner(uid) && resource.data.uid == request.auth.uid;
+        allow create: if validUserOwnedCreate(uid,
+          ['uid', 'entryKind', 'title', 'amountMinor', 'currency', 'category', 'schemaVersion', 'createdAt', 'updatedAt'],
+          ['uid', 'entryKind', 'title', 'amountMinor', 'currency', 'category', 'schemaVersion', 'createdAt', 'updatedAt']
+        ) && isValidId(docId) && incoming().entryKind in ['asset', 'liability'] &&
+          incoming().amountMinor is int && incoming().amountMinor >= 0 && isCurrency(incoming().currency);
+        allow update: if validUserOwnedUpdate(uid,
+          ['uid', 'entryKind', 'title', 'amountMinor', 'currency', 'category', 'schemaVersion', 'createdAt', 'updatedAt'],
+          ['uid', 'createdAt', 'schemaVersion']
+        ) && isValidId(docId) && incoming().amountMinor is int && incoming().amountMinor >= 0;
+        allow delete: if isValidId(uid) && isValidId(docId) && isOwner(uid);
+      }
+
+      // AI Plans History
+      match /aiPlans/{docId} {
+        allow get: if isValidId(uid) && isValidId(docId) && isOwner(uid);
+        allow list: if isOwner(uid) && resource.data.uid == request.auth.uid;
+        allow create: if validUserOwnedCreate(uid,
+          ['uid', 'actionType', 'promptSummary', 'proposalJson', 'applied', 'undone', 'schemaVersion', 'createdAt', 'updatedAt'],
+          ['uid', 'actionType', 'promptSummary', 'proposalJson', 'applied', 'undone', 'schemaVersion', 'createdAt', 'updatedAt']
+        ) && isValidId(docId) && incoming().actionType in ['plan_day', 'break_down_task', 'weekly_review', 'prioritize_tasks', 'child_helper'] &&
+          incoming().applied is bool && incoming().undone is bool;
+        allow update: if validUserOwnedUpdate(uid,
+          ['uid', 'actionType', 'promptSummary', 'proposalJson', 'applied', 'undone', 'schemaVersion', 'createdAt', 'updatedAt'],
+          ['uid', 'actionType', 'createdAt', 'schemaVersion']
+        ) && isValidId(docId) && incoming().applied is bool && incoming().undone is bool;
+        allow delete: if isValidId(uid) && isValidId(docId) && isOwner(uid);
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // Family Group Collections (RBAC-Protected Shared Workspace)
+    // -------------------------------------------------------------------------
+    match /families/{familyId} {
+      allow get: if isValidId(familyId) && isSignedIn() &&
+        (request.auth.uid in existing().memberIds || existing().ownerUid == request.auth.uid);
+      allow list: if isSignedIn() && request.auth.uid in resource.data.memberIds;
+
+      allow create: if isValidId(familyId) && isSignedIn() &&
+        incoming().ownerUid == request.auth.uid &&
+        isStringWithin(incoming().name, 1, 100) &&
+        incoming().memberIds is list &&
+        incoming().memberIds.size() == 1 &&
+        incoming().memberIds[0] == request.auth.uid &&
+        incoming().schemaVersion == 1 &&
+        hasValidTimestampsOnCreate(incoming());
+
+      allow update: if isValidId(familyId) && isSignedIn() &&
+        hasValidTimestampsOnUpdate(incoming()) &&
+        incoming().ownerUid == existing().ownerUid &&
+        incoming().schemaVersion == 1 &&
+        incoming().memberIds is list &&
+        incoming().memberIds.size() >= 1 &&
+        incoming().memberIds.size() <= 12 &&
+        (
+          existing().ownerUid == request.auth.uid ||
+          (
+            incoming().diff(existing()).affectedKeys().hasOnly(['memberIds', 'updatedAt']) &&
+            incoming().name == existing().name &&
+            incoming().memberIds.size() == existing().memberIds.size() + 1 &&
+            incoming().memberIds.hasAll(existing().memberIds) &&
+            (request.auth.uid in incoming().memberIds) &&
+            exists(/databases/$(database)/documents/families/$(familyId)/members/$(request.auth.uid))
+          )
+        );
+
+      allow delete: if isValidId(familyId) && isSignedIn() && existing().ownerUid == request.auth.uid;
+
+      match /members/{memberUid} {
+        allow get: if isValidId(familyId) && isValidId(memberUid) && isFamilyMember(familyId);
+        allow list: if isFamilyMember(familyId);
+        allow create: if isValidId(familyId) && isValidId(memberUid) && isSignedIn() &&
+          incoming().uid == memberUid &&
+          incoming().schemaVersion == 1 &&
+          hasValidTimestampsOnCreate(incoming()) &&
+          (
+            (
+              getFamilyDoc(familyId).ownerUid == request.auth.uid &&
+              incoming().role in ['owner', 'guardian', 'adult', 'teen']
+            ) ||
+            (
+              memberUid == request.auth.uid &&
+              incoming().role in ['guardian', 'adult', 'teen'] &&
+              incoming().inviteCodeUsed is string &&
+              isValidId(incoming().inviteCodeUsed) &&
+              get(/databases/$(database)/documents/families/$(familyId)/invites/$(incoming().inviteCodeUsed)).data.usedByUid == request.auth.uid &&
+              get(/databases/$(database)/documents/families/$(familyId)/invites/$(incoming().inviteCodeUsed)).data.targetRole == incoming().role
+            )
+          );
+        allow update: if isValidId(familyId) && isValidId(memberUid) && isFamilyGuardianOrOwner(familyId) &&
+          incoming().uid == existing().uid &&
+          incoming().role in ['owner', 'guardian', 'adult', 'teen'] &&
+          hasValidTimestampsOnUpdate(incoming());
+        allow delete: if isValidId(familyId) && isValidId(memberUid) &&
+          (isFamilyGuardianOrOwner(familyId) || isOwner(memberUid));
+      }
+
+      match /invites/{inviteCode} {
+        allow get: if isValidId(familyId) && isValidId(inviteCode) && isSignedIn();
+        allow list: if isFamilyGuardianOrOwner(familyId);
+        allow create: if isValidId(familyId) && isValidId(inviteCode) && isFamilyGuardianOrOwner(familyId) &&
+          incoming().familyId == familyId &&
+          incoming().createdByUid == request.auth.uid &&
+          incoming().targetRole in ['guardian', 'adult', 'teen'] &&
+          incoming().used == false &&
+          incoming().usedByUid == null &&
+          incoming().expiresAtMs is int &&
+          incoming().schemaVersion == 1 &&
+          hasValidTimestampsOnCreate(incoming());
+        allow update: if isValidId(familyId) && isValidId(inviteCode) && isSignedIn() &&
+          hasValidTimestampsOnUpdate(incoming()) &&
+          incoming().familyId == existing().familyId &&
+          incoming().createdByUid == existing().createdByUid &&
+          incoming().targetRole == existing().targetRole &&
+          (
+            isFamilyGuardianOrOwner(familyId) ||
+            (
+              existing().used == false &&
+              incoming().used == true &&
+              incoming().usedByUid == request.auth.uid &&
+              incoming().diff(existing()).affectedKeys().hasOnly(['used', 'usedByUid', 'updatedAt'])
+            )
+          );
+        allow delete: if isValidId(familyId) && isValidId(inviteCode) && isFamilyGuardianOrOwner(familyId);
+      }
+
+      match /children/{childId} {
+        allow get: if isValidId(familyId) && isValidId(childId) && isFamilyMember(familyId);
+        allow list: if isFamilyMember(familyId);
+        allow create: if isValidId(familyId) && isValidId(childId) && isFamilyGuardianOrOwner(familyId) &&
+          incoming().familyId == familyId &&
+          isStringWithin(incoming().firstNameOrNickname, 1, 60) &&
+          incoming().ageBand in ['3-5', '6-9', '10-12'] &&
+          incoming().stars is int && incoming().stars >= 0 &&
+          incoming().aiAllowed == false &&
+          incoming().schemaVersion == 1 &&
+          hasValidTimestampsOnCreate(incoming());
+        allow update: if isValidId(familyId) && isValidId(childId) && isFamilyMember(familyId) &&
+          incoming().familyId == existing().familyId &&
+          incoming().aiAllowed == false &&
+          incoming().stars is int && incoming().stars >= 0 &&
+          hasValidTimestampsOnUpdate(incoming());
+        allow delete: if isValidId(familyId) && isValidId(childId) && isFamilyGuardianOrOwner(familyId);
+
+        match /childTasks/{docId} {
+          allow get: if isFamilyMember(familyId);
+          allow list: if isFamilyMember(familyId);
+          allow create: if isFamilyGuardianOrOwner(familyId) && incoming().familyId == familyId && incoming().childId == childId &&
+            incoming().starsReward is int && incoming().starsReward >= 1 && incoming().starsReward <= 20 &&
+            hasValidTimestampsOnCreate(incoming());
+          allow update: if isFamilyMember(familyId) && incoming().familyId == existing().familyId && incoming().childId == existing().childId &&
+            hasValidTimestampsOnUpdate(incoming());
+          allow delete: if isFamilyGuardianOrOwner(familyId);
+        }
+
+        match /childRewards/{docId} {
+          allow get: if isFamilyMember(familyId);
+          allow list: if isFamilyMember(familyId);
+          allow create: if isFamilyGuardianOrOwner(familyId) && incoming().familyId == familyId && incoming().childId == childId &&
+            incoming().starCost is int && incoming().starCost >= 1 &&
+            incoming().status in ['available', 'requested', 'approved', 'redeemed'] &&
+            hasValidTimestampsOnCreate(incoming());
+          allow update: if isFamilyMember(familyId) && incoming().familyId == existing().familyId && incoming().childId == existing().childId &&
+            incoming().status in ['available', 'requested', 'approved', 'redeemed'] &&
+            (isFamilyGuardianOrOwner(familyId) || incoming().status in ['requested', 'available']) &&
+            hasValidTimestampsOnUpdate(incoming());
+          allow delete: if isFamilyGuardianOrOwner(familyId);
+        }
+
+        match /childReadingLogs/{docId} {
+          allow get: if isFamilyMember(familyId);
+          allow list: if isFamilyMember(familyId);
+          allow create: if isFamilyMember(familyId) && incoming().familyId == familyId && incoming().childId == childId &&
+            incoming().minutesRead is int && incoming().minutesRead >= 1 && incoming().minutesRead <= 600 &&
+            hasValidTimestampsOnCreate(incoming());
+          allow update: if isFamilyMember(familyId) && hasValidTimestampsOnUpdate(incoming());
+          allow delete: if isFamilyGuardianOrOwner(familyId);
+        }
+      }
+
+      match /sharedItems/{docId} {
+        allow get: if isValidId(familyId) && isValidId(docId) && isFamilyMember(familyId);
+        allow list: if isFamilyMember(familyId);
+        allow create: if isValidId(familyId) && isValidId(docId) && isFamilyMember(familyId) &&
+          incoming().familyId == familyId &&
+          incoming().createdByUid == request.auth.uid &&
+          incoming().kind in ['event', 'chore', 'grocery', 'meal'] &&
+          isStringWithin(incoming().title, 1, 180) &&
+          incoming().done is bool &&
+          incoming().schemaVersion == 1 &&
+          hasValidTimestampsOnCreate(incoming());
+        allow update: if isValidId(familyId) && isValidId(docId) && isFamilyMember(familyId) &&
+          incoming().familyId == existing().familyId &&
+          hasValidTimestampsOnUpdate(incoming());
+        allow delete: if isValidId(familyId) && isValidId(docId) && isFamilyMember(familyId);
+      }
+    }
+  }
+}
