@@ -20,6 +20,7 @@ import {
 } from '../../../shared/lioKnowledge.ts';
 import { useAuth } from '../../app/AuthContext.tsx';
 import { useUser } from '../../app/UserContext.tsx';
+import { classifyAssistantApiError } from '../../lib/assistantStatus.ts';
 import { LioRobotAvatar, type LioAvatarState } from './LioRobotAvatar.tsx';
 import { useLioVoice, type LioVoiceLangMode } from './useLioVoice.ts';
 
@@ -53,7 +54,7 @@ export function LioCompanionPanel({
 }: LioCompanionPanelProps) {
   const { t, i18n } = useTranslation();
   const { user } = useAuth();
-  const { profile, modulesSettings, isOnline, assistantConfigured } = useUser();
+  const { profile, modulesSettings, isOnline, assistantStatus } = useUser();
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -81,7 +82,10 @@ export function LioCompanionPanel({
     onFinalTranscript: handleVoiceTranscript,
   });
 
-  const isServiceUnavailable = !isOnline || (Boolean(user) && assistantConfigured === false);
+  const isServiceUnavailable =
+    !isOnline ||
+    (Boolean(user) &&
+      (assistantStatus === 'not_configured' || assistantStatus === 'server_unavailable'));
 
   const avatarState: LioAvatarState = useMemo(() => {
     if (isServiceUnavailable) return 'offline';
@@ -160,7 +164,7 @@ export function LioCompanionPanel({
         return;
       }
 
-      if (assistantConfigured === false) {
+      if (assistantStatus === 'not_configured') {
         setMessages((prev) => [
           ...prev,
           { id: makeMessageId(), role: 'user', text: trimmed },
@@ -213,21 +217,23 @@ export function LioCompanionPanel({
         });
 
         if (!res.ok) {
-          if (res.status === 503) {
+          const errBody = (await res.json().catch(() => null)) as { error?: string } | null;
+          const kind = classifyAssistantApiError(res.status, errBody);
+          if (kind === 'not_configured') {
             throw new Error(t('lio.errors.unavailable'));
           }
-          if (res.status === 429) {
+          if (kind === 'rate_limited') {
             throw new Error(t('lio.errors.rateLimited'));
           }
-          if (res.status === 401) {
+          if (kind === 'unauthorized') {
             throw new Error(t('lio.signInRequiredReply'));
           }
-          throw new Error(t('lio.errors.failed'));
+          throw new Error(t('assistant.serverUnavailable'));
         }
 
         const reader = res.body?.getReader();
         if (!reader) {
-          throw new Error(t('lio.errors.failed'));
+          throw new Error(t('assistant.serverUnavailable'));
         }
 
         const decoder = new TextDecoder();
@@ -274,7 +280,7 @@ export function LioCompanionPanel({
                 streamErrorMessage =
                   evt.error === 'assistant_not_configured'
                     ? t('lio.errors.unavailable')
-                    : t('lio.errors.failed');
+                    : t('assistant.serverUnavailable');
               }
             } catch {
               // Ignore malformed partial frame
@@ -321,7 +327,14 @@ export function LioCompanionPanel({
             setMessages((prev) => prev.filter((m) => m.id !== assistantMsgId));
           }
         } else {
-          const msg = err instanceof Error ? err.message : t('lio.errors.failed');
+          const rawMessage = err instanceof Error ? err.message : '';
+          const knownMessages = new Set([
+            t('lio.errors.unavailable'),
+            t('lio.errors.rateLimited'),
+            t('lio.signInRequiredReply'),
+            t('assistant.serverUnavailable'),
+          ]);
+          const msg = knownMessages.has(rawMessage) ? rawMessage : t('assistant.serverUnavailable');
           setMessages((prev) =>
             prev.map((m) =>
               m.id === assistantMsgId ? { ...m, text: msg, isError: true } : m
@@ -335,7 +348,7 @@ export function LioCompanionPanel({
     },
     [
       activeLocale,
-      assistantConfigured,
+      assistantStatus,
       interactionMode,
       isOnline,
       isStreaming,

@@ -29,6 +29,7 @@ import {
 } from '../../lib/dbCollections.ts';
 import { calculatePrayerTimesForDate } from '../../lib/prayerService.ts';
 import { hhmmToMinutes } from '../../lib/scheduleEngine.ts';
+import { classifyAssistantApiError } from '../../lib/assistantStatus.ts';
 
 type ActionMode = 'plan_day' | 'break_down_task' | 'prioritize_tasks' | 'weekly_review';
 
@@ -62,7 +63,7 @@ export function AssistantDrawer({
 }) {
   const { t, i18n } = useTranslation();
   const { user } = useAuth();
-  const { profile, spiritual, aiSettings, assistantConfigured } = useUser();
+  const { profile, spiritual, aiSettings, assistantStatus, refreshAssistantStatus } = useUser();
   const { showToast } = useToast();
 
   const [actionType, setActionType] = useState<ActionMode>(initialAction);
@@ -212,8 +213,17 @@ export function AssistantDrawer({
       });
 
       if (!res.ok) {
-        const errBody = (await res.json().catch(() => ({}))) as { message?: string };
-        showToast({ message: errBody.message || t('pages.errorDesc'), variant: 'error' });
+        const errBody = (await res.json().catch(() => null)) as { error?: string; message?: string } | null;
+        const kind = classifyAssistantApiError(res.status, errBody);
+        if (kind === 'not_configured') {
+          showToast({ message: t('widgets.ai_plan_day.notConfiguredNote'), variant: 'error' });
+        } else if (kind === 'rate_limited') {
+          showToast({ message: t('lio.errors.rateLimited'), variant: 'error' });
+        } else if (errBody?.error === 'invalid_payload' && errBody.message) {
+          showToast({ message: errBody.message, variant: 'error' });
+        } else {
+          showToast({ message: t('assistant.serverUnavailable'), variant: 'error' });
+        }
         return;
       }
 
@@ -222,7 +232,7 @@ export function AssistantDrawer({
       setCheckedBlocks(data.fittedBlocks.map(() => true));
       setCheckedTasks(data.suggestedTasks.map(() => true));
     } catch {
-      showToast({ message: t('pages.errorDesc'), variant: 'error' });
+      showToast({ message: t('assistant.serverUnavailable'), variant: 'error' });
     } finally {
       setLoading(false);
     }
@@ -333,9 +343,16 @@ export function AssistantDrawer({
         </div>
 
         <div className="flex-1 overflow-y-auto p-5 space-y-5">
-          {!assistantConfigured ? (
+          {assistantStatus === 'not_configured' ? (
             <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-4 text-sm text-[var(--text-secondary)]">
               {t('widgets.ai_plan_day.notConfiguredNote')}
+            </div>
+          ) : assistantStatus === 'server_unavailable' ? (
+            <div className="rounded-xl border border-[var(--status-danger)]/35 bg-[var(--bg-subtle)] p-4 space-y-3 text-sm text-[var(--text-secondary)]">
+              <p>{t('assistant.serverUnavailable')}</p>
+              <Button size="sm" variant="secondary" onClick={refreshAssistantStatus}>
+                {t('common.retry')}
+              </Button>
             </div>
           ) : !aiEnabled ? (
             <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-4 space-y-2 text-sm text-[var(--text-secondary)]">

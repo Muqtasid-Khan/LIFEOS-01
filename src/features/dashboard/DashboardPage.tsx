@@ -139,7 +139,15 @@ function SortableWidget({
 export function DashboardPage() {
   const { t } = useTranslation();
   const { user } = useAuth();
-  const { profile, modulesSettings, dashboardLayout, spiritual, assistantConfigured } = useUser();
+  const {
+    profile,
+    modulesSettings,
+    dashboardLayout,
+    spiritual,
+    assistantConfigured,
+    assistantStatus,
+    refreshAssistantStatus,
+  } = useUser();
   const { showToast } = useToast();
 
   const [tasks, setTasks] = useState<Array<WithId<TaskItemInput>>>([]);
@@ -398,6 +406,8 @@ export function DashboardPage() {
     profile,
     spiritual,
     assistantConfigured,
+    assistantStatus,
+    onRetryAssistantStatus: refreshAssistantStatus,
     tasks,
     goals,
     habits,

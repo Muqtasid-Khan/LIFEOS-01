@@ -23,6 +23,10 @@ import type {
   SpiritualSettingsInput,
   UserProfileInput,
 } from '../../shared/schemas.ts';
+import {
+  resolveHealthAssistantStatus,
+  type AssistantAvailabilityStatus,
+} from '../lib/assistantStatus.ts';
 import { useAuth } from './AuthContext.tsx';
 
 interface UserContextValue {
@@ -39,6 +43,8 @@ interface UserContextValue {
   retryInit: () => void;
   isOnline: boolean;
   assistantConfigured: boolean;
+  assistantStatus: AssistantAvailabilityStatus;
+  refreshAssistantStatus: () => void;
 }
 
 const UserContext = createContext<UserContextValue | null>(null);
@@ -91,11 +97,17 @@ export function UserProvider({ children }: { children: ReactNode }) {
   const [isOnline, setIsOnline] = useState(() =>
     typeof navigator !== 'undefined' ? navigator.onLine : true
   );
-  const [assistantConfigured, setAssistantConfigured] = useState(false);
+  const [assistantStatus, setAssistantStatus] = useState<AssistantAvailabilityStatus>('checking');
+  const [healthTick, setHealthTick] = useState(0);
 
   const retryInit = useCallback(() => {
     setError(null);
     setRetryTick((t) => t + 1);
+  }, []);
+
+  const refreshAssistantStatus = useCallback(() => {
+    setAssistantStatus('checking');
+    setHealthTick((t) => t + 1);
   }, []);
 
   useEffect(() => {
@@ -110,17 +122,27 @@ export function UserProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
+    let cancelled = false;
     fetch('/api/health')
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data: { assistantConfigured?: boolean } | null) => {
-        if (data && typeof data.assistantConfigured === 'boolean') {
-          setAssistantConfigured(data.assistantConfigured);
+      .then(async (res) => {
+        if (!res.ok) return 'server_unavailable' as const;
+        const data: unknown = await res.json();
+        return resolveHealthAssistantStatus(true, data);
+      })
+      .then((nextStatus) => {
+        if (!cancelled) {
+          setAssistantStatus(nextStatus);
         }
       })
       .catch(() => {
-        setAssistantConfigured(false);
+        if (!cancelled) {
+          setAssistantStatus('server_unavailable');
+        }
       });
-  }, []);
+    return () => {
+      cancelled = true;
+    };
+  }, [healthTick]);
 
   useEffect(() => {
     if (!user && !authLoading) {
@@ -268,7 +290,9 @@ export function UserProvider({ children }: { children: ReactNode }) {
         error,
         retryInit,
         isOnline,
-        assistantConfigured,
+        assistantConfigured: assistantStatus === 'configured',
+        assistantStatus,
+        refreshAssistantStatus,
       }}
     >
       {children}

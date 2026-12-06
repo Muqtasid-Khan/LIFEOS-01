@@ -1,9 +1,9 @@
-import { createVercelHandler } from '../server/vercelAdapter.ts';
+import { createPublicVercelHandler } from '../server/vercelPublic.ts';
 import { getHealthStatus } from '../server/handlers/health.ts';
 
-export default createVercelHandler(
+export default createPublicVercelHandler(
   (_req, res) => {
     res.json(getHealthStatus());
   },
-  { method: 'GET', auth: false }
+  { method: 'GET' }
 );

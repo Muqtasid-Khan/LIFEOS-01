@@ -644,7 +644,8 @@
     "discardBtn": "Verwerfen",
     "applySelectedBtn": "Ausgewählte übernehmen",
     "appliedToast": "Ausgewählte Einträge in deinen Arbeitsbereich übernommen.",
-    "undoneToast": "Letzter Assistenten-Stapel rückgängig gemacht."
+    "undoneToast": "Letzter Assistenten-Stapel rückgängig gemacht.",
+    "serverUnavailable": "Server nicht verfügbar, erneut versuchen"
   },
   "tasksPage": {
     "subtitle": "Plane nach Liste, Kanban-Board oder Eisenhower-Matrix.",

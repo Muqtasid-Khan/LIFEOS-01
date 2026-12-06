@@ -7,7 +7,7 @@ import { getFirestore } from 'firebase-admin/firestore';
 import { getAdminApp } from '../../server/firebaseAdmin.ts';
 
 async function runMigration(dryRun: boolean): Promise<void> {
-  const app = getAdminApp();
+  const app = await getAdminApp();
   if (!app) {
     console.error('Firebase Admin credentials not configured. Set FIREBASE_SERVICE_ACCOUNT_JSON.');
     process.exit(1);

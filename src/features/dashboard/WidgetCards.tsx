@@ -49,12 +49,15 @@ import {
 import { summarizeTransactionsByCurrency } from '../../lib/financeCalc.ts';
 import { calculatePrayerTimesForDate } from '../../lib/prayerService.ts';
 import { expandEventInstances } from '../../lib/recurrence.ts';
+import type { AssistantAvailabilityStatus } from '../../lib/assistantStatus.ts';
 import type { WithId } from '../../lib/db.ts';
 
 export interface DashboardWidgetContextProps {
   profile: UserProfileInput;
   spiritual: SpiritualSettingsInput | null;
   assistantConfigured: boolean;
+  assistantStatus: AssistantAvailabilityStatus;
+  onRetryAssistantStatus: () => void;
   tasks: Array<WithId<TaskItemInput>>;
   goals: Array<WithId<GoalItemInput>>;
   habits: Array<WithId<HabitItemInput>>;
@@ -733,16 +736,31 @@ function WidgetBody({ widgetId, ctx }: { widgetId: WidgetId; ctx: DashboardWidge
               {t('widgets.ai_plan_day.title')}
             </p>
             <p className="text-sm leading-relaxed text-[#d8c5a5]">
-              {ctx.assistantConfigured
-                ? t('widgets.ai_plan_day.availableLiveNote')
-                : t('widgets.ai_plan_day.notConfiguredNote')}
+              {ctx.assistantStatus === 'not_configured'
+                ? t('widgets.ai_plan_day.notConfiguredNote')
+                : ctx.assistantStatus === 'server_unavailable'
+                  ? t('assistant.serverUnavailable')
+                  : ctx.assistantStatus === 'checking'
+                    ? t('common.loading')
+                    : t('widgets.ai_plan_day.availableLiveNote')}
             </p>
           </div>
           <div>
-            {ctx.assistantConfigured ? (
+            {ctx.assistantStatus === 'not_configured' ? (
+              <Link to="/app/settings">
+                <Button size="sm" variant="sand">
+                  {t('widgets.ai_plan_day.actionLabel')}
+                </Button>
+              </Link>
+            ) : ctx.assistantStatus === 'server_unavailable' ? (
+              <Button size="sm" variant="sand" onClick={ctx.onRetryAssistantStatus}>
+                {t('common.retry')}
+              </Button>
+            ) : (
               <Button
                 size="sm"
                 variant="sand"
+                disabled={ctx.assistantStatus === 'checking'}
                 onClick={() =>
                   window.dispatchEvent(new CustomEvent('lifeos-open-assistant', { detail: { action: 'plan_day' } }))
                 }
@@ -750,12 +768,6 @@ function WidgetBody({ widgetId, ctx }: { widgetId: WidgetId; ctx: DashboardWidge
                 <Sparkles className="h-3.5 w-3.5" />
                 <span>{t('widgets.ai_plan_day.openAssistant')}</span>
               </Button>
-            ) : (
-              <Link to="/app/settings">
-                <Button size="sm" variant="sand">
-                  {t('widgets.ai_plan_day.actionLabel')}
-                </Button>
-              </Link>
             )}
           </div>
         </div>

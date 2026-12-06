@@ -644,7 +644,8 @@
     "discardBtn": "放弃",
     "applySelectedBtn": "应用所选项",
     "appliedToast": "已将所选建议应用到你的工作区。",
-    "undoneToast": "已撤销上一次助手批量操作。"
+    "undoneToast": "已撤销上一次助手批量操作。",
+    "serverUnavailable": "服务器不可用，请重试"
   },
   "tasksPage": {
     "subtitle": "支持清单、看板与艾森豪威尔四象限管理。",

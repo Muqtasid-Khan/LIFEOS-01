@@ -464,7 +464,7 @@
       "title": "Plan my day",
       "description": "Structured scheduling assistant",
       "availableNote": "Preview and confirm every suggestion—nothing changes without your approval.",
-      "notConfiguredNote": "Assistant is not configured on this server yet. All other LIFEOS tools work normally.",
+      "notConfiguredNote": "Assistant not configured. All other LIFEOS tools work normally.",
       "actionLabel": "Configure AI privacy",
       "availableLiveNote": "Preview non-overlapping day plans, task breakdowns, and weekly reviews with full Undo.",
       "openAssistant": "Open assistant"
@@ -644,7 +644,8 @@
     "discardBtn": "Discard",
     "applySelectedBtn": "Apply selected",
     "appliedToast": "Selected items applied to your workspace.",
-    "undoneToast": "Last assistant batch undone."
+    "undoneToast": "Last assistant batch undone.",
+    "serverUnavailable": "Server unavailable, try again"
   },
   "tasksPage": {
     "subtitle": "Plan by list, Kanban board, or Eisenhower matrix.",
@@ -1248,7 +1249,7 @@
     },
     "errors": {
       "offline": "You appear to be offline right now. Reconnect to chat with LIO.",
-      "unavailable": "LIO's AI service is not configured on this server right now. Check that GEMINI_API_KEY is set.",
+      "unavailable": "Assistant not configured: GEMINI_API_KEY is missing on this server.",
       "rateLimited": "You've sent many messages quickly. Please wait a bit before asking again.",
       "failed": "I couldn't complete that response right now. Please try again."
     },

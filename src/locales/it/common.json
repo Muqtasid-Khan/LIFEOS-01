@@ -644,7 +644,8 @@
     "discardBtn": "Scarta",
     "applySelectedBtn": "Applica selezionati",
     "appliedToast": "Elementi selezionati applicati al tuo spazio.",
-    "undoneToast": "Ultimo gruppo dell'assistente annullato."
+    "undoneToast": "Ultimo gruppo dell'assistente annullato.",
+    "serverUnavailable": "Server non disponibile, riprova"
   },
   "tasksPage": {
     "subtitle": "Pianifica per elenco, bacheca Kanban o matrice di Eisenhower.",

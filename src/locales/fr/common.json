@@ -644,7 +644,8 @@
     "discardBtn": "Ignorer",
     "applySelectedBtn": "Appliquer la sélection",
     "appliedToast": "Éléments appliqués à votre espace.",
-    "undoneToast": "Dernier lot de l’assistant annulé."
+    "undoneToast": "Dernier lot de l’assistant annulé.",
+    "serverUnavailable": "Serveur indisponible, réessayez"
   },
   "tasksPage": {
     "subtitle": "Organisez par liste, tableau Kanban ou matrice d’Eisenhower.",

@@ -644,7 +644,8 @@
     "discardBtn": "Buang",
     "applySelectedBtn": "Terapkan pilihan",
     "appliedToast": "Item terpilih diterapkan ke ruang kerja Anda.",
-    "undoneToast": "Kumpulan asisten terakhir diurungkan."
+    "undoneToast": "Kumpulan asisten terakhir diurungkan.",
+    "serverUnavailable": "Server tidak tersedia, coba lagi"
   },
   "tasksPage": {
     "subtitle": "Rencanakan menurut daftar, papan Kanban, atau matriks Eisenhower.",

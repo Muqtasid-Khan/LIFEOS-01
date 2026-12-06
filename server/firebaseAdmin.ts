@@ -1,12 +1,26 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { getApp, getApps, initializeApp, cert, type App } from 'firebase-admin/app';
-import { getAuth } from 'firebase-admin/auth';
+import type { App } from 'firebase-admin/app';
+import type { JWTPayload, jwtVerify as jwtVerifyFn, createRemoteJWKSet as createRemoteJWKSetFn } from 'jose';
+
+export const SECURETOKEN_JWKS_URL =
+  'https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com';
 
 interface AppletFirebaseConfig {
   projectId?: string;
   firestoreDatabaseId?: string;
 }
+
+export interface VerifiedUser {
+  uid: string;
+  email: string | null;
+  emailVerified: boolean;
+}
+
+type KeyLookup = Parameters<typeof jwtVerifyFn>[1];
+type RemoteJwkSet = ReturnType<typeof createRemoteJWKSetFn>;
+
+let cachedJwks: RemoteJwkSet | null = null;
 
 function loadAppletConfig(): AppletFirebaseConfig {
   const configPath = resolve(process.cwd(), 'firebase-applet-config.json');
@@ -37,7 +51,21 @@ export function resolveAdminProjectId(
   return appletConfig.projectId?.trim() || envProjectId || undefined;
 }
 
-export function getAdminApp(): App | null {
+export function hasServiceAccountConfig(env: NodeJS.ProcessEnv = process.env): boolean {
+  if (env.FIREBASE_SERVICE_ACCOUNT_JSON?.trim()) {
+    return true;
+  }
+  const clientEmail = env.FIREBASE_CLIENT_EMAIL?.trim();
+  const privateKey = env.FIREBASE_PRIVATE_KEY?.trim();
+  return Boolean(clientEmail && privateKey);
+}
+
+export async function getAdminApp(): Promise<App | null> {
+  if (!hasServiceAccountConfig()) {
+    return null;
+  }
+
+  const { getApp, getApps, initializeApp, cert } = await import('firebase-admin/app');
   if (getApps().length > 0) {
     return getApp();
   }
@@ -71,29 +99,78 @@ export function getAdminApp(): App | null {
     });
   }
 
-  if (!projectId) {
-    return null;
-  }
-
-  // Initializing with only projectId is sufficient for verifyIdToken() without IAM.
-  return initializeApp({ projectId });
+  return null;
 }
 
-export interface VerifiedUser {
-  uid: string;
-  email: string | null;
-  emailVerified: boolean;
+async function getSecureTokenJwks(): Promise<RemoteJwkSet> {
+  if (!cachedJwks) {
+    const { createRemoteJWKSet } = await import('jose');
+    cachedJwks = createRemoteJWKSet(new URL(SECURETOKEN_JWKS_URL));
+  }
+  return cachedJwks;
+}
+
+function extractVerifiedUserFromPayload(payload: JWTPayload): VerifiedUser {
+  const nowSec = Math.floor(Date.now() / 1000);
+  const clockSkewToleranceSec = 300;
+
+  if (typeof payload.iat === 'number' && payload.iat > nowSec + clockSkewToleranceSec) {
+    throw new Error('Firebase ID token iat claim is in the future.');
+  }
+  if (typeof payload.auth_time === 'number' && payload.auth_time > nowSec + clockSkewToleranceSec) {
+    throw new Error('Firebase ID token auth_time claim is in the future.');
+  }
+  if (
+    typeof payload.sub !== 'string' ||
+    payload.sub.trim().length === 0 ||
+    payload.sub.length > 128
+  ) {
+    throw new Error('Firebase ID token sub claim is missing or invalid.');
+  }
+
+  return {
+    uid: payload.sub,
+    email: typeof payload.email === 'string' ? payload.email : null,
+    emailVerified: payload.email_verified === true,
+  };
+}
+
+export async function verifyFirebaseIdTokenWithJose(
+  idToken: string,
+  options: { projectId: string; jwks?: KeyLookup }
+): Promise<VerifiedUser> {
+  const { jwtVerify } = await import('jose');
+  const keyLookup = options.jwks ?? (await getSecureTokenJwks());
+  const issuer = `https://securetoken.google.com/${options.projectId}`;
+
+  const { payload } = await jwtVerify(idToken, keyLookup, {
+    issuer,
+    audience: options.projectId,
+    algorithms: ['RS256'],
+  });
+
+  return extractVerifiedUserFromPayload(payload);
 }
 
 export async function verifyFirebaseIdToken(idToken: string): Promise<VerifiedUser> {
-  const app = getAdminApp();
-  if (!app) {
+  if (hasServiceAccountConfig()) {
+    const app = await getAdminApp();
+    if (!app) {
+      throw new Error('Firebase Admin credentials are invalid or incomplete.');
+    }
+    const { getAuth } = await import('firebase-admin/auth');
+    const decoded = await getAuth(app).verifyIdToken(idToken);
+    return {
+      uid: decoded.uid,
+      email: decoded.email ?? null,
+      emailVerified: Boolean(decoded.email_verified),
+    };
+  }
+
+  const projectId = resolveAdminProjectId(loadAppletConfig(), process.env);
+  if (!projectId) {
     throw new Error('Firebase project is not configured on the server.');
   }
-  const decoded = await getAuth(app).verifyIdToken(idToken);
-  return {
-    uid: decoded.uid,
-    email: decoded.email ?? null,
-    emailVerified: Boolean(decoded.email_verified),
-  };
+
+  return verifyFirebaseIdTokenWithJose(idToken, { projectId });
 }

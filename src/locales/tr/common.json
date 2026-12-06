@@ -644,7 +644,8 @@
     "discardBtn": "Vazgeç",
     "applySelectedBtn": "Seçilenleri uygula",
     "appliedToast": "Seçilen öğeler çalışma alanınıza uygulandı.",
-    "undoneToast": "Son asistan grubu geri alındı."
+    "undoneToast": "Son asistan grubu geri alındı.",
+    "serverUnavailable": "Sunucu kullanılamıyor, tekrar deneyin"
   },
   "tasksPage": {
     "subtitle": "Liste, Kanban panosu veya Eisenhower matrisiyle planlayın.",

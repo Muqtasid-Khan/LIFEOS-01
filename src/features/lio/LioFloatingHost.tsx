@@ -12,7 +12,7 @@ const LazyLioCompanionPanel = lazy(() =>
 export function LioFloatingHost() {
   const { t } = useTranslation();
   const { user } = useAuth();
-  const { isOnline, assistantConfigured } = useUser();
+  const { isOnline, assistantStatus } = useUser();
   const location = useLocation();
 
   const [open, setOpen] = useState(false);
@@ -41,7 +41,10 @@ export function LioFloatingHost() {
     return null;
   }
 
-  const isOffline = !isOnline || (Boolean(user) && assistantConfigured === false);
+  const isOffline =
+    !isOnline ||
+    (Boolean(user) &&
+      (assistantStatus === 'not_configured' || assistantStatus === 'server_unavailable'));
   const launcherState: LioAvatarState = open
     ? panelAvatarState
     : isOffline

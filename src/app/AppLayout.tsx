@@ -56,7 +56,8 @@ interface NavEntry {
 export function AppLayout() {
   const { t } = useTranslation();
   const { user, resendVerification, refreshUser, signOutUser } = useAuth();
-  const { profile, modulesSettings, appearance, spiritual, isOnline, assistantConfigured } = useUser();
+  const { profile, modulesSettings, appearance, spiritual, isOnline, assistantStatus } = useUser();
+  const showAssistantTrigger = assistantStatus === 'configured' || assistantStatus === 'server_unavailable';
   const { showToast } = useToast();
   const location = useLocation();
 
@@ -237,7 +238,7 @@ export function AppLayout() {
               )}
             </button>
 
-            {assistantConfigured && (
+            {showAssistantTrigger && (
               <button
                 type="button"
                 onClick={() => setAssistantOpen(true)}
@@ -382,7 +383,7 @@ export function AppLayout() {
               <span className="hidden xl:inline">{t('common.search')}</span>
             </button>
 
-            {assistantConfigured && (
+            {showAssistantTrigger && (
               <button
                 type="button"
                 onClick={() => setAssistantOpen(true)}
@@ -438,7 +439,7 @@ export function AppLayout() {
             >
               <Search className="h-4 w-4" />
             </button>
-            {assistantConfigured && (
+            {showAssistantTrigger && (
               <button
                 type="button"
                 aria-label={t('assistant.drawerTitle')}

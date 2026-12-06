@@ -644,7 +644,8 @@
     "discardBtn": "Descartar",
     "applySelectedBtn": "Aplicar selecionados",
     "appliedToast": "Itens selecionados aplicados ao seu espaço.",
-    "undoneToast": "Último lote do assistente desfeito."
+    "undoneToast": "Último lote do assistente desfeito.",
+    "serverUnavailable": "Servidor indisponível, tente novamente"
   },
   "tasksPage": {
     "subtitle": "Planeje por lista, quadro Kanban ou matriz de Eisenhower.",

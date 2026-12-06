@@ -1,14 +1,11 @@
 import type { Response } from 'express';
-import { getAuth } from 'firebase-admin/auth';
-import { getAdminApp } from '../firebaseAdmin.ts';
+import { getAdminApp, hasServiceAccountConfig } from '../firebaseAdmin.ts';
 import type { AuthenticatedRequest } from '../auth.ts';
 
 function hasAdminIamCredentials(): boolean {
   return Boolean(
     process.env.FIREBASE_SERVICE_ACCOUNT_JSON?.trim() ||
-      (process.env.FIREBASE_PROJECT_ID &&
-        process.env.FIREBASE_CLIENT_EMAIL &&
-        process.env.FIREBASE_PRIVATE_KEY)
+      (process.env.FIREBASE_PROJECT_ID && hasServiceAccountConfig())
   );
 }
 
@@ -44,11 +41,12 @@ export async function handleAccountDelete(req: AuthenticatedRequest, res: Respon
   }
 
   try {
-    const app = getAdminApp();
+    const app = await getAdminApp();
     if (!app) {
       res.status(503).json({ error: 'firebase_unconfigured' });
       return;
     }
+    const { getAuth } = await import('firebase-admin/auth');
     await getAuth(app).deleteUser(req.user.uid);
     res.json({
       adminDeleted: true,

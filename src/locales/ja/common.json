@@ -644,7 +644,8 @@
     "discardBtn": "破棄",
     "applySelectedBtn": "選択項目を適用",
     "appliedToast": "選択した項目をワークスペースに適用しました。",
-    "undoneToast": "直前のアシスタント適用を取り消しました。"
+    "undoneToast": "直前のアシスタント適用を取り消しました。",
+    "serverUnavailable": "サーバーに接続できません。もう一度お試しください"
   },
   "tasksPage": {
     "subtitle": "リスト、カンバンボード、アイゼンハワーマトリクスで計画。",
